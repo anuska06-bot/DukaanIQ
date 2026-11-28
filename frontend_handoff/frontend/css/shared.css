@@ -1,0 +1,25 @@
+/* Shared Kirana Flow design tokens & utility classes */
+:root {
+  --dq-primary: #214fc7;
+  --dq-primary-container: #4169e1;
+  --dq-secondary: #a43c12;
+  --dq-secondary-container: #fe7e4f;
+  --dq-tertiary-fixed: #ffe083;
+  --dq-surface: #faf8ff;
+  --dq-surface-low: #f2f3ff;
+  --dq-on-surface: #131b2e;
+  --dq-success: #16a34a;
+  --dq-error: #ba1a1a;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}

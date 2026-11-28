@@ -1,0 +1,1195 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DukaanIQ - Login &amp; Sign Up | दुकानIQ</title>
+<!-- Google Fonts: Poppins & Baloo 2 -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              royal: '#214FC7',
+              royalHover: '#1B40A6',
+              coral: '#FF7F50',
+              yellow: '#FACC15',
+              yellowHover: '#EAB308',
+              border: '#E2E8F0',
+              text: '#131B2E',
+              muted: '#64748B',
+              bgLight: '#FAF8FF',
+              error: '#BA1A1A',
+              success: '#16A34A'
+            }
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            baloo: ['"Baloo 2"', 'cursive', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Strict pointer events and layering guarantees */
+    html, body {
+      background-color: transparent !important;
+      position: relative;
+    }
+    body > *:not(#dqbg-root) {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+    }
+    #dqbg-root {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none !important;
+      overflow: hidden;
+      background-color: #FAF8F4;
+      background-image: radial-gradient(circle at 10% 15%, #EEF4FF 0%, transparent 45%), radial-gradient(circle at 90% 85%, #FFF3E8 0%, transparent 45%);
+    }
+
+    .focus-ring:focus-within, .focus-ring:focus {
+      outline: 2px solid #214FC7;
+      outline-offset: 1px;
+      border-color: #214FC7;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .otp-input:focus {
+      border-color: #214FC7;
+      outline: 2px solid #214FC7;
+      box-shadow: 0 0 0 3px rgba(33, 79, 199, 0.15);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes dqbg-blob-drift-1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(45px, 35px) scale(1.1); }
+    }
+    @keyframes dqbg-blob-drift-2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-40px, -30px) scale(1.08); }
+    }
+    @keyframes dqbg-blob-drift-3 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(30px, -40px) scale(0.95); }
+    }
+
+    .dqbg-blob {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none !important;
+      will-change: transform;
+    }
+    .dqbg-blob-1 {
+      width: 26rem;
+      height: 26rem;
+      top: -6rem;
+      left: -6rem;
+      background-color: #BFDBFE;
+      opacity: 0.5;
+      filter: blur(60px);
+      animation: dqbg-blob-drift-1 25s ease-in-out infinite;
+    }
+    .dqbg-blob-2 {
+      width: 30rem;
+      height: 30rem;
+      bottom: -6rem;
+      right: -6rem;
+      background-color: #FED7AA;
+      opacity: 0.5;
+      filter: blur(65px);
+      animation: dqbg-blob-drift-2 28s ease-in-out infinite;
+    }
+    .dqbg-blob-3 {
+      width: 22rem;
+      height: 22rem;
+      top: 35%;
+      right: -5rem;
+      background-color: #BFDBFE;
+      opacity: 0.5;
+      filter: blur(55px);
+      animation: dqbg-blob-drift-3 22s ease-in-out infinite;
+    }
+
+    .dqbg-card-glow {
+      position: absolute;
+      inset: -1.75rem;
+      border-radius: 2rem;
+      background: radial-gradient(circle at 50% 50%, rgba(191, 219, 254, 0.45) 0%, rgba(238, 244, 255, 0.2) 50%, transparent 75%);
+      filter: blur(30px);
+      pointer-events: none !important;
+      z-index: 1;
+    }
+
+    /* Dynamic Kirana Floating Animations */
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-4deg); }
+    }
+    @keyframes float-drift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(8px, -12px) rotate(3deg); }
+      75% { transform: translate(-8px, 10px) rotate(-3deg); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes swim-across-right {
+      0% { transform: translateX(-120vw) translateY(0px); }
+      50% { transform: translateX(0vw) translateY(-18px); }
+      100% { transform: translateX(120vw) translateY(0px); }
+    }
+    @keyframes swim-across-left {
+      0% { transform: translateX(120vw) translateY(0px) scaleX(-1); }
+      50% { transform: translateX(0vw) translateY(18px) scaleX(-1); }
+      100% { transform: translateX(-120vw) translateY(0px) scaleX(-1); }
+    }
+    @keyframes steam-rise {
+      0% { opacity: 0.3; transform: translateY(0) scaleY(1); }
+      50% { opacity: 0.8; transform: translateY(-5px) scaleY(1.2); }
+      100% { opacity: 0.3; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes coin-pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(6deg); }
+    }
+
+    .anim-float-1 { animation: float-gentle 7s ease-in-out infinite; }
+    .anim-float-2 { animation: float-reverse 8.5s ease-in-out infinite; }
+    .anim-float-3 { animation: float-drift 9.5s ease-in-out infinite; }
+    .anim-spin-genda { animation: spin-slow 22s linear infinite; }
+    .anim-swim-right-fast { animation: swim-across-right 32s linear infinite; }
+    .anim-swim-right-slow { animation: swim-across-right 42s linear infinite; }
+    .anim-swim-left { animation: swim-across-left 36s linear infinite; }
+    .anim-steam { animation: steam-rise 2.5s ease-in-out infinite; }
+    .anim-coin { animation: coin-pulse 5s ease-in-out infinite; }
+
+    .dq-kirana-icon {
+      position: absolute;
+      pointer-events: none !important;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+      will-change: transform;
+    }
+
+    @media (max-width: 768px) {
+      .dq-hide-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+<link href="css/shared.css" rel="stylesheet">
+<script src="js/app-config.js"></script>
+<script src="js/api-client.js"></script>
+</head><body class="min-h-screen text-brand-text font-poppins flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-brand-royal">
+
+<!-- Floating Background (Non-blocking z-index: 0, pointer-events: none) -->
+<div aria-hidden="true" id="dqbg-root">
+<div class="dqbg-blob dqbg-blob-1"></div>
+<div class="dqbg-blob dqbg-blob-2"></div>
+<div class="dqbg-blob dqbg-blob-3"></div>
+<!-- ================= Animated Rich Colorful Kirana Floating Layer ================= -->
+<!-- Swimming Fish Streams across the screen -->
+<div class="dq-kirana-icon anim-swim-right-fast top-[12%] left-0 w-20 h-14 z-0">
+<svg class="w-full h-full drop-shadow-md" viewBox="0 0 80 50">
+<!-- Blue Mahseer / Rohu River Fish -->
+<path d="M10 25 C25 10, 52 12, 65 25 C52 38, 25 40, 10 25 Z" fill="#2563EB"></path>
+<path d="M65 25 L78 12 L73 25 L78 38 Z" fill="#1D4ED8"></path>
+<polygon fill="#3B82F6" points="35,14 45,5 48,15"></polygon>
+<polygon fill="#1D4ED8" points="38,36 45,45 48,35"></polygon>
+<circle cx="22" cy="22" fill="#FFFFFF" r="3.5"></circle>
+<circle cx="21" cy="22" fill="#0F172A" r="2"></circle>
+<path d="M30 20 Q35 25 30 30 M38 18 Q43 25 38 32 M46 19 Q51 25 46 31" fill="none" stroke="#93C5FD" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="dq-kirana-icon anim-swim-left top-[74%] right-0 w-16 h-12 z-0">
+<svg class="w-full h-full drop-shadow-md" viewBox="0 0 80 50">
+<!-- Golden Orange Fish -->
+<path d="M10 25 C25 10, 52 12, 65 25 C52 38, 25 40, 10 25 Z" fill="#F97316"></path>
+<path d="M65 25 L78 12 L73 25 L78 38 Z" fill="#EA580C"></path>
+<polygon fill="#FB923C" points="35,14 45,5 48,15"></polygon>
+<polygon fill="#EA580C" points="38,36 45,45 48,35"></polygon>
+<circle cx="22" cy="22" fill="#FFFFFF" r="3"></circle>
+<circle cx="21" cy="22" fill="#431407" r="1.8"></circle>
+<path d="M30 20 Q35 25 30 30 M38 18 Q43 25 38 32" fill="none" stroke="#FED7AA" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="dq-kirana-icon anim-swim-right-slow top-[86%] left-0 w-14 h-10 dq-hide-mobile z-0">
+<svg class="w-full h-full drop-shadow-sm opacity-80" viewBox="0 0 80 50">
+<path d="M10 25 C25 12, 52 14, 65 25 C52 36, 25 38, 10 25 Z" fill="#0284C7"></path>
+<path d="M65 25 L76 14 L72 25 L76 36 Z" fill="#0369A1"></path>
+<circle cx="22" cy="22" fill="#FFFFFF" r="2.5"></circle>
+<circle cx="21.5" cy="22" fill="#0C4A6E" r="1.5"></circle>
+</svg>
+</div>
+<!-- Rotating Marigold / Genda Phool Top Right -->
+<div class="dq-kirana-icon top-[6%] right-[8%] w-16 h-16 anim-float-1">
+<svg class="w-full h-full anim-spin-genda" viewBox="0 0 60 60">
+<circle cx="30" cy="30" fill="#EA580C" r="12"></circle>
+<g fill="#F59E0B">
+<ellipse cx="30" cy="10" rx="6" ry="9"></ellipse>
+<ellipse cx="30" cy="50" rx="6" ry="9"></ellipse>
+<ellipse cx="10" cy="30" rx="9" ry="6"></ellipse>
+<ellipse cx="50" cy="30" rx="9" ry="6"></ellipse>
+<ellipse cx="16" cy="16" rx="7" ry="8" transform="rotate(-45 16 16)"></ellipse>
+<ellipse cx="44" cy="44" rx="7" ry="8" transform="rotate(-45 44 44)"></ellipse>
+<ellipse cx="44" cy="16" rx="7" ry="8" transform="rotate(45 44 16)"></ellipse>
+<ellipse cx="16" cy="44" rx="7" ry="8" transform="rotate(45 16 44)"></ellipse>
+</g>
+<g fill="#FBBF24">
+<circle cx="30" cy="16" r="4.5"></circle>
+<circle cx="30" cy="44" r="4.5"></circle>
+<circle cx="16" cy="30" r="4.5"></circle>
+<circle cx="44" cy="30" r="4.5"></circle>
+<circle cx="20" cy="20" r="4.5"></circle>
+<circle cx="40" cy="40" r="4.5"></circle>
+<circle cx="40" cy="20" r="4.5"></circle>
+<circle cx="20" cy="40" r="4.5"></circle>
+</g>
+<circle cx="30" cy="30" fill="#D97706" r="8"></circle>
+<circle cx="30" cy="30" fill="#B45309" r="4.5"></circle>
+</svg>
+</div>
+<!-- Another Fresh Marigold Flower Bottom-Left -->
+<div class="dq-kirana-icon top-[60%] left-[5%] w-14 h-14 anim-float-2 dq-hide-mobile">
+<svg class="w-full h-full anim-spin-genda" viewBox="0 0 60 60">
+<circle cx="30" cy="30" fill="#EA580C" r="11"></circle>
+<g fill="#F59E0B">
+<ellipse cx="30" cy="12" rx="5" ry="8"></ellipse>
+<ellipse cx="30" cy="48" rx="5" ry="8"></ellipse>
+<ellipse cx="12" cy="30" rx="8" ry="5"></ellipse>
+<ellipse cx="48" cy="30" rx="8" ry="5"></ellipse>
+<ellipse cx="17" cy="17" rx="6" ry="7" transform="rotate(-45 17 17)"></ellipse>
+<ellipse cx="43" cy="43" rx="6" ry="7" transform="rotate(-45 43 43)"></ellipse>
+<ellipse cx="43" cy="17" rx="6" ry="7" transform="rotate(45 43 17)"></ellipse>
+<ellipse cx="17" cy="43" rx="6" ry="7" transform="rotate(45 17 43)"></ellipse>
+</g>
+<circle cx="30" cy="30" fill="#FBBF24" r="7"></circle>
+<circle cx="30" cy="30" fill="#B45309" r="3.5"></circle>
+</svg>
+</div>
+<!-- Hot Steaming Cutting Chai Glass Top-Right -->
+<div class="dq-kirana-icon top-[18%] right-[4%] w-13 h-16 anim-float-3">
+<svg class="w-full h-full" viewBox="0 0 54 64">
+<!-- Steam -->
+<path class="anim-steam" d="M22 14 Q25 8 21 3" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="anim-steam" d="M30 15 Q33 9 29 4" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-width="2.5" style="animation-delay: 0.6s"></path>
+<!-- Glass Cutting Chai -->
+<path d="M12 18 L16 58 C16.5 60 18 61 20 61 L34 61 C36 61 37.5 60 38 58 L42 18 Z" fill="#E0F2FE" fill-opacity="0.65" stroke="#38BDF8" stroke-width="2"></path>
+<!-- Chai tea color -->
+<path d="M14 26 L17 56 C17.3 58 18.5 59 20 59 L34 59 C35.5 59 36.7 58 37 56 L40 26 Z" fill="#D97706"></path>
+<ellipse cx="27" cy="26" fill="#B45309" rx="13" ry="3"></ellipse>
+<!-- Glass ridges / cuts -->
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="22" x2="23" y1="28" y2="54"></line>
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="27" x2="27" y1="28" y2="55"></line>
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="32" x2="31" y1="28" y2="54"></line>
+</svg>
+</div>
+<!-- Juicy Red Desi Tomato Top-Left -->
+<div class="dq-kirana-icon top-[8%] left-[7%] w-14 h-14 anim-float-1">
+<svg class="w-full h-full" viewBox="0 0 54 54">
+<!-- Tomato Body -->
+<ellipse cx="27" cy="31" fill="#EF4444" rx="20" ry="17"></ellipse>
+<ellipse cx="22" cy="30" fill="#DC2626" rx="15" ry="15"></ellipse>
+<!-- Shine -->
+<ellipse cx="21" cy="24" fill="#FCA5A5" rx="4" ry="2.5" transform="rotate(-20 21 24)"></ellipse>
+<!-- Green Calyx / Stem -->
+<path d="M27 16 L27 8 C27 7 29 6 30 7" fill="none" stroke="#15803D" stroke-linecap="round" stroke-width="3"></path>
+<path d="M27 16 L22 13 M27 16 L33 13 M27 16 L20 18 M27 16 L34 18 M27 16 L27 21" stroke="#22C55E" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Pouch of Toned Milk (Amul / Nandini style) Mid-Left -->
+<div class="dq-kirana-icon top-[34%] left-[4%] w-14 h-18 anim-float-3">
+<svg class="w-full h-full" viewBox="0 0 56 70">
+<!-- Milk Pouch Pillow Packet -->
+<rect fill="#FFFFFF" height="52" rx="8" stroke="#0284C7" stroke-width="2.5" width="42" x="7" y="10"></rect>
+<path d="M7 26 C16 32, 40 18, 49 26 L49 46 C40 38, 16 52, 7 46 Z" fill="#38BDF8"></path>
+<!-- Cow Silhouette / Drops -->
+<circle cx="28" cy="36" fill="#FFFFFF" r="5"></circle>
+<path d="M28 29 C28 29 25 33 25 35 C25 37 26.5 38.5 28 38.5 C29.5 38.5 31 37 31 35 C31 33 28 29 28 29 Z" fill="#0284C7"></path>
+<text fill="#0369A1" font-family="sans-serif" font-size="8" font-weight="bold" text-anchor="middle" x="28" y="58">MILK / दूध</text>
+</svg>
+</div>
+<!-- Mustard / Refined Oil Plastic Bottle Mid-Right -->
+<div class="dq-kirana-icon top-[38%] right-[5%] w-13 h-20 anim-float-2">
+<svg class="w-full h-full" viewBox="0 0 50 80">
+<!-- Red Cap -->
+<rect fill="#DC2626" height="7" rx="1.5" width="10" x="20" y="4"></rect>
+<!-- Neck -->
+<path d="M19 11 L31 11 L35 22 L15 22 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5"></path>
+<!-- Bottle Body -->
+<rect fill="#FACC15" height="48" rx="4" stroke="#CA8A04" stroke-width="1.8" width="24" x="13" y="22"></rect>
+<!-- Label -->
+<rect fill="#FFFFFF" height="26" rx="2" width="20" x="15" y="32"></rect>
+<rect fill="#15803D" height="6" width="18" x="16" y="34"></rect>
+<!-- Mustard Flower / Oil Drop inside -->
+<circle cx="25" cy="48" fill="#EAB308" r="3.5"></circle>
+<path d="M25 43 C25 43 22.5 46.5 22.5 48 C22.5 49.5 23.6 50.5 25 50.5 C26.4 50.5 27.5 49.5 27.5 48 C27.5 46.5 25 43 25 43 Z" fill="#D97706"></path>
+</svg>
+</div>
+<!-- Hot Green and Red Chilli Bunch Lower-Left -->
+<div class="dq-kirana-icon top-[68%] left-[7%] w-14 h-14 anim-float-1">
+<svg class="w-full h-full" viewBox="0 0 60 60">
+<!-- Green stem -->
+<path d="M34 10 C34 10 32 16 30 18" fill="none" stroke="#15803D" stroke-linecap="round" stroke-width="3"></path>
+<!-- Green Chilli -->
+<path d="M30 18 C35 24 38 35 34 46 C32 49 29 48 30 45 C34 36 29 28 26 22 Z" fill="#16A34A"></path>
+<!-- Red Chilli -->
+<path d="M30 18 C25 24 16 32 18 45 C19 49 22 47 21 44 C19 35 24 28 28 21 Z" fill="#DC2626"></path>
+</svg>
+</div>
+<!-- Kirana Voice AI Soundbox Lower-Right -->
+<div class="dq-kirana-icon top-[62%] right-[6%] w-15 h-17 anim-float-2">
+<svg class="w-full h-full" viewBox="0 0 60 70">
+<!-- Blue Kirana Soundbox housing -->
+<rect fill="#1E40AF" height="48" rx="10" stroke="#1D4ED8" stroke-width="2" width="44" x="8" y="12"></rect>
+<!-- Speaker Grill -->
+<circle cx="30" cy="36" fill="#172554" r="14"></circle>
+<circle cx="30" cy="36" fill="#1E3A8A" r="10"></circle>
+<circle cx="30" cy="36" fill="#3B82F6" r="6"></circle>
+<!-- Audio Wave lines -->
+<path d="M22 22 Q30 18 38 22" fill="none" stroke="#60A5FA" stroke-linecap="round" stroke-width="2"></path>
+<!-- Status LED (Green live) -->
+<circle cx="43" cy="19" fill="#22C55E" r="2.5"></circle>
+<!-- Rupee symbol on soundbox screen -->
+<text fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle" x="30" y="39">₹</text>
+<!-- Stand -->
+<path d="M18 60 L42 60 L46 66 L14 66 Z" fill="#0F172A"></path>
+</svg>
+</div>
+<!-- Traditional Brass Kirana Tarazu / Weighing Scale Lower-Left -->
+<div class="dq-kirana-icon top-[82%] left-[12%] w-18 h-18 anim-float-3 dq-hide-mobile">
+<svg class="w-full h-full" viewBox="0 0 70 70">
+<!-- Center Rod & Fulcrum -->
+<line stroke="#78350F" stroke-linecap="round" stroke-width="3" x1="35" x2="35" y1="12" y2="48"></line>
+<circle cx="35" cy="12" fill="#D97706" r="3.5"></circle>
+<!-- Beam -->
+<line stroke="#B45309" stroke-linecap="round" stroke-width="3.5" x1="14" x2="56" y1="20" y2="24"></line>
+<circle cx="35" cy="22" fill="#F59E0B" r="3"></circle>
+<!-- Left strings & Pan -->
+<line stroke="#92400E" stroke-width="1.5" x1="14" x2="8" y1="20" y2="38"></line>
+<line stroke="#92400E" stroke-width="1.5" x1="14" x2="22" y1="20" y2="38"></line>
+<ellipse cx="15" cy="39" fill="#F59E0B" rx="10" ry="3.5" stroke="#B45309" stroke-width="1.5"></ellipse>
+<!-- Right strings & Pan (with weights) -->
+<line stroke="#92400E" stroke-width="1.5" x1="56" x2="49" y1="24" y2="42"></line>
+<line stroke="#92400E" stroke-width="1.5" x1="56" x2="63" y1="24" y2="42"></line>
+<ellipse cx="56" cy="43" fill="#F59E0B" rx="10" ry="3.5" stroke="#B45309" stroke-width="1.5"></ellipse>
+<!-- Base -->
+<path d="M26 54 L44 54 L48 60 L22 60 Z" fill="#92400E"></path>
+</svg>
+</div>
+<!-- Big Golden Rupee Coin (₹) Lower-Right -->
+<div class="dq-kirana-icon top-[79%] right-[14%] w-15 h-15 anim-coin">
+<svg class="w-full h-full" viewBox="0 0 60 60">
+<!-- Outer Gold Rim -->
+<circle cx="30" cy="30" fill="#F59E0B" r="26" stroke="#B45309" stroke-width="2.5"></circle>
+<!-- Inner Circle -->
+<circle cx="30" cy="30" fill="#FBBF24" r="21" stroke="#D97706" stroke-dasharray="3,2" stroke-width="1.5"></circle>
+<!-- Rupee glyph in bold -->
+<text fill="#78350F" font-family="'Poppins', sans-serif" font-size="24" font-weight="900" text-anchor="middle" x="30" y="38">₹</text>
+</svg>
+</div>
+<!-- Jute Bori / Grocery Bag Top-Center-Left -->
+<div class="dq-kirana-icon top-[22%] left-[11%] w-13 h-14 anim-float-2 dq-hide-mobile">
+<svg class="w-full h-full" viewBox="0 0 54 60">
+<!-- Bag Handle -->
+<path d="M21 20 V12 C21 8, 33 8, 33 12 V20" fill="none" stroke="#B45309" stroke-linecap="round" stroke-width="3"></path>
+<!-- Jute Bag Body -->
+<path d="M12 20 L15 54 C15.5 56 17 57 19 57 L35 57 C37 57 38.5 56 39 54 L42 20 Z" fill="#D97706" stroke="#92400E" stroke-width="2"></path>
+<!-- Wheat sheaf motif on bag -->
+<path d="M27 28 V46 M27 32 L23 29 M27 32 L31 29 M27 37 L23 34 M27 37 L31 34 M27 42 L23 39 M27 42 L31 39" stroke="#FEF3C7" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Crispy Parle-G Biscuit Mid-Lower-Right -->
+<div class="dq-kirana-icon top-[48%] right-[12%] w-13 h-11 anim-float-3 dq-hide-mobile">
+<svg class="w-full h-full" viewBox="0 0 60 48">
+<rect fill="#F59E0B" height="36" rx="6" stroke="#B45309" stroke-width="2" width="50" x="5" y="6"></rect>
+<rect fill="#FBBF24" height="28" rx="3" stroke="#D97706" stroke-dasharray="2,2" stroke-width="1.2" width="42" x="9" y="10"></rect>
+<!-- Biscuit Holes -->
+<circle cx="16" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="25" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="35" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="44" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="16" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="25" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="35" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="44" cy="30" fill="#92400E" r="1.8"></circle>
+</svg>
+</div>
+</div>
+<!-- Top App Navigation / Header Bar -->
+<header class="w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-slate-200/80 z-20 bg-white/95 backdrop-blur-md sticky top-0 shadow-sm"><a aria-label="DukaanIQ Home" class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-[#4169E1] rounded-lg p-1" href="index.html"><div class="w-9 h-9 rounded-xl bg-[#4169E1] flex items-center justify-center text-white shadow-md shadow-blue-500/20"><span class="material-symbols-outlined text-xl">storefront</span></div><div class="flex items-baseline gap-1"><span class="font-extrabold text-2xl tracking-tight text-[#4169E1]">Dukaan</span><span class="font-extrabold text-2xl tracking-tight text-[#FF6B4A]" style="-webkit-text-stroke: 1.5px #131B2E; paint-order: stroke;">IQ</span><span class="ml-1 text-xs font-baloo text-slate-500 font-semibold tracking-normal">(दुकान<span class="text-[#FF6B4A]">IQ</span>)</span></div></a><div class="flex items-center gap-2 sm:gap-4"><div aria-label="Language Selector" class="inline-flex items-center bg-slate-100 p-0.5 rounded-full border border-slate-200 text-xs font-semibold" role="group"><button class="px-2.5 py-1 rounded-full bg-white text-[#4169E1] shadow-xs font-bold transition-all" id="langEnBtn" onclick="setLanguage('en')" type="button">EN</button><button class="px-2.5 py-1 rounded-full text-slate-600 hover:text-[#4169E1] transition-all" id="langHiBtn" onclick="setLanguage('hi')" type="button">हिं</button><button class="px-2.5 py-1 rounded-full text-slate-600 hover:text-[#4169E1] transition-all" id="langBnBtn" onclick="setLanguage('bn')" type="button">বাংলা</button></div><a class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#4169E1] px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-[#4169E1] focus:outline-none" href="index.html" id="backHomeLink"><span class="material-symbols-outlined text-base">arrow_back</span><span data-i18n="backHome">Back to Home</span></a></div></header>
+<!-- Main Centered Content Container -->
+<main class="w-full flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 z-10"><div class="w-full max-w-[500px] mx-auto relative z-10"><div aria-hidden="true" class="dqbg-card-glow"></div><div class="text-center mb-5 sm:mb-6 relative z-10"><h1 class="text-3xl sm:text-[42px] leading-tight font-extrabold tracking-tight"><span class="text-[#4169E1]">Dukaan</span><span class="text-[#FF6B4A]" style="-webkit-text-stroke: 2px #131B2E; paint-order: stroke;">IQ</span></h1><p class="font-baloo text-base sm:text-lg font-bold text-slate-700 mt-0.5">(दुकान<span class="text-[#FF6B4A]">IQ</span>)</p><p class="text-xs sm:text-sm font-medium text-slate-600 mt-1" data-i18n="tagline" id="appTagline">Your Shop. Your Language. Your Voice.</p></div><div class="hidden mb-4 bg-white border border-blue-200 shadow-md rounded-2xl p-4 text-center animate-fade-in relative z-10" id="alreadyLoggedInBanner"><div class="flex items-center justify-center gap-1.5 text-[#4169E1] text-xs font-bold mb-1"><span class="material-symbols-outlined text-base">verified</span><span data-i18n="alreadyLoggedIn">Already Logged In</span></div><p class="text-xs text-slate-600 mb-0.5" data-i18n="activeSessionDetected">Active session detected:</p><p class="text-sm font-bold text-slate-900" id="activeUserLabel"></p><div class="flex items-center justify-center gap-2 mt-3"><button class="text-xs font-bold px-4 py-2 rounded-xl bg-[#4169E1] hover:bg-blue-700 text-white shadow-sm transition-colors flex items-center gap-1" onclick="goToDashboard()" type="button"><span data-i18n="openDashboard">Go to Dashboard</span><span class="material-symbols-outlined text-sm">arrow_forward</span></button><button class="text-xs font-semibold px-3 py-2 text-slate-600 hover:text-red-600 transition-colors" onclick="logoutSession()" type="button"><span data-i18n="switchAccount">Switch Account</span></button></div></div><div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-blue-900/5 p-6 sm:p-7 relative z-10 overflow-hidden"><div aria-label="Authentication Type" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl mb-4" role="tablist"><button aria-controls="loginContainer" aria-selected="false" class="h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-transparent text-slate-700 hover:text-brand-royal flex items-center justify-center gap-1.5 cursor-pointer" id="tabLogin" onclick="switchAuthMode('login')" role="tab" type="button"><span class="material-symbols-outlined text-lg">login</span><span data-i18n="tabLogin">Login</span></button><button aria-controls="signupContainer" aria-selected="true" class="h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-[#214FC7] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer" id="tabSignup" onclick="switchAuthMode('signup')" role="tab" type="button"><span class="material-symbols-outlined text-lg">app_registration</span><span data-i18n="tabSignup">Sign Up</span></button></div><div class="mb-4 px-3 py-2 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center justify-between"><span class="text-xs font-medium text-slate-700" id="rolePromptText">Aap kaun hain? Apna role chunein.</span><span class="text-[10px] font-bold text-[#4169E1] uppercase tracking-wider bg-white px-2 py-0.5 rounded-full border border-blue-200">Role Select</span></div><div class="mb-5" id="loginRoleSelector"><div class="grid grid-cols-2 gap-2.5"><label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#4169E1] bg-blue-50/70 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-900 shadow-xs" id="lbl_login_shopkeeper"><input checked="checked" class="w-4 h-4 text-[#4169E1] focus:ring-[#4169E1] cursor-pointer" name="loginRoleRadio" onchange="handleRoleChange('login', 'shopkeeper')" type="radio" value="shopkeeper"><span>Shopkeeper</span></label><label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-700" id="lbl_login_dealer"><input class="w-4 h-4 text-[#4169E1] focus:ring-[#4169E1] cursor-pointer" name="loginRoleRadio" onchange="handleRoleChange('login', 'dealer')" type="radio" value="dealer"><span>Dealer</span></label></div></div><div class="mb-5 hidden" id="signupRoleSelector"><div class="grid grid-cols-2 gap-2.5"><label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#4169E1] bg-blue-50/70 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-900 shadow-xs" id="lbl_signup_shopkeeper"><input checked="checked" class="w-4 h-4 text-[#4169E1] focus:ring-[#4169E1] cursor-pointer" name="signupRoleRadio" onchange="handleRoleChange('signup', 'shopkeeper')" type="radio" value="shopkeeper"><span>Shopkeeper</span></label><label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-700" id="lbl_signup_dealer"><input class="w-4 h-4 text-[#4169E1] focus:ring-[#4169E1] cursor-pointer" name="signupRoleRadio" onchange="handleRoleChange('signup', 'dealer')" type="radio" value="dealer"><span>Dealer</span></label></div></div><div aria-live="polite" class="hidden mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium animate-fade-in border flex items-start gap-2.5" id="statusNotification" role="alert"><span class="material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5" id="statusIcon">info</span><div class="flex-1"><span id="statusText"></span><div class="hidden mt-1.5" id="mismatchSwitchBtnContainer"><button class="text-xs font-bold text-white bg-[#4169E1] hover:bg-blue-700 px-3 py-1 rounded-lg shadow-xs" onclick="quickSwitchRoleFromError()" type="button">Switch to Dealer Role</button></div></div></div><div id="loginContainer"><form class="space-y-4" id="loginOtpForm" novalidate="" onsubmit="handleLoginSubmit(event)"><div class="space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="loginUsernameInput"><span id="loginNameLabel">Username or Shop/Business Name</span><span class="text-[11px] text-slate-400 font-normal">Optional</span></label><input class="w-full h-12 px-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 transition-all" id="loginUsernameInput" placeholder="e.g. Ramesh Sharma / Sharma Kirana" type="text"></div><div class="space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="loginIdentifierInput"><span><span>Phone Number</span> <span class="text-brand-error">*</span></span><span class="text-[11px] text-slate-400 font-normal">+91 Indian Mobile</span></label><div class="flex items-center rounded-xl border border-slate-300 focus-within:border-[#4169E1] focus-within:ring-2 focus-within:ring-[#4169E1]/20 bg-white transition-all overflow-hidden"><span class="h-12 px-3 bg-slate-50 border-r border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 flex items-center select-none">🇮🇳 +91</span><input class="w-full h-12 px-3 text-slate-900 text-sm placeholder:text-slate-400 bg-transparent focus:outline-none" id="loginIdentifierInput" inputmode="numeric" maxlength="10" oninput="handlePhoneFilter(this, 'login')" placeholder="9876543210" type="tel"></div><p class="text-[11px] text-slate-500" id="loginIdentifierHelper">Enter 10-digit mobile number starting with 6, 7, 8, or 9</p><p class="hidden text-xs text-brand-error font-medium" id="loginIdentifierError" role="alert"></p></div><div class="pt-0.5" id="loginSendOtpContainer"><button class="w-full h-12 rounded-xl bg-[#4169E1] hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#4169E1] focus:ring-offset-2 shadow-sm cursor-pointer" id="loginSendOtpBtn" onclick="handleSendLoginOtp()" type="button"><span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="loginSendOtpSpinner"></span><span class="material-symbols-outlined text-lg" id="loginSendOtpIcon">sms</span><span id="loginSendOtpText">Send OTP</span></button></div><div class="hidden space-y-3 pt-3 border-t border-slate-100 animate-fade-in" id="loginOtpSection"><div class="flex items-center justify-between"><label class="block text-xs sm:text-sm font-semibold text-slate-900"><span>Enter 6-Digit OTP</span> <span class="text-brand-error">*</span></label><span class="text-[11px] text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full font-bold">Demo OTP: 123456</span></div><div aria-label="Six digit verification code" class="flex items-center justify-between gap-1 sm:gap-2" role="group"><input aria-label="OTP Digit 1" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="0" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 2" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="1" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 3" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="2" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 4" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="3" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 5" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="4" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 6" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="5" inputmode="numeric" maxlength="1" type="text"></div><div class="flex items-center justify-between pt-0.5"><p class="hidden text-xs text-brand-error font-medium" id="loginOtpError" role="alert"></p><div class="ml-auto flex items-center gap-1"><button class="text-xs font-semibold text-[#4169E1] hover:underline focus:outline-none cursor-pointer" id="loginResendOtpBtn" onclick="handleResendLoginOtp()" type="button">Resend OTP</button><span class="text-xs text-slate-400" id="loginCountdownTimer"></span></div></div><div class="pt-1.5"><button class="w-full h-12 rounded-xl bg-[#4169E1] hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4169E1] focus:ring-offset-2 cursor-pointer" id="loginSubmitBtn" type="submit"><span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="loginSubmitSpinner"></span><span class="material-symbols-outlined text-lg">verified_user</span><span id="loginSubmitBtnText">Verify &amp; Login</span></button></div></div><div class="pt-1"><div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="text-[11px] font-semibold text-slate-600">Quick Demo:</span><div class="flex items-center gap-1.5"><button type="button" onclick="fillDemoAccount('shopkeeper')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-[#214FC7] text-[11px] font-bold transition-colors cursor-pointer">🏪 Shopkeeper</button><button type="button" onclick="fillDemoAccount('dealer')" class="px-2.5 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-[#a43c12] text-[11px] font-bold transition-colors cursor-pointer">🚚 Dealer</button></div></div></div><div class="pt-1"><button class="w-full py-2.5 px-3 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100/60 text-blue-900 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer" onclick="triggerVoiceSoundboxLogin()" type="button"><span class="material-symbols-outlined text-lg text-[#4169E1] animate-pulse">volume_up</span><span>Simulate Voice Soundbox Login (Chime)</span></button></div></form><div class="pt-3 text-center border-t border-slate-100"><p class="text-xs text-slate-600">New here? <button class="font-bold text-[#4169E1] hover:underline focus:outline-none cursor-pointer ml-1" onclick="switchAuthMode('signup')" type="button">Sign up</button></p></div></div><div class="hidden" id="signupContainer"><form class="space-y-4" id="signupForm" novalidate="" onsubmit="handleSignupSubmit(event)"><div class="space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="signupShopName"><span id="signupShopLabel">Shop / Business Name</span><span class="text-brand-error">*</span></label><input class="w-full h-12 px-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 transition-all" id="signupShopName" placeholder="e.g. Sharma Kirana Store" type="text"><p class="hidden text-xs text-brand-error font-medium" id="signupShopNameError" role="alert"></p></div><div class="space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="signupOwnerName"><span id="signupOwnerLabel">Username / Owner Name</span><span class="text-brand-error">*</span></label><input class="w-full h-12 px-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 transition-all" id="signupOwnerName" placeholder="e.g. Ramesh Sharma" type="text"><p class="hidden text-xs text-brand-error font-medium" id="signupOwnerNameError" role="alert"></p></div><div class="space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="signupPhone"><span><span>Phone Number</span> <span class="text-brand-error">*</span></span><span class="text-[11px] text-slate-400 font-normal">+91 Indian Mobile</span></label><div class="flex items-center rounded-xl border border-slate-300 focus-within:border-[#4169E1] focus-within:ring-2 focus-within:ring-[#4169E1]/20 bg-white transition-all overflow-hidden"><span class="h-12 px-3 bg-slate-50 border-r border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 flex items-center select-none">🇮🇳 +91</span><input class="w-full h-12 px-3 text-slate-900 text-sm placeholder:text-slate-400 bg-transparent focus:outline-none" id="signupPhone" inputmode="numeric" maxlength="10" oninput="handlePhoneFilter(this)" placeholder="9876543210" type="tel"></div><p class="text-[11px] text-slate-500">Enter 10-digit mobile number starting with 6, 7, 8, or 9</p><p class="hidden text-xs text-brand-error font-medium" id="signupPhoneError" role="alert"></p></div><div id="signupShopkeeperFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <div class="space-y-1.5">
+    <label class="block text-xs font-semibold text-slate-900" for="signupCategory" data-i18n="categoryLabel">Shop Category</label>
+    <select id="signupCategory" class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-medium focus:outline-none focus:border-[#4169E1]">
+      <option value="Kirana & General Store">Kirana &amp; General Store</option>
+      <option value="Grocery & Provision">Grocery &amp; Provision</option>
+      <option value="Dairy & Bakery">Dairy &amp; Bakery</option>
+      <option value="Fruits & Vegetables">Fruits &amp; Vegetables</option>
+      <option value="Medical & Chemist">Medical &amp; Chemist</option>
+    </select>
+  </div>
+  <div class="space-y-1.5">
+    <label class="block text-xs font-semibold text-slate-900" for="signupLanguage" data-i18n="prefLangLabel">Preferred Language</label>
+    <select id="signupLanguage" class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs font-medium focus:outline-none focus:border-[#4169E1]">
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="bn">বাংলা (Bengali)</option>
+      <option value="en">English</option>
+      <option value="hinglish">Hinglish</option>
+      <option value="benglish">Benglish</option>
+    </select>
+  </div>
+</div>
+<div id="signupDealerFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <div class="space-y-1.5">
+    <label class="block text-xs font-semibold text-slate-900" for="signupDealerCity">City / Depot Area <span class="text-brand-error">*</span></label>
+    <input id="signupDealerCity" type="text" placeholder="e.g. Okhla Phase III, Delhi" class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#4169E1]">
+    <p id="signupDealerCityError" class="hidden text-xs text-brand-error font-medium" role="alert"></p>
+  </div>
+  <div class="space-y-1.5">
+    <label class="block text-xs font-semibold text-slate-900" for="signupDealerGstin">GSTIN <span class="text-[10px] text-slate-400 font-normal">(Optional)</span></label>
+    <input id="signupDealerGstin" type="text" maxlength="15" placeholder="e.g. 07AABCU9603R1ZN" class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs uppercase placeholder:text-slate-400 focus:outline-none focus:border-[#4169E1]">
+  </div>
+</div>
+<div class="pt-0.5" id="signupSendOtpContainer"><button class="w-full h-12 rounded-xl bg-[#4169E1] hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#4169E1] focus:ring-offset-2 shadow-sm cursor-pointer" id="signupSendOtpBtn" onclick="handleSendSignupOtp()" type="button"><span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="signupSendOtpSpinner"></span><span class="material-symbols-outlined text-lg" id="signupSendOtpIcon">sms</span><span id="signupSendOtpText">Send OTP</span></button></div><div class="hidden space-y-3 pt-3 border-t border-slate-100 animate-fade-in" id="signupOtpSection"><div class="flex items-center justify-between"><label class="block text-xs sm:text-sm font-semibold text-slate-900"><span>Enter 6-Digit OTP</span> <span class="text-brand-error">*</span></label><span class="text-[11px] text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full font-bold">Demo OTP: 123456</span></div><div aria-label="Six digit verification code" class="flex items-center justify-between gap-1 sm:gap-2" role="group"><input aria-label="OTP Digit 1" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="0" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 2" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="1" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 3" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="2" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 4" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="3" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 5" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="4" inputmode="numeric" maxlength="1" type="text"><input aria-label="OTP Digit 6" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#4169E1] focus:ring-2 focus:ring-[#4169E1]/20 outline-none" data-index="5" inputmode="numeric" maxlength="1" type="text"></div><div class="flex items-center justify-between pt-0.5"><p class="hidden text-xs text-brand-error font-medium" id="signupOtpError" role="alert"></p><div class="ml-auto flex items-center gap-1"><button class="text-xs font-semibold text-[#4169E1] hover:underline focus:outline-none cursor-pointer" id="signupResendOtpBtn" onclick="handleResendSignupOtp()" type="button">Resend OTP</button><span class="text-xs text-slate-400" id="signupCountdownTimer"></span></div></div><div class="pt-1.5"><button class="w-full h-12 rounded-xl bg-[#4169E1] hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4169E1] focus:ring-offset-2 cursor-pointer" id="signupSubmitBtn" type="submit"><span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="signupSubmitSpinner"></span><span class="material-symbols-outlined text-lg">verified_user</span><span id="signupSubmitBtnText">Verify &amp; Sign Up</span></button></div></div></form><div class="pt-3 text-center border-t border-slate-100"><p class="text-xs text-slate-600">Already have an account? <button class="font-bold text-[#4169E1] hover:underline focus:outline-none cursor-pointer ml-1" onclick="switchAuthMode('login')" type="button">Login</button></p></div></div><div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-500 text-center"><span class="material-symbols-outlined text-sm text-[#4169E1]">verified</span><span data-i18n="voiceSecureReassurance">Protected by DukaanIQ 256-bit Indian Merchant Shield</span></div></div></div></main>
+<!-- Standard Footer -->
+<footer class="w-full px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 z-10 bg-white/80 backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span data-i18n="designedForKirana">Designed for Indian Kirana &amp; Retail Merchants</span>
+</div>
+<div class="flex items-center gap-4">
+<span>WCAG AA Accessible</span>
+<span>•</span>
+<span class="text-slate-500" data-i18n="securedOtp">Secured with 256-bit OTP Auth</span>
+</div>
+</footer>
+<!-- Application Logic & Scripts -->
+<script>
+  const i18nData = {
+    en: {
+      tagline: "Your Shop. Your Language. Your Voice.",
+      backHome: "Back to Home",
+      tabLogin: "Login",
+      tabSignup: "Sign Up",
+      rolePrompt: "Who are you? Choose your role.",
+      categoryLabel: "Shop Category",
+      prefLangLabel: "Preferred Language",
+      voiceSecureReassurance: "Protected by DukaanIQ 256-bit Indian Merchant Shield",
+      alreadyLoggedIn: "Already Logged In",
+      activeSessionDetected: "Active session detected:",
+      openDashboard: "Go to Dashboard",
+      switchAccount: "Switch Account",
+      designedForKirana: "Designed for Indian Kirana & Retail Merchants",
+      securedOtp: "Secured with 256-bit OTP Auth"
+    },
+    hi: {
+      tagline: "आपकी दुकान। आपकी भाषा। आपकी आवाज़।",
+      backHome: "होम पर जाएं",
+      tabLogin: "लॉगिन करें",
+      tabSignup: "साइन अप करें",
+      rolePrompt: "आप कौन हैं? अपना रोल चुनें।",
+      categoryLabel: "दुकान की श्रेणी",
+      prefLangLabel: "पसंदीदा भाषा",
+      voiceSecureReassurance: "दुकानIQ 256-बिट सुरक्षित व्यापारी नेटवर्क",
+      alreadyLoggedIn: "पहले से लॉगिन हैं",
+      activeSessionDetected: "सक्रिय सत्र मिला:",
+      openDashboard: "डैशबोर्ड खोलें",
+      switchAccount: "खाता बदलें",
+      designedForKirana: "भारतीय किराना और खुदरा व्यापारियों के लिए समर्पित",
+      securedOtp: "सुरक्षित 256-बिट OTP सत्यापन"
+    },
+    bn: {
+      tagline: "আপনার দোকান। আপনার ভাষা। আপনার আওয়াজ।",
+      backHome: "হোমে ফিরে যান",
+      tabLogin: "লগইন",
+      tabSignup: "সাইন আপ",
+      rolePrompt: "আপনি কে? আপনার ভূমিকা বেছে নিন।",
+      categoryLabel: "দোকানের ধরন",
+      prefLangLabel: "পছন্দের ভাষা",
+      voiceSecureReassurance: "DukaanIQ ২৫৬-বিট মার্চেন্ট শিল্ড দ্বারা সুরক্ষিত",
+      alreadyLoggedIn: "ইতিমধ্যেই লগইন করা আছে",
+      activeSessionDetected: "সক্রিয় সেশন:",
+      openDashboard: "ড্যাশবোর্ডে যান",
+      switchAccount: "অ্যাকাউন্ট বদলান",
+      designedForKirana: "ভারতীয় কিরানা ও পাইকারি ব্যবসায়ীদের জন্য তৈরি",
+      securedOtp: "২৫৬-বিট OTP দ্বারা সুরক্ষিত"
+    }
+  };
+
+  let currentLang = 'en';
+  let currentMode = 'login';
+  let loginRole = 'shopkeeper';
+  let signupRole = 'shopkeeper';
+  let mismatchTargetRole = null;
+  let loginOtpSent = false;
+  let signupOtpSent = false;
+  let loginResendCountdown = 0;
+  let signupResendCountdown = 0;
+  let loginCountdownInterval = null;
+  let signupCountdownInterval = null;
+
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const loginContainer = document.getElementById('loginContainer');
+  const signupContainer = document.getElementById('signupContainer');
+  const loginRoleSelector = document.getElementById('loginRoleSelector');
+  const signupRoleSelector = document.getElementById('signupRoleSelector');
+  const rolePromptText = document.getElementById('rolePromptText');
+  const statusNotification = document.getElementById('statusNotification');
+  const statusText = document.getElementById('statusText');
+  const statusIcon = document.getElementById('statusIcon');
+  const mismatchSwitchBtnContainer = document.getElementById('mismatchSwitchBtnContainer');
+  const alreadyLoggedInBanner = document.getElementById('alreadyLoggedInBanner');
+  const activeUserLabel = document.getElementById('activeUserLabel');
+
+  const loginUsernameInput = document.getElementById('loginUsernameInput');
+  const loginIdentifierInput = document.getElementById('loginIdentifierInput');
+  const loginIdentifierError = document.getElementById('loginIdentifierError');
+  const loginSendOtpBtn = document.getElementById('loginSendOtpBtn');
+  const loginSendOtpSpinner = document.getElementById('loginSendOtpSpinner');
+  const loginSendOtpText = document.getElementById('loginSendOtpText');
+  const loginOtpSection = document.getElementById('loginOtpSection');
+  const loginOtpInputs = document.querySelectorAll('.login-otp-input');
+  const loginOtpError = document.getElementById('loginOtpError');
+  const loginResendOtpBtn = document.getElementById('loginResendOtpBtn');
+  const loginCountdownTimer = document.getElementById('loginCountdownTimer');
+  const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+  const loginSubmitSpinner = document.getElementById('loginSubmitSpinner');
+  const loginSubmitBtnText = document.getElementById('loginSubmitBtnText');
+
+  const signupShopName = document.getElementById('signupShopName');
+  const signupShopNameError = document.getElementById('signupShopNameError');
+  const signupOwnerName = document.getElementById('signupOwnerName');
+  const signupOwnerNameError = document.getElementById('signupOwnerNameError');
+  const signupPhone = document.getElementById('signupPhone');
+  const signupPhoneError = document.getElementById('signupPhoneError');
+  const signupCategory = document.getElementById('signupCategory');
+  const signupLanguage = document.getElementById('signupLanguage');
+  const signupDealerCity = document.getElementById('signupDealerCity');
+  const signupDealerCityError = document.getElementById('signupDealerCityError');
+  const signupDealerGstin = document.getElementById('signupDealerGstin');
+  const signupShopkeeperFields = document.getElementById('signupShopkeeperFields');
+  const signupDealerFields = document.getElementById('signupDealerFields');
+  const signupSendOtpBtn = document.getElementById('signupSendOtpBtn');
+  const signupSendOtpSpinner = document.getElementById('signupSendOtpSpinner');
+  const signupSendOtpText = document.getElementById('signupSendOtpText');
+  const signupOtpSection = document.getElementById('signupOtpSection');
+  const signupOtpInputs = document.querySelectorAll('.signup-otp-input');
+  const signupOtpError = document.getElementById('signupOtpError');
+  const signupResendOtpBtn = document.getElementById('signupResendOtpBtn');
+  const signupCountdownTimer = document.getElementById('signupCountdownTimer');
+  const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+  const signupSubmitSpinner = document.getElementById('signupSubmitSpinner');
+  const signupSubmitBtnText = document.getElementById('signupSubmitBtnText');
+
+  function applyHashAndQueryState() {
+    const params = new URLSearchParams(window.location.search);
+    const roleParam = (params.get('role') || '').toLowerCase();
+    const hash = (window.location.hash || '').toLowerCase();
+
+    if (hash === '#signup' || hash === '#/signup') {
+      switchAuthMode('signup', false);
+    } else {
+      switchAuthMode('login', false);
+    }
+
+    if (roleParam === 'dealer' || roleParam === 'shopkeeper') {
+      setRoleRadio('login', roleParam);
+      setRoleRadio('signup', roleParam);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    applyHashAndQueryState();
+    window.addEventListener('hashchange', applyHashAndQueryState);
+    checkExistingSession();
+    setupOtpInputHandlers(loginOtpInputs, loginOtpError);
+    setupOtpInputHandlers(signupOtpInputs, signupOtpError);
+  });
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const btns = {
+      en: document.getElementById('langEnBtn'),
+      hi: document.getElementById('langHiBtn'),
+      bn: document.getElementById('langBnBtn')
+    };
+    Object.entries(btns).forEach(([k, btn]) => {
+      if (!btn) return;
+      btn.className = k === lang
+        ? 'px-2.5 py-1 rounded-full bg-white text-[#4169E1] shadow-xs font-bold transition-all'
+        : 'px-2.5 py-1 rounded-full text-slate-600 hover:text-[#4169E1] transition-all';
+    });
+
+    const dict = i18nData[lang] || i18nData.en;
+    if (rolePromptText && dict.rolePrompt) rolePromptText.textContent = dict.rolePrompt;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+  }
+
+  function switchAuthMode(mode, updateHash = true) {
+    currentMode = mode === 'signup' ? 'signup' : 'login';
+    hideNotification();
+    clearErrors();
+
+    if (updateHash && history.replaceState) {
+      history.replaceState(null, null, `#${currentMode}`);
+    }
+
+    const activeTabClass = 'h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-[#214FC7] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer';
+    const inactiveTabClass = 'h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-transparent text-slate-700 hover:text-brand-royal flex items-center justify-center gap-1.5 cursor-pointer';
+
+    if (currentMode === 'login') {
+      tabLogin.className = activeTabClass;
+      tabLogin.setAttribute('aria-selected', 'true');
+      tabSignup.className = inactiveTabClass;
+      tabSignup.setAttribute('aria-selected', 'false');
+      loginContainer.classList.remove('hidden');
+      signupContainer.classList.add('hidden');
+      loginRoleSelector.classList.remove('hidden');
+      signupRoleSelector.classList.add('hidden');
+    } else {
+      tabSignup.className = activeTabClass;
+      tabSignup.setAttribute('aria-selected', 'true');
+      tabLogin.className = inactiveTabClass;
+      tabLogin.setAttribute('aria-selected', 'false');
+      signupContainer.classList.remove('hidden');
+      loginContainer.classList.add('hidden');
+      signupRoleSelector.classList.remove('hidden');
+      loginRoleSelector.classList.add('hidden');
+    }
+  }
+
+  function setRoleRadio(mode, role) {
+    const radio = document.querySelector(`input[name="${mode}RoleRadio"][value="${role}"]`);
+    if (radio) radio.checked = true;
+    handleRoleChange(mode, role);
+  }
+
+  function handleRoleChange(mode, role) {
+    const activeCls = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border border-[#4169E1] bg-blue-50/70 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-900 shadow-xs';
+    const inactiveCls = 'flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition-all duration-150 text-xs font-semibold text-slate-700';
+
+    const skLbl = document.getElementById(`lbl_${mode}_shopkeeper`);
+    const dlLbl = document.getElementById(`lbl_${mode}_dealer`);
+    if (skLbl) skLbl.className = role === 'shopkeeper' ? activeCls : inactiveCls;
+    if (dlLbl) dlLbl.className = role === 'dealer' ? activeCls : inactiveCls;
+
+    hideNotification();
+
+    if (mode === 'login') {
+      loginRole = role;
+      const lbl = document.getElementById('loginNameLabel');
+      if (lbl) {
+        lbl.textContent = role === 'dealer' ? 'Dealer / Wholesale Business Name' : 'Username or Shop Name';
+      }
+      if (loginUsernameInput) {
+        loginUsernameInput.placeholder = role === 'dealer'
+          ? 'e.g. Mukesh Agarwal / Agro Kirana Distributors'
+          : 'e.g. Ramesh Sharma / Sharma Kirana';
+      }
+      if (loginIdentifierInput) {
+        loginIdentifierInput.placeholder = role === 'dealer' ? '9811223344' : '9876543210';
+      }
+    } else {
+      signupRole = role;
+      const shopLbl = document.getElementById('signupShopLabel');
+      const ownerLbl = document.getElementById('signupOwnerLabel');
+      if (role === 'dealer') {
+        if (shopLbl) shopLbl.textContent = 'Wholesale Business / Depot Name';
+        if (ownerLbl) ownerLbl.textContent = 'Dealer / Proprietor Name';
+        if (signupShopName) signupShopName.placeholder = 'e.g. Agro Kirana Distributors';
+        if (signupOwnerName) signupOwnerName.placeholder = 'e.g. Mukesh Agarwal';
+        signupShopkeeperFields.classList.add('hidden');
+        signupDealerFields.classList.remove('hidden');
+      } else {
+        if (shopLbl) shopLbl.textContent = 'Shop Name / दुकान का नाम';
+        if (ownerLbl) ownerLbl.textContent = 'Owner Name / मालिक का नाम';
+        if (signupShopName) signupShopName.placeholder = 'e.g. Sharma Kirana Store';
+        if (signupOwnerName) signupOwnerName.placeholder = 'e.g. Ramesh Sharma';
+        signupDealerFields.classList.add('hidden');
+        signupShopkeeperFields.classList.remove('hidden');
+      }
+    }
+  }
+
+  function quickSwitchRoleFromError() {
+    if (!mismatchTargetRole) return;
+    setRoleRadio(currentMode, mismatchTargetRole);
+    mismatchTargetRole = null;
+    hideNotification();
+  }
+
+  function fillDemoAccount(role) {
+    setRoleRadio('login', role);
+    if (role === 'dealer') {
+      loginUsernameInput.value = 'Mukesh Agarwal';
+      loginIdentifierInput.value = '9811223344';
+    } else {
+      loginUsernameInput.value = 'Ramesh Sharma';
+      loginIdentifierInput.value = '9876543210';
+    }
+    clearErrors();
+    handleSendLoginOtp();
+  }
+
+  function handlePhoneFilter(el, mode = 'signup') {
+    el.value = el.value.replace(/[^0-9]/g, '').slice(0, 10);
+    if (mode === 'login' && loginIdentifierError) loginIdentifierError.classList.add('hidden');
+    if (mode === 'signup' && signupPhoneError) signupPhoneError.classList.add('hidden');
+  }
+
+  function isValidIndianPhone(num) {
+    return /^[6-9]\d{9}$/.test(num);
+  }
+
+  async function handleSendLoginOtp() {
+    clearErrors();
+    hideNotification();
+    const phone = loginIdentifierInput.value.trim();
+
+    if (!phone || !isValidIndianPhone(phone)) {
+      showError(
+        loginIdentifierError,
+        currentLang === 'hi'
+          ? 'कृपया 6, 7, 8, या 9 से शुरू होने वाला 10 अंकों का मान्य मोबाइल नंबर दर्ज करें'
+          : 'Enter a valid 10-digit Indian phone number starting with 6-9'
+      );
+      return;
+    }
+
+    loginSendOtpBtn.disabled = true;
+    loginSendOtpSpinner.classList.remove('hidden');
+    loginSendOtpText.textContent = currentLang === 'hi' ? 'ओटीपी भेजा जा रहा है...' : 'Sending OTP...';
+
+    try {
+      await window.DukaanAPI.auth.requestLoginOtp({ role: loginRole, mobile: phone });
+      loginSendOtpText.textContent = currentLang === 'hi' ? 'ओटीपी भेजा गया ✓' : 'OTP Sent ✓';
+      loginOtpSent = true;
+      loginOtpSection.classList.remove('hidden');
+      if (loginOtpInputs[0]) loginOtpInputs[0].focus();
+      showNotification(
+        currentLang === 'hi'
+          ? `+91 ${phone} पर 6 अंकों का OTP भेजा गया। (डेमो OTP: 123456)`
+          : `6-Digit OTP sent to +91 ${phone} (${loginRole.toUpperCase()}). Demo OTP: 123456`,
+        'success'
+      );
+      startCountdown('login', 30);
+    } catch (err) {
+      loginSendOtpText.textContent = 'Send OTP';
+      if (err && err.detail && err.detail.code === 'ROLE_MISMATCH') {
+        mismatchTargetRole = err.detail.registered_role;
+        const cap = mismatchTargetRole.charAt(0).toUpperCase() + mismatchTargetRole.slice(1);
+        const switchBtn = mismatchSwitchBtnContainer.querySelector('button');
+        if (switchBtn) switchBtn.textContent = `Switch to ${cap} Role`;
+        showNotification(err.message, 'error', true);
+      } else {
+        showNotification(err.message || 'Unable to send OTP', 'error');
+      }
+    } finally {
+      loginSendOtpSpinner.classList.add('hidden');
+      loginSendOtpBtn.disabled = false;
+    }
+  }
+
+  function handleResendLoginOtp() {
+    if (!loginOtpSent || loginResendCountdown > 0) return;
+    loginOtpInputs.forEach((i) => (i.value = ''));
+    handleSendLoginOtp();
+  }
+
+  async function handleSendSignupOtp() {
+    clearErrors();
+    hideNotification();
+    const shopName = signupShopName.value.trim();
+    const ownerName = signupOwnerName.value.trim();
+    const phone = signupPhone.value.trim();
+    const dealerCity = signupDealerCity ? signupDealerCity.value.trim() : '';
+
+    let hasError = false;
+    if (!shopName || shopName.length < 2) {
+      showError(signupShopNameError, 'Please enter a valid shop or business name');
+      hasError = true;
+    }
+    if (!ownerName || ownerName.length < 2) {
+      showError(signupOwnerNameError, 'Please enter owner / proprietor name');
+      hasError = true;
+    }
+    if (!phone || !isValidIndianPhone(phone)) {
+      showError(signupPhoneError, 'Enter a valid 10-digit Indian phone number (starts with 6-9)');
+      hasError = true;
+    }
+    if (signupRole === 'dealer' && (!dealerCity || dealerCity.length < 2)) {
+      showError(signupDealerCityError, 'Please enter your city / depot area');
+      hasError = true;
+    }
+    if (hasError) return;
+
+    signupSendOtpBtn.disabled = true;
+    signupSendOtpSpinner.classList.remove('hidden');
+    signupSendOtpText.textContent = 'Sending OTP...';
+
+    try {
+      await window.DukaanAPI.auth.requestSignupOtp({
+        role: signupRole,
+        mobile: phone,
+        full_name: ownerName,
+        language: signupLanguage ? signupLanguage.value : 'hi',
+        shop_name: signupRole === 'shopkeeper' ? shopName : undefined,
+        shop_category: signupRole === 'shopkeeper' && signupCategory ? signupCategory.value : undefined,
+        dealer_business_name: signupRole === 'dealer' ? shopName : undefined,
+        dealer_city: signupRole === 'dealer' ? dealerCity : undefined,
+        dealer_gstin: signupRole === 'dealer' && signupDealerGstin ? signupDealerGstin.value.trim().toUpperCase() : undefined
+      });
+
+      signupSendOtpText.textContent = 'OTP Sent ✓';
+      signupOtpSent = true;
+      signupOtpSection.classList.remove('hidden');
+      if (signupOtpInputs[0]) signupOtpInputs[0].focus();
+      showNotification(`OTP sent to +91 ${phone} (${signupRole.toUpperCase()}). Demo OTP: 123456`, 'success');
+      startCountdown('signup', 30);
+    } catch (err) {
+      signupSendOtpText.textContent = 'Send OTP';
+      if (err && err.detail && err.detail.code === 'ROLE_MISMATCH') {
+        mismatchTargetRole = err.detail.registered_role;
+        const cap = mismatchTargetRole.charAt(0).toUpperCase() + mismatchTargetRole.slice(1);
+        const switchBtn = mismatchSwitchBtnContainer.querySelector('button');
+        if (switchBtn) switchBtn.textContent = `Switch to ${cap} Role`;
+        showNotification(err.message, 'error', true);
+      } else {
+        showNotification(err.message || 'Unable to send OTP', 'error');
+      }
+    } finally {
+      signupSendOtpSpinner.classList.add('hidden');
+      signupSendOtpBtn.disabled = false;
+    }
+  }
+
+  function handleResendSignupOtp() {
+    if (!signupOtpSent || signupResendCountdown > 0) return;
+    signupOtpInputs.forEach((i) => (i.value = ''));
+    handleSendSignupOtp();
+  }
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    clearErrors();
+    const phone = loginIdentifierInput.value.trim();
+    if (!phone || !isValidIndianPhone(phone)) {
+      showError(loginIdentifierError, 'Enter a valid 10-digit Indian phone number starting with 6-9');
+      return;
+    }
+    if (!loginOtpSent) {
+      await handleSendLoginOtp();
+      return;
+    }
+
+    let otpCode = '';
+    loginOtpInputs.forEach((i) => (otpCode += i.value.trim()));
+    if (!/^\d{6}$/.test(otpCode)) {
+      showError(loginOtpError, 'Please enter 6-digit OTP (Demo: 123456)');
+      return;
+    }
+
+    loginSubmitBtn.disabled = true;
+    loginSubmitSpinner.classList.remove('hidden');
+    loginSubmitBtnText.textContent = 'Verifying OTP...';
+
+    try {
+      const res = await window.DukaanAPI.auth.verifyLoginOtp({
+        role: loginRole,
+        mobile: phone,
+        otp: otpCode,
+        username: loginUsernameInput ? loginUsernameInput.value.trim() : ''
+      });
+      const user = res.user || {};
+      const sessionPayload = {
+        token: res.token || 'dq_tok_' + Date.now(),
+        role: user.role || loginRole,
+        fullName: user.fullName || loginUsernameInput.value.trim() || 'Merchant',
+        businessName: user.businessName || (loginRole === 'dealer' ? 'Agro Kirana Distributors' : 'Sharma Kirana Store'),
+        mobile: user.mobile || phone,
+        category: user.category || '',
+        city: user.city || '',
+        gstin: user.gstin || '',
+        language: user.language || currentLang,
+        loginTime: new Date().toISOString()
+      };
+      window.DukaanAuth.setSession(sessionPayload);
+      const targetName = sessionPayload.role === 'dealer' ? 'Dealer Wholesale Dashboard' : 'Shopkeeper Kirana OS';
+      showNotification(`Login successful! Opening ${targetName}...`, 'success');
+      setTimeout(() => window.DukaanAuth.redirectToRoleDashboard(sessionPayload.role), 450);
+    } catch (err) {
+      showError(loginOtpError, err.message || 'Verification failed');
+    } finally {
+      loginSubmitBtn.disabled = false;
+      loginSubmitSpinner.classList.add('hidden');
+      loginSubmitBtnText.textContent = 'Verify & Login';
+    }
+  }
+
+  async function handleSignupSubmit(e) {
+    e.preventDefault();
+    clearErrors();
+    if (!signupOtpSent) {
+      await handleSendSignupOtp();
+      return;
+    }
+
+    let otpCode = '';
+    signupOtpInputs.forEach((i) => (otpCode += i.value.trim()));
+    if (!/^\d{6}$/.test(otpCode)) {
+      showError(signupOtpError, 'Please enter the 6-digit OTP (Demo: 123456)');
+      return;
+    }
+
+    const shopName = signupShopName.value.trim();
+    const ownerName = signupOwnerName.value.trim();
+    const phone = signupPhone.value.trim();
+    const dealerCity = signupDealerCity ? signupDealerCity.value.trim() : '';
+    const dealerGstin = signupDealerGstin ? signupDealerGstin.value.trim().toUpperCase() : '';
+
+    signupSubmitBtn.disabled = true;
+    signupSubmitSpinner.classList.remove('hidden');
+    signupSubmitBtnText.textContent = 'Creating Profile...';
+
+    try {
+      const res = await window.DukaanAPI.auth.verifySignupOtp({
+        role: signupRole,
+        mobile: phone,
+        otp: otpCode,
+        full_name: ownerName,
+        language: signupLanguage ? signupLanguage.value : 'hi',
+        shop_name: signupRole === 'shopkeeper' ? shopName : undefined,
+        shop_category: signupRole === 'shopkeeper' && signupCategory ? signupCategory.value : undefined,
+        dealer_business_name: signupRole === 'dealer' ? shopName : undefined,
+        dealer_city: signupRole === 'dealer' ? dealerCity : undefined,
+        dealer_gstin: signupRole === 'dealer' ? dealerGstin : undefined
+      });
+      const user = res.user || {};
+      const sessionPayload = {
+        token: res.token || 'dq_tok_' + Date.now(),
+        role: user.role || signupRole,
+        fullName: user.fullName || ownerName,
+        businessName: user.businessName || shopName,
+        mobile: user.mobile || phone,
+        category: user.category || '',
+        city: user.city || dealerCity || '',
+        gstin: user.gstin || dealerGstin || '',
+        language: user.language || (signupLanguage ? signupLanguage.value : 'hi'),
+        loginTime: new Date().toISOString()
+      };
+      window.DukaanAuth.setSession(sessionPayload);
+      const targetName = sessionPayload.role === 'dealer' ? 'Dealer Wholesale Dashboard' : 'Shopkeeper Kirana OS';
+      showNotification(`Account created! Welcome ${sessionPayload.businessName}. Opening ${targetName}...`, 'success');
+      setTimeout(() => window.DukaanAuth.redirectToRoleDashboard(sessionPayload.role), 500);
+    } catch (err) {
+      showError(signupOtpError, err.message || 'Sign up verification failed');
+    } finally {
+      signupSubmitBtn.disabled = false;
+      signupSubmitSpinner.classList.add('hidden');
+      signupSubmitBtnText.textContent = 'Verify & Sign Up';
+    }
+  }
+
+  function triggerVoiceSoundboxLogin() {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(880.0, audioCtx.currentTime + 0.12);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.5);
+    } catch (_) {}
+
+    const activeRole = loginRole || 'shopkeeper';
+    const sessionPayload = activeRole === 'dealer'
+      ? {
+          token: 'soundbox_' + Date.now(),
+          role: 'dealer',
+          fullName: 'Mukesh Agarwal',
+          businessName: 'Agro Kirana Distributors Pvt. Ltd.',
+          mobile: '9811223344',
+          category: 'FMCG & Grains Wholesale',
+          city: 'Central Okhla Phase III, New Delhi',
+          gstin: '07AABCU9603R1ZN',
+          language: 'hi',
+          loginMethod: 'soundbox'
+        }
+      : {
+          token: 'soundbox_' + Date.now(),
+          role: 'shopkeeper',
+          fullName: 'Ramesh Sharma',
+          businessName: 'Sharma Kirana Store',
+          mobile: '9876543210',
+          category: 'Kirana & General Store',
+          city: 'Connaught Place, New Delhi',
+          language: 'hi',
+          loginMethod: 'soundbox'
+        };
+
+    loginIdentifierInput.value = sessionPayload.mobile;
+    window.DukaanAuth.setSession(sessionPayload);
+    showNotification(`🔔 Soundbox paired for ${sessionPayload.businessName}! Opening ${activeRole} dashboard...`, 'success');
+    setTimeout(() => window.DukaanAuth.redirectToRoleDashboard(sessionPayload.role), 600);
+  }
+
+  function goToDashboard() {
+    const session = window.DukaanAuth.getSession();
+    if (session && session.role) {
+      window.DukaanAuth.redirectToRoleDashboard(session.role);
+    }
+  }
+
+  function logoutSession() {
+    window.DukaanAuth.clearSession();
+    alreadyLoggedInBanner.classList.add('hidden');
+    showNotification('Session cleared. Please sign in to continue.', 'success');
+  }
+
+  function checkExistingSession() {
+    const user = window.DukaanAuth.getSession();
+    if (user && user.role) {
+      alreadyLoggedInBanner.classList.remove('hidden');
+      const roleTag = user.role === 'dealer' ? 'Dealer' : 'Shopkeeper';
+      activeUserLabel.textContent = `[${roleTag}] ${user.businessName || ''} • ${user.fullName || ''} (+91 ${user.mobile || ''})`;
+    } else {
+      alreadyLoggedInBanner.classList.add('hidden');
+    }
+  }
+
+  function startCountdown(type, seconds) {
+    if (type === 'login') {
+      loginResendCountdown = seconds;
+      loginResendOtpBtn.classList.add('pointer-events-none', 'text-slate-400');
+      loginCountdownTimer.textContent = `(${loginResendCountdown}s)`;
+      if (loginCountdownInterval) clearInterval(loginCountdownInterval);
+      loginCountdownInterval = setInterval(() => {
+        loginResendCountdown--;
+        if (loginResendCountdown <= 0) {
+          clearInterval(loginCountdownInterval);
+          loginCountdownTimer.textContent = '';
+          loginResendOtpBtn.classList.remove('pointer-events-none', 'text-slate-400');
+        } else {
+          loginCountdownTimer.textContent = `(${loginResendCountdown}s)`;
+        }
+      }, 1000);
+    } else {
+      signupResendCountdown = seconds;
+      signupResendOtpBtn.classList.add('pointer-events-none', 'text-slate-400');
+      signupCountdownTimer.textContent = `(${signupResendCountdown}s)`;
+      if (signupCountdownInterval) clearInterval(signupCountdownInterval);
+      signupCountdownInterval = setInterval(() => {
+        signupResendCountdown--;
+        if (signupResendCountdown <= 0) {
+          clearInterval(signupCountdownInterval);
+          signupCountdownTimer.textContent = '';
+          signupResendOtpBtn.classList.remove('pointer-events-none', 'text-slate-400');
+        } else {
+          signupCountdownTimer.textContent = `(${signupResendCountdown}s)`;
+        }
+      }, 1000);
+    }
+  }
+
+  function setupOtpInputHandlers(inputList, errorEl) {
+    inputList.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = val ? val[val.length - 1] : '';
+        if (val && index < inputList.length - 1) inputList[index + 1].focus();
+        if (errorEl) errorEl.classList.add('hidden');
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) inputList[index - 1].focus();
+        else if (e.key === 'ArrowLeft' && index > 0) inputList[index - 1].focus();
+        else if (e.key === 'ArrowRight' && index < inputList.length - 1) inputList[index + 1].focus();
+      });
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+        const digits = pasteData.replace(/[^0-9]/g, '').slice(0, 6);
+        if (digits) {
+          digits.split('').forEach((digit, i) => {
+            if (inputList[i]) inputList[i].value = digit;
+          });
+          inputList[Math.min(digits.length, inputList.length - 1)].focus();
+          if (errorEl) errorEl.classList.add('hidden');
+        }
+      });
+    });
+  }
+
+  function showNotification(msg, type = 'success', showSwitch = false) {
+    statusText.textContent = msg;
+    statusNotification.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+    if (mismatchSwitchBtnContainer) {
+      mismatchSwitchBtnContainer.classList.toggle('hidden', !showSwitch);
+    }
+    if (type === 'error') {
+      statusNotification.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+      statusIcon.textContent = 'error';
+      statusIcon.className = 'material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5 text-red-600';
+    } else {
+      statusNotification.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+      statusIcon.textContent = 'check_circle';
+      statusIcon.className = 'material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5 text-emerald-600';
+    }
+  }
+
+  function hideNotification() {
+    statusNotification.classList.add('hidden');
+    if (mismatchSwitchBtnContainer) mismatchSwitchBtnContainer.classList.add('hidden');
+  }
+
+  function showError(el, msg) {
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  function clearErrors() {
+    [loginIdentifierError, loginOtpError, signupShopNameError, signupOwnerNameError, signupPhoneError, signupDealerCityError, signupOtpError].forEach((el) => {
+      if (el) el.classList.add('hidden');
+    });
+  }
+</script>
+</body></html>

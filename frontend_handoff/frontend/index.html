@@ -1,0 +1,1486 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>Dukaan IQ — Your Shop. Your Language. Your Voice.</title>
+<!-- Google Fonts: Poppins, Noto Sans Devanagari, Noto Sans Bengali -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700&amp;family=Noto+Sans+Devanagari:wght@500;600;700&amp;family=Poppins:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+    /* CSS RESET & VARIABLES */
+    :root {
+      --color-white: #ffffff;
+      --color-blue: #1D4ED8;
+      --color-deep-blue: #1E3A8A;
+      --color-orange: #F97316;
+      --color-slate-gray: #475569;
+      --color-light-bg: #F5F9FF;
+      --color-border: #E2E8F0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* Zero scrollbars across any viewport */
+      background-color: var(--color-white);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       CENTER LOCK: Requirement 4 - Fixed Background Canvas & Ambient Lights
+       ========================================================================== */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0%, var(--color-light-bg) 100%);
+    }
+
+    /* Ambient slowly drifting blurred circles */
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .ambient-blue {
+      width: clamp(300px, 48vw, 680px);
+      height: clamp(300px, 48vw, 680px);
+      background: #BFDBFE;
+      top: -12%;
+      left: -10%;
+      animation: ambientFloat1 22s ease-in-out infinite alternate;
+    }
+    .ambient-orange {
+      width: clamp(280px, 44vw, 620px);
+      height: clamp(280px, 44vw, 620px);
+      background: #FED7AA;
+      bottom: -12%;
+      right: -10%;
+      animation: ambientFloat2 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientFloat1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(80px, 60px, 0) scale(1.15); }
+    }
+    @keyframes ambientFloat2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-70px, -50px, 0) scale(1.12); }
+    }
+
+    /* ==========================================================================
+       VIBRANT ANIMATED BACKGROUND LAYERS
+       ========================================================================== */
+    #fish-track-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    #icon-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* Center Readable Backdrop Fog so center text stands out with 100% clarity */
+    .center-clarity-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(320px, 64vw, 840px);
+      height: clamp(320px, 62vh, 660px);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0) 80%);
+      pointer-events: none;
+      z-index: 4;
+      filter: blur(14px);
+    }
+
+    /* Bold Floating Grocery Element Item */
+    .grocery-icon-item {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.8s ease-out;
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.12));
+    }
+
+    /* Dynamic Keyframes for Diverse Movement */
+    @keyframes iconFloatGentle {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-20px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+    }
+    @keyframes iconFloatBob {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(var(--rot, 0deg)); }
+      33% { transform: translateY(-16px) translateX(8px) rotate(calc(var(--rot, 0deg) - 4deg)); }
+      66% { transform: translateY(-8px) translateX(-8px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+    }
+    @keyframes marigoldSpinDrift {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(180deg); }
+      100% { transform: translateY(0px) rotate(360deg); }
+    }
+    @keyframes coinSpin3D {
+      0%, 100% { transform: translateY(0px) rotateY(0deg) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-14px) rotateY(180deg) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes badgePulseFloat {
+      0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 6px 14px rgba(29, 78, 216, 0.18)); }
+      50% { transform: translateY(-15px) scale(1.06); filter: drop-shadow(0 12px 24px rgba(249, 115, 22, 0.35)); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleY(1); opacity: 0.8; }
+      50% { transform: translateY(-4px) scaleY(1.2); opacity: 0.4; }
+      100% { transform: translateY(0) scaleY(1); opacity: 0.8; }
+    }
+    @keyframes soundRipples {
+      0% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0.2; transform: scale(0.85); }
+    }
+
+    /* Swimming Fish Specific Movements */
+    .swimming-fish-actor {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 8px 16px rgba(29, 78, 216, 0.16));
+    }
+    .swimming-fish-actor.dir-ltr {
+      animation: fishSwimAcrossLTR var(--duration, 28s) linear infinite;
+    }
+    .swimming-fish-actor.dir-rtl {
+      animation: fishSwimAcrossRTL var(--duration, 32s) linear infinite;
+    }
+
+    @keyframes fishSwimAcrossLTR {
+      0% { transform: translate3d(-140px, 0, 0); }
+      25% { transform: translate3d(28vw, -22px, 0); }
+      50% { transform: translate3d(55vw, 15px, 0); }
+      75% { transform: translate3d(80vw, -18px, 0); }
+      100% { transform: translate3d(calc(100vw + 160px), 8px, 0); }
+    }
+    @keyframes fishSwimAcrossRTL {
+      0% { transform: translate3d(calc(100vw + 140px), 0, 0) scaleX(-1); }
+      25% { transform: translate3d(75vw, 20px, 0) scaleX(-1); }
+      50% { transform: translate3d(48vw, -16px, 0) scaleX(-1); }
+      75% { transform: translate3d(22vw, 18px, 0) scaleX(-1); }
+      100% { transform: translate3d(-160px, -6px, 0) scaleX(-1); }
+    }
+    @keyframes finWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes tailWaggle {
+      0%, 100% { transform: scaleX(1) skewY(0deg); }
+      50% { transform: scaleX(0.88) skewY(10deg); }
+    }
+
+    .fish-fin {
+      transform-origin: 30px 18px;
+      animation: finWiggle 0.6s ease-in-out infinite;
+    }
+    .fish-tail {
+      transform-origin: 45px 18px;
+      animation: tailWaggle 0.45s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       CORNER NAVIGATION & OVERLAYS (Fixed / Absolute)
+       ========================================================================== */
+    .corner-header-left {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: max(20px, env(safe-area-inset-left));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mini-badge {
+      width: clamp(38px, 5vw, 46px);
+      height: clamp(38px, 5vw, 46px);
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(29, 78, 216, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08);
+    }
+
+    .brand-mini-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-mini-name {
+      font-size: clamp(14px, 1.8vw, 17px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--color-blue);
+      letter-spacing: -0.02em;
+    }
+    .brand-mini-name span {
+      color: var(--color-orange);
+    }
+
+    .engine-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #166534;
+      letter-spacing: 0.03em;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #22C55E;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .corner-header-right {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(20px, env(safe-area-inset-right));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(40px, 5vw, 48px);
+      padding: 0 clamp(18px, 2.5vw, 26px);
+      font-size: clamp(14px, 1.6vw, 16px);
+      font-weight: 700;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+      white-space: nowrap;
+      outline-offset: 3px;
+    }
+    .btn-auth:focus-visible {
+      outline: 3px solid var(--color-blue);
+    }
+    .btn-auth:hover {
+      transform: translateY(-2px);
+    }
+    .btn-auth:active {
+      transform: translateY(0);
+    }
+
+    .btn-login {
+      background: var(--color-white);
+      color: var(--color-blue);
+      border: 2px solid var(--color-blue);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08);
+    }
+    .btn-login:hover {
+      background: #EFF6FF;
+    }
+
+    .btn-signup {
+      background: var(--color-orange);
+      color: var(--color-white);
+      border: 2px solid var(--color-orange);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28);
+    }
+    .btn-signup:hover {
+      background: #EA580C;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.38);
+    }
+
+    .corner-footer-left {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: max(20px, env(safe-area-inset-left));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-util {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      color: var(--color-slate-gray);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-util:hover {
+      background: #ffffff;
+      color: var(--color-blue);
+      border-color: var(--color-blue);
+    }
+    .btn-util:focus-visible {
+      outline: 2px solid var(--color-blue);
+    }
+
+    /* ==========================================================================
+       CENTER LOCK: Absolute Center Stage Lock
+       ========================================================================== */
+    .center-lock-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      padding: 16px;
+    }
+
+    .center-stage-container {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      transform-origin: center center;
+      transform: scale(var(--center-scale, 1));
+      will-change: transform;
+    }
+
+    /* Logo Box */
+    .logo-box-wrapper {
+      position: relative;
+      width: clamp(130px, 18vw, 190px);
+      height: clamp(130px, 18vw, 190px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(6px, 1.5vh, 14px);
+      overflow: visible;
+    }
+
+    .logo-float-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoIdleFloat 4.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes logoIdleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Animated Kirana Shop Logo SVG Elements */
+    .shop-contour {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.6s ease-out;
+    }
+    .awning-stripe-orange {
+      fill: var(--color-orange);
+    }
+    .awning-stripe-blue {
+      fill: var(--color-blue);
+    }
+
+    /* Soundwave ripple pulses */
+    .soundwave-arc {
+      opacity: 0.85;
+      animation: soundwaveRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      transform-origin: 105px 120px;
+    }
+    .wave-2 { animation-delay: 0.35s; }
+    .wave-3 { animation-delay: 0.7s; }
+
+    @keyframes soundwaveRipple {
+      0% { opacity: 0; transform: scale(0.75); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+
+    /* IQ Spark */
+    .spark-iq {
+      transform-origin: 100px 35px;
+      animation: sparkGlow 3s ease-in-out infinite;
+    }
+    @keyframes sparkGlow {
+      0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.3) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.9)); }
+    }
+
+    /* Big "Dukaan IQ" Title */
+    .brand-title-lock {
+      font-size: clamp(3.2rem, 11vw, 8.5rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: clamp(8px, 1.5vw, 24px);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .brand-dukaan {
+      color: var(--color-blue);
+      display: inline-block;
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+    }
+
+    .brand-iq {
+      color: var(--color-orange);
+      display: inline-block;
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+    }
+
+    /* Hindi Name Sub-Branding "दुकान IQ" */
+    .hindi-title-lock {
+      height: clamp(34px, 4.5vh, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: clamp(4px, 1vh, 8px);
+      margin-bottom: clamp(6px, 1.2vh, 12px);
+    }
+
+    .hindi-text {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 3.2vw, 2.6rem);
+      font-weight: 700;
+      color: var(--color-blue);
+      letter-spacing: -0.02em;
+      -webkit-text-stroke: 1.5px #000000;
+      paint-order: stroke fill;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .hindi-text span {
+      color: var(--color-orange);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Rotating Multilingual Sentence */
+    .rotating-sentence-lock {
+      min-height: clamp(38px, 5vh, 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 90vw;
+      margin: 0 auto clamp(8px, 1.5vh, 14px) auto;
+      position: relative;
+    }
+
+    .rotating-sentence-text {
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--color-slate-gray);
+      line-height: 1.35;
+      text-align: center;
+      margin: 0;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .rotating-sentence-text.fade-out {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .rotating-sentence-text.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .rotating-sentence-text span.accent-word {
+      color: var(--color-blue);
+      font-weight: 700;
+    }
+
+    /* Language Indicator Dots */
+    .lang-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 12px;
+      margin-bottom: clamp(14px, 2.5vh, 26px);
+    }
+
+    .lang-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .lang-dot.active {
+      width: 22px;
+      border-radius: 9999px;
+      background: var(--color-blue);
+    }
+
+    /* Primary CTA Button */
+    .btn-get-started {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: clamp(48px, 6.5vh, 58px);
+      padding: 0 clamp(24px, 4vw, 42px);
+      background: var(--color-blue);
+      color: var(--color-white);
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 700;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35), 0 2px 6px rgba(29, 78, 216, 0.2);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      outline-offset: 4px;
+      animation: btnGentleBreathe 4s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+    .btn-get-started:focus-visible {
+      outline: 3px solid var(--color-orange);
+    }
+    .btn-get-started:hover {
+      background: #1E40AF;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.45);
+    }
+    .btn-get-started:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    @keyframes btnGentleBreathe {
+      0%, 100% { box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35); }
+      50% { box-shadow: 0 10px 32px rgba(29, 78, 216, 0.55), 0 0 18px rgba(249, 115, 22, 0.4); }
+    }
+
+    .mic-icon-svg {
+      width: clamp(20px, 2.5vw, 24px);
+      height: clamp(20px, 2.5vw, 24px);
+      fill: currentColor;
+    }
+
+    .sub-language-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-language-note span.lightning {
+      color: var(--color-orange);
+    }
+
+    /* Responsive Viewport Clamping */
+    @media (max-height: 720px) {
+      :root {
+        --center-scale: 0.92;
+      }
+    }
+    @media (max-height: 620px) {
+      :root {
+        --center-scale: 0.82;
+      }
+      .brand-title-lock {
+        font-size: clamp(2.8rem, 9vw, 5.5rem);
+      }
+    }
+    @media (max-height: 520px) {
+      :root {
+        --center-scale: 0.72;
+      }
+    }
+    @media (max-width: 480px) {
+      .brand-title-lock {
+        font-size: clamp(2.8rem, 13vw, 4.4rem);
+      }
+      .corner-header-left .brand-mini-info {
+        display: none;
+      }
+      .btn-auth {
+        padding: 0 14px;
+        height: 40px;
+        font-size: 13px;
+      }
+    }
+
+    /* Accessibility: prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .logo-float-inner, .ambient-glow, .grocery-icon-item, .swimming-fish-actor {
+        animation: none !important;
+      }
+    }
+  </style>
+<link href="css/shared.css" rel="stylesheet">
+<script src="js/app-config.js"></script>
+<script src="js/api-client.js"></script>
+</head>
+<body>
+<!-- ==========================================================================
+       SECTION 1: FIXED BACKGROUND CANVAS & AMBIENT GLOW
+       ========================================================================== -->
+<div aria-hidden="true" class="bg-canvas">
+<div class="ambient-glow ambient-blue"></div>
+<div class="ambient-glow ambient-orange"></div>
+</div>
+<!-- Background Swimming Fish Stream Layer -->
+<div aria-hidden="true" id="fish-track-container"><div class="swimming-fish-actor dir-ltr" style="top: 14%; --duration: 24s; animation-delay: 0s; transform: scale(1.05);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#BFDBFE" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#BFDBFE"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#2563EB" stroke="#1D4ED8" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div><div class="swimming-fish-actor dir-rtl" style="top: 26%; --duration: 28s; animation-delay: -10s; transform: scale(0.9);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#F97316" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#F97316" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#FED7AA"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#FED7AA" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#F97316" stroke="#C2410C" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div><div class="swimming-fish-actor dir-ltr" style="top: 74%; --duration: 22s; animation-delay: -5s; transform: scale(1.1);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#F97316" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#F97316" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#FED7AA"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#FED7AA" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#F97316" stroke="#C2410C" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div><div class="swimming-fish-actor dir-rtl" style="top: 84%; --duration: 29s; animation-delay: -14s; transform: scale(0.85);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#BFDBFE" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#BFDBFE"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#2563EB" stroke="#1D4ED8" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div><div class="swimming-fish-actor dir-ltr" style="top: 48%; --duration: 34s; animation-delay: -18s; transform: scale(0.8);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#BFDBFE" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#BFDBFE"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#2563EB" stroke="#1D4ED8" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div><div class="swimming-fish-actor dir-rtl" style="top: 62%; --duration: 31s; animation-delay: -8s; transform: scale(0.95);"><svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="#F97316" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M54 21L64 14M54 21L64 28" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"></path>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="#F97316" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"></path>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="#FED7AA"></path>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="#FED7AA" stroke-width="2" stroke-linecap="round"></path>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="#F97316" stroke="#C2410C" stroke-width="2"></path>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"></path>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="15" cy="18" r="2.5" fill="#0F172A"></circle>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"></circle>
+      </svg></div></div>
+<!-- Bold & Vibrant Floating Grocery Items Layer -->
+<div aria-hidden="true" id="icon-container"></div>
+<!-- Soft Clarity Glow Behind Center Stage to preserve 100% legibility -->
+<div aria-hidden="true" class="center-clarity-glow"></div>
+<!-- ==========================================================================
+       SECTION 2: CORNER OVERLAYS (Fixed Positioned)
+       ========================================================================== -->
+<!-- Top-Left Corner Brand Block -->
+<header class="corner-header-left">
+<div class="brand-mini-badge" title="Dukaan IQ Mini Shop Emblem">
+<svg fill="none" height="26" viewBox="0 0 48 48" width="26" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#1D4ED8" height="26" rx="4" width="36" x="6" y="16"></rect>
+<path d="M4 16L8 6H40L44 16H4Z" fill="#1E3A8A"></path>
+<path d="M4 16H12L10 6H4V16Z" fill="#F97316"></path>
+<path d="M20 16H28L26 6H22L20 16Z" fill="#F97316"></path>
+<path d="M36 16H44V6H38L36 16Z" fill="#F97316"></path>
+<rect fill="#ffffff" height="18" rx="2" width="8" x="20" y="24"></rect>
+<circle cx="24" cy="29" fill="#F97316" r="2.5"></circle>
+<path d="M24 32V36M22 36H26" stroke="#F97316" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<div class="brand-mini-info">
+<div class="brand-mini-name">Dukaan<span>IQ</span></div>
+<div class="engine-status-pill">
+<span class="status-dot"></span>
+        AI Voice Retail Engine
+      </div>
+</div>
+</header>
+<!-- Top-Right Corner Auth Actions -->
+<nav aria-label="Account Access" class="corner-header-right">
+  <a class="btn-auth btn-login" href="auth.html#login" id="nav-login-btn">Login</a>
+  <a class="btn-auth btn-signup" href="auth.html#signup" id="nav-signup-btn">Sign Up</a>
+</nav>
+<!-- Bottom-Left Utility Controls -->
+<footer class="corner-footer-left">
+<button aria-label="Skip introductory animation" class="btn-util" id="btn-skip" onclick="skipIntroAnimation()" type="button" style="display: none;">
+<svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"></path></svg>
+      Skip Intro
+    </button>
+<button aria-label="Replay intro animation" class="btn-util" id="btn-replay" onclick="replayIntroAnimation()" type="button">
+<svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"></path></svg>
+      Replay
+    </button>
+</footer>
+<!-- ==========================================================================
+       SECTION 3: EXACT CENTER LOCK STAGE (100dvh Vertical & Horizontal Anchor)
+       ========================================================================== -->
+<main class="center-lock-wrapper" role="main">
+<div class="center-stage-container" id="center-stage">
+<!-- 1. Animated Kirana Shop & Microphone Emblem Logo Box -->
+<div aria-hidden="true" class="logo-box-wrapper">
+<div class="logo-float-inner">
+<svg fill="none" height="100%" viewBox="0 0 200 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+<title>Dukaan IQ logo</title>
+<!-- Twinkling IQ Spark above Awning -->
+<g class="spark-iq">
+<path d="M100 20 L103 32 L115 35 L103 38 L100 50 L97 38 L85 35 L97 32 Z" fill="#F97316"></path>
+<circle cx="100" cy="35" fill="#ffffff" r="3"></circle>
+</g>
+<!-- Kirana Shop Body -->
+<rect class="shop-contour" fill="#1D4ED8" height="100" rx="10" stroke="#1E3A8A" stroke-width="4" width="130" x="35" y="70" style="stroke-dashoffset: 0;"></rect>
+<!-- Scalloped Kirana Striped Awning -->
+<g id="awning-group">
+<!-- Awning Base Shading -->
+<path d="M26 72 L36 40 H164 L174 72 H26 Z" fill="#1E3A8A"></path>
+<!-- Alternate Stripes -->
+<path class="awning-stripe-orange" d="M26 72 L36 40 H58 L50 72 H26 Z"></path>
+<path class="awning-stripe-blue" d="M50 72 L58 40 H80 L74 72 H50 Z"></path>
+<path class="awning-stripe-orange" d="M74 72 L80 40 H102 L98 72 H74 Z"></path>
+<path class="awning-stripe-blue" d="M98 72 L102 40 H124 L122 72 H98 Z"></path>
+<path class="awning-stripe-orange" d="M122 72 L124 40 H146 L146 72 H122 Z"></path>
+<path class="awning-stripe-blue" d="M146 72 L146 40 H164 L174 72 H146 Z"></path>
+<!-- Bottom Scallop Fringe -->
+<circle cx="38" cy="74" fill="#F97316" r="12"></circle>
+<circle cx="62" cy="74" fill="#1D4ED8" r="12"></circle>
+<circle cx="86" cy="74" fill="#F97316" r="12"></circle>
+<circle cx="110" cy="74" fill="#1D4ED8" r="12"></circle>
+<circle cx="134" cy="74" fill="#F97316" r="12"></circle>
+<circle cx="162" cy="74" fill="#1D4ED8" r="12"></circle>
+</g>
+<!-- Store Display Window -->
+<rect fill="#ffffff" height="34" rx="4" stroke="#93C5FD" stroke-width="2" width="34" x="48" y="90"></rect>
+<path d="M65 90V124M48 107H82" stroke="#BFDBFE" stroke-width="2"></path>
+<!-- Shop Front Doorway -->
+<rect fill="#ffffff" height="84" rx="4" width="46" x="94" y="86"></rect>
+<!-- Orange Soundbox / Microphone Unit in Doorway -->
+<g id="soundbox-mic">
+<rect fill="#F97316" height="38" rx="7" width="22" x="106" y="105"></rect>
+<!-- Mic Grille Holes -->
+<circle cx="113" cy="115" fill="#ffffff" r="1.5"></circle>
+<circle cx="121" cy="115" fill="#ffffff" r="1.5"></circle>
+<circle cx="117" cy="120" fill="#ffffff" r="1.5"></circle>
+<circle cx="113" cy="125" fill="#ffffff" r="1.5"></circle>
+<circle cx="121" cy="125" fill="#ffffff" r="1.5"></circle>
+<!-- Base Stand -->
+<path d="M117 143V155M110 155H124" stroke="#F97316" stroke-linecap="round" stroke-width="3"></path>
+</g>
+<!-- Rippling Soundwave Arcs from Soundbox -->
+<path class="soundwave-arc wave-1" d="M136 112 A 16 16 0 0 1 136 136" stroke="#F97316" stroke-linecap="round" stroke-width="3.5"></path>
+<path class="soundwave-arc wave-2" d="M144 105 A 26 26 0 0 1 144 143" stroke="#F97316" stroke-linecap="round" stroke-width="3.5"></path>
+<path class="soundwave-arc wave-3" d="M152 98 A 36 36 0 0 1 152 150" stroke="#F97316" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Ground Base Bar -->
+<rect fill="#1E3A8A" height="6" rx="3" width="150" x="25" y="168"></rect>
+</svg>
+</div>
+</div>
+<!-- 2. The Big "Dukaan IQ" Title -->
+<h1 class="brand-title-lock" id="main-brand-title">
+<span class="brand-dukaan">Dukaan</span><span class="brand-iq">IQ</span>
+</h1>
+<!-- 3. Hindi Name Sub-Branding "दुकान IQ" -->
+<div class="hindi-title-lock">
+<div class="hindi-text">
+          दुकान<span>IQ</span>
+</div>
+</div>
+<!-- 4. Rotating Multilingual Sentence -->
+<div aria-live="polite" class="rotating-sentence-lock">
+<p class="rotating-sentence-text fade-in" id="sentence-display" style="font-family: &quot;Noto Sans Devanagari&quot;, sans-serif;">आपकी दुकान। आपकी भाषा। <span class="accent-word" style="color:var(--color-blue)">आपकी आवाज़।</span></p>
+</div>
+<!-- Centered Language Progress Dots -->
+<div aria-label="Language selection indicator" class="lang-dots-row" role="tablist">
+<span aria-selected="false" class="lang-dot" data-index="0" onclick="switchLanguageToIndex(0)" role="tab" title="English"></span>
+<span aria-selected="true" class="lang-dot active" data-index="1" onclick="switchLanguageToIndex(1)" role="tab" title="Hindi"></span>
+<span aria-selected="false" class="lang-dot" data-index="2" onclick="switchLanguageToIndex(2)" role="tab" title="Bengali"></span>
+</div>
+<!-- 5. "Get Started" Primary CTA Button -->
+<div>
+<a aria-label="Get Started with Dukaan IQ Voice Retail" class="btn-get-started" href="auth.html#signup">
+<svg class="mic-icon-svg" viewBox="0 0 24 24">
+<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"></path>
+<path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"></path>
+</svg>
+          Get Started
+        </a>
+</div>
+<!-- Auxiliary subnote -->
+<div class="sub-language-note">
+<span class="lightning">⚡</span> Works in Hindi, Bengali &amp; English
+      </div>
+</div>
+</main>
+<!-- ==========================================================================
+       SECTION 4: SCRIPT - BOLD ANIMATED ELEMENTS, SWIMMING FISH & ROTATION
+       ========================================================================== -->
+<script>
+    /* Multilingual Tagline Loop Data */
+    const LANGUAGES = [
+      {
+        lang: 'English',
+        font: "'Poppins', sans-serif",
+        html: 'Your Shop. Your Language. <span class="accent-word">Your Voice.</span>'
+      },
+      {
+        lang: 'Hindi',
+        font: "'Noto Sans Devanagari', sans-serif",
+        html: 'आपकी दुकान। आपकी भाषा। <span class="accent-word" style="color:var(--color-blue)">आपकी आवाज़।</span>'
+      },
+      {
+        lang: 'Bengali',
+        font: "'Noto Sans Bengali', sans-serif",
+        html: 'আপনার দোকান। আপনার ভাষা। <span class="accent-word" style="color:var(--color-blue)">আপনার আওয়াজ।</span>'
+      }
+    ];
+
+    let currentLangIdx = 1;
+    let rotationInterval = null;
+
+    /* ==========================================================================
+       BOLD & VIBRANT HIGH-VISIBILITY GROCERY, FLOWER & DUKAAN IQ SVG CATALOGUE
+       ========================================================================== */
+    const VIBRANT_ELEMENTS = [
+      // 1. Lush Multi-layered Golden Marigold (Genda Phool)
+      {
+        type: 'marigold',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#FEF08A"/>
+          <!-- Outer Petals Ring -->
+          <circle cx="32" cy="10" r="9" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="47" cy="17" r="9" fill="#EA580C" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="54" cy="32" r="9" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="47" cy="47" r="9" fill="#EA580C" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="32" cy="54" r="9" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="17" cy="47" r="9" fill="#EA580C" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="10" cy="32" r="9" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+          <circle cx="17" cy="17" r="9" fill="#EA580C" stroke="#C2410C" stroke-width="1.5"/>
+          <!-- Inner Orange Layer -->
+          <circle cx="32" cy="18" r="7" fill="#FBBF24"/>
+          <circle cx="42" cy="22" r="7" fill="#F59E0B"/>
+          <circle cx="46" cy="32" r="7" fill="#FBBF24"/>
+          <circle cx="42" cy="42" r="7" fill="#F59E0B"/>
+          <circle cx="32" cy="46" r="7" fill="#FBBF24"/>
+          <circle cx="22" cy="42" r="7" fill="#F59E0B"/>
+          <circle cx="18" cy="32" r="7" fill="#FBBF24"/>
+          <circle cx="22" cy="22" r="7" fill="#F59E0B"/>
+          <!-- Center Pollen Cluster -->
+          <circle cx="32" cy="32" r="11" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="#78350F"/>
+        </svg>`
+      },
+
+      // 2. Bright Yellow Lemons with Green Cardamoms
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Lemon Body -->
+          <path d="M12 36C8 22 22 8 36 12C48 16 54 30 46 44C38 56 20 52 12 36Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+          <circle cx="28" cy="28" r="3" fill="#FEF08A"/>
+          <path d="M12 12C14 16 16 18 16 18" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 16C20 12 24 14 26 18" fill="#22C55E"/>
+          <!-- Small green cardamom (Elaichi) -->
+          <ellipse cx="46" cy="20" rx="9" ry="5" transform="rotate(-30 46 20)" fill="#4ADE80" stroke="#16A34A" stroke-width="2"/>
+          <path d="M40 23L52 17" stroke="#15803D" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      // 3. Vibrant Red Chillies with glossy green stems
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Main Chilli -->
+          <path d="M46 16C40 28 32 46 14 52C22 42 28 32 32 20C34 16 42 12 46 16Z" fill="#DC2626" stroke="#991B1B" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M38 22C35 28 29 40 18 46" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Stem -->
+          <path d="M46 16C50 14 54 8 50 4" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 18C44 14 48 14 50 17" fill="#22C55E"/>
+        </svg>`
+      },
+
+      // 4. Pure Mustard Oil (Sarson Tel) Bottle with bright yellow oil
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Glass bottle outline -->
+          <rect x="20" y="20" width="24" height="38" rx="5" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+          <path d="M22 28H42V56H22V28Z" fill="#EAB308"/>
+          <!-- Bottle Neck & Red Cap -->
+          <rect x="27" y="10" width="10" height="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+          <rect x="25" y="6" width="14" height="6" rx="2" fill="#DC2626"/>
+          <!-- Label with mustard flower emblem -->
+          <rect x="24" y="32" width="16" height="16" rx="2" fill="#ffffff" stroke="#E2E8F0" stroke-width="1.5"/>
+          <circle cx="32" cy="40" r="4" fill="#F97316"/>
+          <text x="27" y="47" font-size="5" font-weight="900" fill="#1E3A8A">OIL</text>
+        </svg>`
+      },
+
+      // 5. Traditional Dal & Grain Bori (Jute Sack)
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Sack Body -->
+          <path d="M14 26C14 20 50 20 50 26L47 56C47 60 17 60 17 56L14 26Z" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+          <!-- Top tied bunch -->
+          <path d="M22 22C24 16 40 16 42 22Z" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+          <path d="M20 22H44" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+          <!-- Stamped Dal label -->
+          <rect x="22" y="32" width="20" height="15" rx="2" fill="#FDF6B2" stroke="#B45309" stroke-width="1.5"/>
+          <text x="25" y="42" font-family="'Poppins', sans-serif" font-weight="800" font-size="7" fill="#B45309">DAL</text>
+        </svg>`
+      },
+
+      // 6. Fresh Dairy Milk Pouch (Amul/Kirana iconic blue & white)
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <rect x="15" y="14" width="34" height="40" rx="4" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3"/>
+          <!-- Milk Wave Graphic -->
+          <path d="M16 26C24 30 38 22 48 26V52C48 53 47 54 46 54H18C17 54 16 53 16 52V26Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="38" r="5" fill="#38BDF8"/>
+          <text x="21" y="49" font-family="'Poppins', sans-serif" font-weight="800" font-size="6" fill="#1D4ED8">MILK</text>
+        </svg>`
+      },
+
+      // 7. Parle-G Style Crispy Biscuit Packet
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="18" width="44" height="28" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+          <rect x="15" y="23" width="34" height="18" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+          <circle cx="23" cy="32" r="4.5" fill="#F59E0B"/>
+          <rect x="30" y="27" width="14" height="10" rx="1.5" fill="#D97706"/>
+          <text x="32" y="34" font-size="5" font-weight="bold" fill="#ffffff">GLUCO</text>
+        </svg>`
+      },
+
+      // 8. Steaming Cutting Chai in Glass / Clay Kulhad
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Rising Hot Steam -->
+          <path style="animation: steamRise 2s ease-in-out infinite" d="M26 12C28 8 24 6 26 2" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <path style="animation: steamRise 2.4s ease-in-out infinite 0.4s" d="M34 14C36 10 32 7 34 3" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Chai Glass -->
+          <path d="M18 20H46L41 54H23L18 20Z" fill="#FED7AA" stroke="#EA580C" stroke-width="3"/>
+          <!-- Rich Masala Chai liquid line -->
+          <path d="M20 28H44L41 52H23L20 28Z" fill="#C2410C"/>
+          <path d="M19 28H45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <!-- Glass Ribs -->
+          <path d="M28 28V52M36 28V52" stroke="#EA580C" stroke-width="1.5" stroke-opacity="0.6"/>
+        </svg>`
+      },
+
+      // 9. Golden Shiny Rupee Coin (₹)
+      {
+        type: 'coin',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="26" fill="#FBBF24" stroke="#B45309" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="21" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+          <path d="M24 22H38M24 28H36M24 22V36M30 28C34 28 35 34 30 36H24M28 36L36 44" stroke="#78350F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+
+      // 10. Traditional Brass Weighing Balance (Tarazu)
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <!-- Stand & Top Cross Beam -->
+          <path d="M32 10V52M22 52H42" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+          <path d="M14 18H50" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="18" r="4" fill="#F59E0B"/>
+          <!-- Left Pan -->
+          <path d="M14 18L10 32M14 18L20 32" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M8 32C8 38 22 38 22 32H8Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+          <!-- Right Pan -->
+          <path d="M50 18L44 32M50 18L56 32" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M42 32C42 38 58 38 58 32H42Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+        </svg>`
+      },
+
+      // 11. Kirana Audio Soundbox with Sound Waves
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="16" width="28" height="38" rx="6" fill="#EA580C" stroke="#9A3412" stroke-width="3"/>
+          <rect x="18" y="20" width="20" height="14" rx="3" fill="#1E293B"/>
+          <circle cx="28" cy="42" r="7" fill="#FED7AA" stroke="#7C2D12" stroke-width="2"/>
+          <circle cx="28" cy="42" r="3" fill="#EA580C"/>
+          <!-- Pulsing Sound Arcs -->
+          <path style="animation: soundRipples 1.5s ease-in-out infinite" d="M46 24C50 28 50 38 46 42" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+          <path style="animation: soundRipples 1.5s ease-in-out infinite 0.3s" d="M52 18C58 24 58 42 52 48" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      // 12. Floating Dukaan IQ Shop Badge Emblem
+      {
+        type: 'dukaan-badge',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3"/>
+          <!-- Mini Shop -->
+          <rect x="16" y="26" width="32" height="24" rx="3" fill="#1D4ED8"/>
+          <!-- Awning -->
+          <path d="M13 26L18 16H46L51 26H13Z" fill="#F97316"/>
+          <path d="M19 26L23 16M31 26L32 16M43 26L41 16" stroke="#FFFFFF" stroke-width="1.5"/>
+          <!-- Microphone -->
+          <rect x="28" y="32" width="8" height="13" rx="3" fill="#FFFFFF"/>
+          <path d="M30 40C30 43 34 43 34 40M32 43V46" stroke="#F97316" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      // 13. Ripe Juicy Red Tomato with Leaf
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="36" r="20" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+          <circle cx="26" cy="30" r="4" fill="#F87171"/>
+          <!-- Green Crown Calyx -->
+          <path d="M32 16V10M32 16C28 14 24 16 22 14M32 16C36 14 40 16 42 14M32 16C34 20 38 20 40 22M32 16C30 20 26 20 24 22" stroke="#15803D" stroke-width="3" stroke-linecap="round" fill="#22C55E"/>
+        </svg>`
+      },
+
+      // 14. Sweet Indian Mango (Aam)
+      {
+        type: 'grocery',
+        svg: `<svg viewBox="0 0 64 64" fill="none">
+          <path d="M36 12C44 20 50 34 42 46C34 58 18 52 14 38C10 24 24 12 36 12Z" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+          <path d="M38 12C36 8 36 4 38 2" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="44" cy="8" rx="6" ry="3" transform="rotate(-20 44 8)" fill="#22C55E"/>
+          <path d="M34 20C40 26 42 36 36 44" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       SWIMMING FISH ACTORS: VIBRANT, LAYERED WITH MOVING FINS & TAIL
+       ========================================================================== */
+    function createFishSvg(colorTheme) {
+      const isOrange = colorTheme === 'orange';
+      const bodyColor = isOrange ? '#F97316' : '#2563EB';
+      const bellyColor = isOrange ? '#FED7AA' : '#BFDBFE';
+      const strokeColor = isOrange ? '#C2410C' : '#1D4ED8';
+      const eyeColor = '#0F172A';
+
+      return `<svg width="74" height="42" viewBox="0 0 74 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wagging Tail -->
+        <g class="fish-tail">
+          <path d="M48 21L68 8V34L48 21Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M54 21L64 14M54 21L64 28" stroke="${bellyColor}" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <!-- Fish Main Body -->
+        <path d="M8 21C16 10 38 8 52 21C38 34 16 32 8 21Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Soft Underbelly -->
+        <path d="M12 21C20 30 36 29 48 21C36 24 20 24 12 21Z" fill="${bellyColor}"/>
+        <!-- Scales Details -->
+        <path d="M28 16C31 18 31 24 28 26M35 15C38 18 38 23 35 26" stroke="${bellyColor}" stroke-width="2" stroke-linecap="round"/>
+        <!-- Dorsal Fin -->
+        <path d="M26 11C32 6 40 7 44 12" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2"/>
+        <!-- Animated Side Pectoral Fin -->
+        <g class="fish-fin">
+          <path d="M22 22C26 24 30 26 28 29C25 31 22 26 22 22Z" fill="${bellyColor}" stroke="${strokeColor}" stroke-width="1.5"/>
+        </g>
+        <!-- Glossy Big Eye -->
+        <circle cx="16" cy="18" r="4.5" fill="#FFFFFF"/>
+        <circle cx="15" cy="18" r="2.5" fill="${eyeColor}"/>
+        <circle cx="14" cy="17" r="1" fill="#FFFFFF"/>
+      </svg>`;
+    }
+
+    function initSwimmingFish() {
+      const track = document.getElementById('fish-track-container');
+      if (!track) return;
+      track.innerHTML = '';
+
+      const isMobile = window.innerWidth < 640;
+      const fishConfigs = [
+        { dir: 'ltr', top: '14%', duration: '24s', delay: '0s', theme: 'blue', size: 1.05 },
+        { dir: 'rtl', top: '26%', duration: '28s', delay: '-10s', theme: 'orange', size: 0.9 },
+        { dir: 'ltr', top: '74%', duration: '22s', delay: '-5s', theme: 'orange', size: 1.1 },
+        { dir: 'rtl', top: '84%', duration: '29s', delay: '-14s', theme: 'blue', size: 0.85 }
+      ];
+
+      // On desktop, add two mid-depth swimming fish for extra richness
+      if (!isMobile) {
+        fishConfigs.push({ dir: 'ltr', top: '48%', duration: '34s', delay: '-18s', theme: 'blue', size: 0.8 });
+        fishConfigs.push({ dir: 'rtl', top: '62%', duration: '31s', delay: '-8s', theme: 'orange', size: 0.95 });
+      }
+
+      fishConfigs.forEach(conf => {
+        const fishEl = document.createElement('div');
+        fishEl.className = `swimming-fish-actor dir-${conf.dir}`;
+        fishEl.style.top = conf.top;
+        fishEl.style.setProperty('--duration', conf.duration);
+        fishEl.style.animationDelay = conf.delay;
+        fishEl.style.transform = `scale(${conf.size})`;
+        fishEl.innerHTML = createFishSvg(conf.theme);
+        track.appendChild(fishEl);
+      });
+    }
+
+    /* ==========================================================================
+       SCATTER VIBRANT BACKGROUND ELEMENTS (Outside center readable zone)
+       ========================================================================== */
+    function populateAmbientIcons() {
+      const container = document.getElementById('icon-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const isMobile = window.innerWidth <= 768;
+      const count = isMobile ? 16 : 28;
+
+      const vpW = window.innerWidth;
+      const vpH = window.innerHeight;
+
+      // Center stage text protection perimeter
+      const centerBox = {
+        left: vpW * (isMobile ? 0.12 : 0.22),
+        right: vpW * (isMobile ? 0.88 : 0.78),
+        top: vpH * 0.16,
+        bottom: vpH * 0.84
+      };
+
+      for (let i = 0; i < count; i++) {
+        const itemData = VIBRANT_ELEMENTS[i % VIBRANT_ELEMENTS.length];
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'grocery-icon-item';
+
+        const size = Math.floor(isMobile ? 42 + Math.random() * 26 : 52 + Math.random() * 32);
+        const rot = Math.floor(-25 + Math.random() * 50);
+        iconDiv.style.setProperty('--rot', `${rot}deg`);
+        iconDiv.style.width = `${size}px`;
+        iconDiv.style.height = `${size}px`;
+
+        // Apply dedicated animated motion styles
+        if (itemData.type === 'marigold') {
+          const spinSpeed = 16 + Math.random() * 14;
+          iconDiv.style.animation = `marigoldSpinDrift ${spinSpeed.toFixed(1)}s linear infinite`;
+        } else if (itemData.type === 'coin') {
+          const coinSpeed = 7 + Math.random() * 5;
+          iconDiv.style.animation = `coinSpin3D ${coinSpeed.toFixed(1)}s ease-in-out infinite`;
+        } else if (itemData.type === 'dukaan-badge') {
+          const badgeSpeed = 5 + Math.random() * 3;
+          iconDiv.style.animation = `badgePulseFloat ${badgeSpeed.toFixed(1)}s ease-in-out infinite`;
+        } else {
+          const duration = 8 + Math.random() * 8;
+          const delay = Math.random() * 5;
+          const animChoice = Math.random() > 0.5 ? 'iconFloatGentle' : 'iconFloatBob';
+          iconDiv.style.animation = `${animChoice} ${duration.toFixed(2)}s ease-in-out ${delay.toFixed(2)}s infinite`;
+        }
+
+        // Placement algorithm ensuring clear center reading
+        let posX, posY, attempts = 0;
+        let inForbiddenZone = true;
+
+        while (inForbiddenZone && attempts < 35) {
+          attempts++;
+          posX = Math.random() * (vpW - size - 20);
+          posY = Math.random() * (vpH - size - 20);
+
+          const overlapsCenter = (
+            posX + size > centerBox.left &&
+            posX < centerBox.right &&
+            posY + size > centerBox.top &&
+            posY < centerBox.bottom
+          );
+
+          const overlapsTopRight = (posX > vpW - 250 && posY < 90);
+          const overlapsTopLeft = (posX < 240 && posY < 90);
+          const overlapsBottomLeft = (posX < 180 && posY > vpH - 80);
+
+          if (!overlapsCenter && !overlapsTopRight && !overlapsTopLeft && !overlapsBottomLeft) {
+            inForbiddenZone = false;
+          }
+        }
+
+        iconDiv.style.left = `${posX}px`;
+        iconDiv.style.top = `${posY}px`;
+        iconDiv.innerHTML = itemData.svg;
+        container.appendChild(iconDiv);
+
+        // High visibility fade-in (0.80 to 0.95 opacity for vivid pop)
+        const fadeInDelay = 150 + (i * 45);
+        setTimeout(() => {
+          iconDiv.style.opacity = (0.82 + Math.random() * 0.16).toFixed(2);
+        }, fadeInDelay);
+      }
+    }
+
+    /* CENTER LOCK: Smooth Multilingual Text Switching without Layout Drift */
+    function switchLanguageToIndex(index) {
+      if (index === currentLangIdx) return;
+      currentLangIdx = index;
+      updateLanguageUI();
+    }
+
+    function updateLanguageUI() {
+      const sentenceEl = document.getElementById('sentence-display');
+      const dots = document.querySelectorAll('.lang-dot');
+      if (!sentenceEl) return;
+
+      sentenceEl.classList.add('fade-out');
+
+      setTimeout(() => {
+        const item = LANGUAGES[currentLangIdx];
+        sentenceEl.style.fontFamily = item.font;
+        sentenceEl.innerHTML = item.html;
+        sentenceEl.classList.remove('fade-out');
+        sentenceEl.classList.add('fade-in');
+
+        dots.forEach((dot, idx) => {
+          if (idx === currentLangIdx) {
+            dot.classList.add('active');
+            dot.setAttribute('aria-selected', 'true');
+          } else {
+            dot.classList.remove('active');
+            dot.setAttribute('aria-selected', 'false');
+          }
+        });
+      }, 350);
+    }
+
+    function startLanguageRotation() {
+      if (rotationInterval) clearInterval(rotationInterval);
+      rotationInterval = setInterval(() => {
+        currentLangIdx = (currentLangIdx + 1) % LANGUAGES.length;
+        updateLanguageUI();
+      }, 3000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rotationInterval) clearInterval(rotationInterval);
+      } else {
+        startLanguageRotation();
+      }
+    });
+
+    /* Introductory Animation Flow & Session Tracking */
+    function initIntroFlow() {
+      const hasVisited = sessionStorage.getItem('dukaaniq_visited');
+      if (hasVisited) {
+        skipIntroAnimation();
+      } else {
+        sessionStorage.setItem('dukaaniq_visited', 'true');
+      }
+    }
+
+    function skipIntroAnimation() {
+      const shopOutline = document.querySelector('.shop-contour');
+      if (shopOutline) {
+        shopOutline.style.strokeDashoffset = '0';
+      }
+      document.querySelectorAll('.grocery-icon-item').forEach(el => {
+        el.style.opacity = '0.88';
+      });
+      const skipBtn = document.getElementById('btn-skip');
+      if (skipBtn) skipBtn.style.display = 'none';
+    }
+
+    function replayIntroAnimation() {
+      sessionStorage.removeItem('dukaaniq_visited');
+      location.reload();
+    }
+
+    /* Recalculate icon placement and fish streams on window resize */
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        populateAmbientIcons();
+        initSwimmingFish();
+      }, 250);
+    });
+
+        // Boot on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      populateAmbientIcons();
+      initSwimmingFish();
+      startLanguageRotation();
+      initIntroFlow();
+
+      // If already signed in, surface a direct dashboard shortcut in top-right nav
+      if (window.DukaanAuth) {
+        const session = window.DukaanAuth.getSession();
+        if (session && session.role) {
+          const nav = document.querySelector('.corner-header-right');
+          if (nav) {
+            const roleLabel = session.role === 'dealer' ? 'Dealer Dashboard' : 'Shopkeeper Dashboard';
+            const target = window.DukaanAuth.getRouteForRole(session.role);
+            nav.innerHTML = `
+              <a class="btn-auth btn-login" href="${target}">${roleLabel} →</a>
+              <a class="btn-auth btn-signup" href="auth.html#login">Switch Account</a>
+            `;
+          }
+        }
+      }
+    });
+  </script>
+
+
+</body></html>

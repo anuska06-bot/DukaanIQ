@@ -1,0 +1,2162 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-lowest": "#ffffff", "on-primary-container": "#f8f7ff", "on-secondary": "#ffffff", "on-surface-variant": "#434654", "surface": "#faf8ff", "tertiary-container": "#cea700", "surface-dim": "#d2d9f4", "on-surface": "#131b2e", "inverse-surface": "#283044", "error": "#ba1a1a", "on-primary": "#ffffff", "primary-fixed": "#dce1ff", "secondary-container": "#fe7e4f", "secondary": "#a43c12", "primary-fixed-dim": "#b6c4ff", "on-secondary-fixed-variant": "#822800", "error-container": "#ffdad6", "on-tertiary-container": "#4e3e00", "on-background": "#131b2e", "secondary-fixed-dim": "#ffb59c", "background": "#faf8ff", "outline": "#747685", "surface-bright": "#faf8ff", "primary-container": "#4169e1", "on-tertiary-fixed": "#231b00", "inverse-primary": "#b6c4ff", "on-primary-fixed-variant": "#003baf", "surface-container-high": "#e2e7ff", "outline-variant": "#c4c5d6", "tertiary-fixed": "#ffe083", "secondary-fixed": "#ffdbcf", "on-tertiary": "#ffffff", "on-secondary-container": "#6b1f00", "tertiary-fixed-dim": "#eec200", "on-secondary-fixed": "#380c00", "surface-container": "#eaedff", "surface-container-highest": "#dae2fd", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#574500", "inverse-on-surface": "#eef0ff", "tertiary": "#735c00", "on-primary-fixed": "#00164e", "surface-variant": "#dae2fd", "on-error": "#ffffff", "primary": "#214fc7", "surface-tint": "#2854cc", "surface-container-low": "#f2f3ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "gutter": "1rem", "gutter-desktop": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin-desktop": "2rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "700" }], "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-md lg:px-space-lg"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary-container text-2xl">storefront</span><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary-container">Dukaan<span class="text-secondary-container">IQ</span></span></div><div class="h-6 w-px bg-outline-variant hidden md:block"></div><div class="hidden sm:flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg"><span class="material-symbols-outlined text-primary text-lg">store</span><span class="font-label-lg text-label-lg text-on-surface">Sharma Kirana Store</span><span class="material-symbols-outlined text-on-surface-variant text-base">expand_more</span></div><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-base">calendar_today</span><span class="font-label-md text-label-md">Today, 24 Oct</span></div></div><div class="flex items-center gap-space-sm md:gap-space-md"><div class="flex items-center bg-surface-container-low rounded-lg p-0.5"><button id="lang-btn-en" class="px-2.5 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" onclick="setKiranaLanguage('EN')">EN</button><button id="lang-btn-hi" class="px-2.5 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" onclick="setKiranaLanguage('HI')">हिन्दी</button><button id="lang-btn-hinglish" class="px-2.5 py-1 rounded-md font-label-sm text-label-sm bg-primary-container text-on-primary-container font-bold transition-colors" onclick="setKiranaLanguage('HINGLISH')">Hinglish</button></div><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container hover:text-on-surface transition-all"><span class="material-symbols-outlined text-secondary text-lg">volume_up</span><span class="font-label-md text-label-md hidden md:inline">Chime Test</span></button><div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-[#16a34a]"></span><span class="font-label-sm text-label-sm text-on-surface hidden sm:inline">Soundbox Online</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><aside class="hidden lg:flex fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex-col py-space-md"><div class="px-space-md mb-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Kirana Operations</span></div><nav class="flex-1 px-space-sm space-y-1 overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-bold shadow-sm" data-path="udhar" href="#" onclick="event.preventDefault(); navSwitch('udhar', this);" aria-current="page"><span class="material-symbols-outlined text-xl">menu_book</span><span class="font-label-lg text-label-lg">Voice Udhar &amp; Customers</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="scanner" href="#" onclick="event.preventDefault(); navSwitch('scanner', this);"><span class="material-symbols-outlined text-xl">document_scanner</span><span class="font-label-lg text-label-lg">Smart Bill Scanner (OCR)</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="register" href="#" onclick="event.preventDefault(); navSwitch('register', this);"><span class="material-symbols-outlined text-xl">receipt_long</span><span class="font-label-lg text-label-lg">Hisab-Kitab Ledger &amp; KPIs</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="reports" href="#" onclick="event.preventDefault(); navSwitch('reports', this);"><span class="material-symbols-outlined text-xl">insights</span><span class="font-label-lg text-label-lg">AI Intelligence Hub</span></a></nav><div class="px-space-md pt-space-sm"><div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors" onclick="triggerAppVoice('Universal')"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-lg animate-pulse">mic</span><span class="font-label-sm text-label-sm text-on-surface font-medium">Voice Assistant</span></div><span class="font-label-sm text-label-sm text-secondary font-bold">Active</span></div></div></aside><nav class="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_-2px_8px_rgba(0,0,0,0.06)] z-50 flex items-center justify-around px-2" data-active-classes="text-primary-container font-bold"><a class="flex flex-col items-center text-primary-container font-bold" data-path="udhar" href="#" onclick="event.preventDefault(); navSwitch('udhar');" aria-current="page"><span class="material-symbols-outlined text-xl">menu_book</span><span class="font-label-sm text-label-sm">Udhar</span></a><a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="scanner" href="#" onclick="event.preventDefault(); navSwitch('scanner');"><span class="material-symbols-outlined text-xl">document_scanner</span><span class="font-label-sm text-label-sm">Scanner</span></a><a class="flex flex-col items-center -mt-5 bg-primary-container text-on-primary-container p-3 rounded-full shadow-lg" data-path="voice-dock" href="#" onclick="event.preventDefault(); dockToggleMic();"><span class="material-symbols-outlined text-2xl">mic</span></a><a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="register" href="#" onclick="event.preventDefault(); navSwitch('register');"><span class="material-symbols-outlined text-xl">receipt_long</span><span class="font-label-sm text-label-sm">Hisab</span></a><a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="reports" href="#" onclick="event.preventDefault(); navSwitch('reports');"><span class="material-symbols-outlined text-xl">insights</span><span class="font-label-sm text-label-sm">AI Hub</span></a></nav><div class="lg:pl-64"><main class="w-full pt-16 pb-48 lg:pb-52 bg-surface px-space-md lg:px-space-lg"><div class="flex flex-col w-full">
+<!-- Top Global Action Strip (Contextual Store Health & Quick Tabs) -->
+<section class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Kirana OS Dashboard</span>
+<span class="bg-surface-container-high text-primary font-label-sm text-label-sm px-2 py-0.5 rounded-full">v4.2 Live</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Sharma Kirana Store • Voice, Bills &amp; Udhar Automation</p>
+</div>
+<!-- Live Store Health Indicators & Fast Switcher -->
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-2 rounded-xl shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Smart Soundbox</span>
+<span class="font-label-lg text-label-lg text-on-surface">Online • 94% Vol</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-2 rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-secondary-container text-xl">payments</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Today Total</span>
+<span class="font-label-lg text-label-lg text-on-surface">₹14,890 <span class="text-[#16a34a] font-normal text-xs">(+18%)</span></span>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2.5 rounded-xl shadow-md hover:opacity-95 transition-all" onclick="dockToggleMic()">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="font-label-lg text-label-lg">Universal Voice Command</span>
+</button>
+</div>
+</section><div class="w-full bg-gradient-to-r from-primary-container/10 via-surface-container-high to-secondary-container/10 border-2 border-primary-container/30 rounded-2xl p-space-sm sm:p-space-md mb-space-lg shadow-sm"><div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm"><div class="flex items-center gap-3 flex-1"><button class="relative shrink-0 w-12 h-12 rounded-2xl bg-secondary-container text-on-secondary flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all" id="global-top-mic-btn" onclick="dockTriggerVoiceSale('2 packet Maggi bika')" title="Bolkar aadesh dein"><span class="material-symbols-outlined text-2xl text-white" id="global-top-mic-icon">mic</span><span class="absolute -inset-1 rounded-2xl border-2 border-secondary animate-ping hidden" id="global-top-mic-ring"></span></button><div class="flex flex-col flex-1 min-w-0"><div class="flex items-center gap-2"><span class="font-label-lg text-label-lg font-bold text-on-surface">🎙️ Live Voice Sale &amp; Orders (बोलकर बिक्री लिखें)</span><span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>Auto-Soundbox Ready</span></div><p class="font-body-md text-body-md text-on-surface-variant truncate" id="global-voice-feedback-preview">Boliye: '2 packet Maggi bika hain' ya '1kg Chini cash diya'</p></div></div><div class="flex flex-wrap items-center gap-1.5 shrink-0"><span class="font-label-sm text-label-sm text-outline hidden sm:inline mr-1">⚡ Quick bolen:</span><button class="px-3 py-1.5 bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold rounded-xl shadow-sm border border-[#16a34a]/30 transition-all active:scale-95 flex items-center gap-1" onclick="dockTriggerVoiceSale('2 packet Maggi bika hain')"><span>🍜 2 pkt Maggi bika</span><span class="bg-white px-1.5 py-0.2 rounded text-[11px]">₹28</span></button><button class="px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm border border-surface-container transition-all active:scale-95" onclick="dockTriggerVoiceSale('1kg Chini bika')">🧂 1kg Chini bika</button><button class="px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container text-[#B45309] font-label-sm text-label-sm font-semibold rounded-xl shadow-sm border border-surface-container transition-all active:scale-95" onclick="dockExecuteCommand('Ram Ray ka udhar dikhao')">📋 Ram Ray ka baki</button><button class="px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm border border-surface-container transition-all active:scale-95" onclick="dockExecuteCommand('Aaj ki bikri batao')">💰 Aaj ki bikri</button></div></div></div>
+<!-- Interactive Module Tabs Navigation (Existing 4 core primary workflow tabs) -->
+<div class="mb-space-lg bg-surface-container-lowest border-2 border-[#16A34A]/40 rounded-2xl p-space-md shadow-md transition-all" id="live-voice-sale-card"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-2xl">record_voice_over</span></div><div><div class="flex items-center gap-2"><span class="font-label-lg text-label-lg font-bold text-on-surface">Voice Retail Sale Detected</span><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold flex items-center gap-1"><span class="material-symbols-outlined text-xs">done</span>RECORD_SALE</span><span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Live Voice Engine</span></div><p class="font-headline-sm text-headline-sm font-bold text-primary mt-0.5">"2 packet Maggi bika hain" <span class="text-xs font-normal text-on-surface-variant">(दो पैकेट मैगी बिका है)</span></p></div></div><div class="flex items-center gap-2"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all" onclick="dockSpeak('Two packets Maggi recorded, 28 rupees received.')"><span class="material-symbols-outlined text-secondary text-base">volume_up</span><span>Soundbox Audio</span></button><button class="px-2.5 py-1.5 rounded-lg text-outline hover:text-on-surface text-xs" onclick="dismissVoiceSaleCard()" title="Close"><span class="material-symbols-outlined text-base">close</span></button></div></div><div class="grid grid-cols-1 sm:grid-cols-4 gap-space-sm py-3"><div class="bg-surface-container-low p-3 rounded-xl"><span class="font-label-sm text-label-sm text-outline uppercase">Item Pehchan (Product)</span><p class="font-label-lg text-label-lg font-bold text-on-surface mt-1">Maggi 2-Min Noodles (70g)</p><span class="font-label-sm text-label-sm text-[#16A34A]">SKU: #MG-70G</span></div><div class="bg-surface-container-low p-3 rounded-xl"><span class="font-label-sm text-label-sm text-outline uppercase">Quantity &amp; Rate</span><p class="font-label-lg text-label-lg font-bold text-on-surface mt-1">2 Packets @ ₹14 MRP</p><span class="font-label-sm text-label-sm text-outline">Wholesale Cost: ₹12 / pkt</span></div><div class="bg-surface-container-low p-3 rounded-xl"><span class="font-label-sm text-label-sm text-outline uppercase">Bikri Total &amp; Munafa</span><p class="font-headline-sm text-headline-sm font-black text-[#16A34A] mt-1">₹28 <span class="text-xs font-bold text-[#16A34A]">(+₹6 Profit)</span></p><span class="font-label-sm text-label-sm text-outline">Auto Galla entry</span></div><div class="bg-surface-container-low p-3 rounded-xl"><span class="font-label-sm text-label-sm text-outline uppercase">Inventory Stock Update</span><p class="font-label-lg text-label-lg font-bold text-secondary mt-1">-2 Pkts deducted</p><span class="font-label-sm text-label-sm text-outline">Stock remaining: 38 Pkts</span></div></div><div class="flex flex-wrap items-center justify-between gap-space-sm pt-2"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Ready to log into Hisab-Kitab Ledger &amp; Soundbox broadcast</span></div><div class="flex flex-wrap items-center gap-2"><button class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="undoVoiceSale()">Undo (5s)</button><button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all active:scale-95" onclick="confirmVoiceSale('UPI')"><span class="material-symbols-outlined text-base">qr_code_2</span><span>UPI QR Settled</span></button><button class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#16a34a] text-on-primary font-label-md text-label-md font-bold shadow-md hover:bg-[#15803d] transition-all active:scale-95" onclick="confirmVoiceSale('Cash')"><span class="material-symbols-outlined text-base">payments</span><span>Confirm &amp; Jama ₹28 (Cash)</span></button></div></div></div><div class="flex items-center gap-2 overflow-x-auto pb-2 mb-space-lg no-scrollbar border-b-0">
+<button class="module-tab-btn active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-primary-container text-on-primary-container shadow-sm" id="tab-btn-udhar" onclick="switchTab('udhar')">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+      Udhar Khata (Credit)
+      <span class="bg-surface-container-lowest/30 px-1.5 py-0.5 rounded text-xs">4 Pending</span>
+</button>
+<button class="module-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-sm" id="tab-btn-scanner" onclick="switchTab('scanner')">
+<span class="material-symbols-outlined text-lg">document_scanner</span>
+      Smart Bill Scanner
+      <span class="bg-error-container text-on-error-container px-1.5 py-0.5 rounded text-xs font-bold">1 Alert</span>
+</button>
+<button class="module-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-sm" id="tab-btn-register" onclick="switchTab('register')">
+<span class="material-symbols-outlined text-lg">receipt_long</span>
+      Hisab-Kitab Ledger
+    </button>
+<button class="module-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-sm" id="tab-btn-reports" onclick="switchTab('reports')">
+<span class="material-symbols-outlined text-lg">insights</span>
+      AI Intelligence Hub
+    </button>
+</div>
+<!-- ========================================================================= -->
+<!-- MODULE 1: UDHAR KHATA (CREDIT LEDGER) WITH RAM RAY CASE STUDY -->
+<!-- ========================================================================= -->
+<section class="module-pane flex-col gap-space-lg flex" id="module-udhar">
+<!-- Search, Filters and Voice Input Line -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-xl">search</span>
+<input class="w-full h-12 pl-11 pr-24 rounded-xl bg-surface-container-lowest text-on-surface font-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="udhar-search-input" placeholder="Grahak ka naam ya phone number khojo (e.g. Ram Ray)..." type="text" value="Ram Ray">
+<button class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container transition-all" onclick="dockToggleMic()">
+<span class="material-symbols-outlined text-base">mic</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Udhar se bolo</span>
+</button>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3.5 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm" onclick="filterUdharList('all')">Sabhi (4)</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm" onclick="filterUdharList('high-risk')">Risky (1)</button>
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-secondary-container text-on-secondary font-label-lg text-label-lg shadow-sm hover:opacity-95" onclick="openModal('add-customer-modal')">
+<span class="material-symbols-outlined text-lg">person_add</span>
+          Naya Khata
+        </button>
+</div>
+</div>
+<!-- Detailed Customer Ledger & Customer Directory Split View -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Active Customer Profile & Ledger: RAM RAY (Primary Focus) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md bg-surface-container-lowest p-space-md lg:p-space-lg rounded-2xl shadow-md">
+<!-- Profile Header with Status & Deterministic Judgement Badge -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary font-headline-sm text-headline-sm font-bold shadow-inner" id="customer-avatar-box">
+              RR
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface" id="active-customer-name">Ram Ray</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm" id="active-customer-address">Near Shiva Temple</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2 mt-0.5">
+<span class="material-symbols-outlined text-sm">phone</span> <span id="active-customer-phone">+91 98231-40912</span> • Member since 8 mos
+              </p>
+</div>
+</div>
+<!-- Deterministic Judgement Badge -->
+<div class="flex items-center gap-2 bg-[#FEF3C7] px-3.5 py-2 rounded-xl border border-amber-300/40" id="active-customer-badge-wrap">
+<span class="material-symbols-outlined text-[#B45309] text-xl">visibility</span>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg font-bold text-[#B45309]" id="customer-status-badge">Watch</span>
+<span class="font-label-sm text-label-sm text-[#B45309] font-medium" id="customer-limit-used-text">(62.5% Limit Used)</span>
+</div>
+<p class="font-label-sm text-label-sm text-amber-900 leading-tight" id="customer-status-note">Limit ₹2,000 ke 60% se upar, 12 din pehle pichla bhugtan</p>
+</div>
+</div>
+</div>
+<!-- Ledger Big Numbers Bento Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Kul Bakaya (Total Due)</span>
+<div class="mt-2">
+<span class="font-display-lg text-display-lg font-black text-secondary" id="ram-ray-balance">₹1,250</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mt-0.5" id="ram-ray-limit">Credit Limit: ₹2,000</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Aakhri Bhugtan (Last Paid)</span>
+<div class="mt-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface" id="ram-ray-last-paid">₹300</span>
+<span class="font-label-sm text-label-sm text-[#B45309] block mt-0.5" id="ram-ray-last-date">12 din pehle (12 Oct)</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Limit Utilization</span>
+<div class="mt-2">
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden mb-1.5">
+<div class="bg-secondary h-2.5 rounded-full" id="ram-ray-progress" style="width: 62.5%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="ram-ray-safe-credit">Remaining Safe Credit: ₹750</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex flex-wrap items-center gap-space-sm pt-2">
+<button class="flex-1 min-w-[160px] h-12 flex items-center justify-center gap-2 bg-[#16a34a] hover:bg-[#15803d] text-on-primary font-label-lg text-label-lg rounded-xl shadow-sm transition-transform active:scale-95" onclick="dockTriggerPromptPayment('Ram Ray', 200)">
+<span class="material-symbols-outlined text-xl">payments</span>
+            Record ₹200 Payment
+          </button>
+<button class="flex-1 min-w-[140px] h-12 flex items-center justify-center gap-2 bg-surface-container-high hover:bg-surface-container text-on-surface font-label-lg text-label-lg rounded-xl transition-all" onclick="alert('Add Udhar Bill dialog open')">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+            Add Udhar Bill
+          </button>
+<a class="h-12 px-4 flex items-center justify-center gap-2 bg-[#25D366] text-white font-label-lg text-label-lg rounded-xl shadow-sm hover:opacity-95" href="https://wa.me/919823140912?text=Namaste%20Ram%20Ray%20ji,%20Sharma%20Kirana%20se%20aapka%20baaki%20udhar%20hisaab%20%E2%82%B91,250%20hai.%20Kripya%20suvidhaanusar%20bhejiye.%20Dhanyawaad!" id="whatsapp-reminder-btn" target="_blank">
+<span class="material-symbols-outlined text-xl">send</span>
+            WhatsApp Remind
+          </a>
+<button class="h-12 px-3 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface" onclick="copyReminderText('Ram Ray', 1250)" title="Copy SMS Reminder">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+</div>
+<!-- Audit Ledger History -->
+<div class="flex flex-col gap-space-xs mt-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Pichle Len-Den (Audit Ledger)</span>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">Download PDF</span>
+</div>
+<div class="space-y-2 mt-2" id="ram-ray-txn-list">
+<!-- Txn 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">5kg Basmati Rice + Refined Oil</p>
+<p class="font-label-sm text-label-sm text-outline">18 Oct 2024, 07:15 PM • Bill #DK-9812</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-secondary font-bold">+ ₹650 Udhar</span>
+<span class="font-label-sm text-label-sm text-outline block">Bal: ₹1,250</span>
+</div>
+</div>
+<!-- Txn 2 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-[#DCFCE7] flex items-center justify-center text-[#16A34A]">
+<span class="material-symbols-outlined text-lg">done_all</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Cash Jama (Bhugtan)</p>
+<p class="font-label-sm text-label-sm text-outline">12 Oct 2024, 11:20 AM • Hand Cash</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-[#16A34A] font-bold">- ₹300 Jama</span>
+<span class="font-label-sm text-label-sm text-outline block">Bal: ₹600</span>
+</div>
+</div>
+<!-- Txn 3 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">receipt</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Spices, Haldi &amp; 2L Milk</p>
+<p class="font-label-sm text-label-sm text-outline">05 Oct 2024, 08:45 AM • Counter</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-lg text-label-lg text-secondary font-bold">+ ₹450 Udhar</span>
+<span class="font-label-sm text-label-sm text-outline block">Bal: ₹900</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer Directory Directory Column (Quick select other grahaks) -->
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-lg text-label-lg text-on-surface">Khata Directory</span>
+<span class="font-label-sm text-label-sm text-outline">4 Active</span>
+</div>
+<!-- Directory Item: Ram Ray (Selected) -->
+<div class="p-3.5 rounded-xl bg-primary-container text-on-primary-container cursor-pointer shadow-sm flex items-center justify-between" onclick="dockLookupRamRay()">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-on-primary-container/20 flex items-center justify-center font-bold">RR</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Ram Ray (राम राय)</p>
+<p class="font-label-sm text-label-sm opacity-90">Watch • 12 din se baaki</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-black">₹1,250</span>
+<span class="font-label-sm text-label-sm block opacity-80">Baaki</span>
+</div>
+</div>
+<!-- Directory Item: Prachi Chandra -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container cursor-pointer shadow-sm flex items-center justify-between transition-colors" onclick="selectCustomer('Prachi Chandra', 480, 5000, 'Safe', '3 din pehle')">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold">PC</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Prachi Chandra</p>
+<p class="font-label-sm text-label-sm text-outline">Safe • Regular payer</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">₹480</span>
+<span class="font-label-sm text-label-sm text-[#16A34A] block">On Track</span>
+</div>
+</div>
+<!-- Directory Item: Sunita Devi -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container cursor-pointer shadow-sm flex items-center justify-between transition-colors" onclick="selectCustomer('Sunita Devi', 2150, 2500, 'Risky', '28 din pehle')">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-bold">SD</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Sunita Devi</p>
+<p class="font-label-sm text-label-sm text-error font-medium">Overdue • 28 din</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-error">₹2,150</span>
+<span class="font-label-sm text-label-sm text-error block">Limit 86%</span>
+</div>
+</div>
+<!-- Directory Item: Suresh Kirana Agent -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container cursor-pointer shadow-sm flex items-center justify-between transition-colors" onclick="selectCustomer('Suresh Kirana Agent', 0, 10000, 'Zero Due', 'Kal hi diya')">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center font-bold">SK</div>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Suresh Brother</p>
+<p class="font-label-sm text-label-sm text-outline">Cleared yesterday</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-[#16A34A]">₹0</span>
+<span class="font-label-sm text-label-sm text-[#16A34A] block">Sab chukta</span>
+</div>
+</div>
+<!-- Unified Image Upload Banner (Khata Register Scan) -->
+<div class="bg-surface-container-high/60 rounded-xl p-3 flex items-center justify-between mt-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-xl">photo_camera</span>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-on-surface">Puraani diary ka panna scan karein</p>
+<p class="font-label-sm text-label-sm text-outline">AI se automatic khata banega</p>
+</div>
+</div>
+<button class="px-2.5 py-1.5 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockTriggerPhotoPicker()">
+            Photo Lo
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MODULE 2: SMART BILL SCANNER (OCR WITH UNIFIED IMAGE PIPELINE) -->
+<!-- ========================================================================= -->
+<section class="module-pane flex-col gap-space-lg hidden" id="module-scanner">
+<!-- Unified Image Input Component (3-in-1: Camera, File, Drag-and-drop) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md lg:p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Supplier Inward Invoice Scanner</span>
+<p class="font-body-md text-body-md text-on-surface-variant">OCR extracts supplier, items, tax, and catches arithmetic mistakes</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-high text-primary px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">JPG, PNG, WEBP, PDF Allowed</span>
+</div>
+</div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div>
+<!-- Drag & Drop Zone -->
+<div class="relative p-6 sm:p-10 rounded-2xl bg-surface-container-low transition-all text-center flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container" id="drop-zone" ondragleave="handleDragLeave(event)" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+<input accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" id="scanner-file-input" onchange="dockHandleFileSelected(event)" type="file">
+<div class="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center mb-space-sm shadow-md">
+<span class="material-symbols-outlined text-3xl">cloud_upload</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-1">Drag Wholesale Invoice Here</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md max-w-md">
+          Ya niche diye gaye buttons se seedha phone camera ya gallery se parchi select karein
+        </p>
+<!-- 3-in-1 Quick Action Buttons -->
+<div class="flex flex-wrap items-center justify-center gap-space-sm">
+<button class="h-12 px-5 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:opacity-95" onclick="dockTriggerCamera()">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+            📷 Camera se photo lo
+          </button>
+<button class="h-12 px-5 rounded-xl bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:bg-surface-container" onclick="dockTriggerPhotoPicker()">
+<span class="material-symbols-outlined text-xl">image</span>
+            🖼️ Photo chuno
+          </button>
+<button class="h-12 px-4 rounded-xl bg-secondary-container text-on-secondary font-label-lg text-label-lg flex items-center gap-2 shadow-sm" onclick="loadSampleInvoice()">
+<span class="material-symbols-outlined text-xl">description</span>
+            Load Sample Gupta Traders Bill
+          </button>
+</div>
+<!-- Simulated Extraction Progress Bar -->
+<div class="hidden w-full max-w-md mt-space-md" id="scan-progress-wrap">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-1">
+<span id="scan-status-text">AI Scanner parsing Hindi &amp; English line items...</span>
+<span class="font-bold text-primary" id="scan-progress-pct">65%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full transition-all duration-300" id="scan-progress-bar" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Scanned Bill Extracted View & Discrepancy Highlight Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md lg:p-space-lg shadow-md flex flex-col gap-space-md" id="scanned-result-card">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Gupta Wholesale Traders (गुप्ता थोक विक्रेता)</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold">GST: 07AAAAA0000A1Z5</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Invoice No: GT-2024-889 • Date: Today, 11:30 AM</p>
+</div>
+<!-- Arithmetic Discrepancy Alert Banner -->
+<div class="bg-[#FEE2E2] px-4 py-2.5 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-[#B91C1C] text-2xl">error</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-[#B91C1C]">Discrepancy Detected (₹20 Difference)</p>
+<p class="font-label-sm text-label-sm text-red-900 leading-tight">Printed Bill Total: ₹4,170 | Calculated Sum: ₹4,150 (Vendor charged extra)</p>
+</div>
+</div>
+</div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div>
+<!-- Scanned Items Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-3 px-4 rounded-l-lg">Saaman / Line Item</th>
+<th class="py-3 px-4">HSN</th>
+<th class="py-3 px-4">Qty (Bori/Carton)</th>
+<th class="py-3 px-4">Wholesale Rate</th>
+<th class="py-3 px-4">Tax (GST)</th>
+<th class="py-3 px-4">Line Total</th>
+<th class="py-3 px-4 rounded-r-lg text-right">Auto Stock Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<tr>
+<td class="py-3.5 px-4 font-semibold">Aashirvaad Shudh Chakki Atta (10kg)</td>
+<td class="py-3.5 px-4 text-outline">1101</td>
+<td class="py-3.5 px-4 font-bold">5 Bori</td>
+<td class="py-3.5 px-4">₹390 / bag</td>
+<td class="py-3.5 px-4 text-outline">0%</td>
+<td class="py-3.5 px-4 font-bold">₹1,950</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-semibold">+5 Bags ready</span>
+</td>
+</tr>
+<tr>
+<td class="py-3.5 px-4 font-semibold" id="scanner-sugar-title">Tata Salt Vaccum Evaporated (1kg)</td>
+<td class="py-3.5 px-4 text-outline">2501</td>
+<td class="py-3.5 px-4 font-bold">2 Carton (48 pkt)</td>
+<td class="py-3.5 px-4" id="scanner-sugar-rate">₹22 / pkt</td>
+<td class="py-3.5 px-4 text-outline">5%</td>
+<td class="py-3.5 px-4 font-bold">₹1,108</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-semibold">+48 Pkts ready</span>
+</td>
+</tr>
+<tr>
+<td class="py-3.5 px-4 font-semibold">MDH Deggi Mirch &amp; Haldi Combo</td>
+<td class="py-3.5 px-4 text-outline">0910</td>
+<td class="py-3.5 px-4 font-bold">1 Carton (24 box)</td>
+<td class="py-3.5 px-4">₹45 / box</td>
+<td class="py-3.5 px-4 text-outline">12%</td>
+<td class="py-3.5 px-4 font-bold">₹1,092</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-semibold">+24 Units ready</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Action Footer with 1-Tap Stock Confirm -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm pt-space-sm">
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-container" onclick="promptSupplierDiscrepancyCall()">
+<span class="material-symbols-outlined text-secondary text-lg">call</span>
+            Gupta Ji ko Call Karo (₹20 Thik Karein)
+          </button>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-12 px-6 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md hover:opacity-95" onclick="confirmAndStockAll()">
+<span class="material-symbols-outlined text-xl">inventory</span>
+            Confirm &amp; Auto-Stock All (1-Tap)
+          </button>
+</div>
+</div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div><div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-space-md border border-surface-container"><div class="flex items-center gap-2"><button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Voice Scanner"><span class="material-symbols-outlined text-xl text-white">mic</span></button><span class="font-label-md text-label-md font-bold text-on-surface">Voice Action:</span><span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye 'Sugar ka rate theek karo' ya 'Bill scan karo'</span></div><div class="flex items-center gap-1.5"><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Sugar ka rate theek karo')">Fix Sugar ₹39</button><button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-secondary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Bill scan karo')">Scan Bill</button></div></div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MODULE 3: HISAB-KITAB LEDGER & KPIS -->
+<!-- ========================================================================= -->
+<section class="module-pane flex-col gap-space-lg hidden" id="module-register"><!-- Summary Bento Row -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+  <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm">
+    <span class="font-label-sm text-label-sm text-outline">Kul Bikri (Total Sales)</span>
+    <p class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">₹14,890</p>
+    <span class="font-label-sm text-label-sm text-[#16A34A] font-semibold">↑ 18% vs Yesterday</span>
+  </div>
+  <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm">
+    <span class="font-label-sm text-label-sm text-outline">UPI / QR Code</span>
+    <p class="font-headline-lg text-headline-lg font-bold text-primary mt-1">₹9,430</p>
+    <span class="font-label-sm text-label-sm text-outline">38 Transactions</span>
+  </div>
+  <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm">
+    <span class="font-label-sm text-label-sm text-outline">Cash Galla (Cash)</span>
+    <p class="font-headline-lg text-headline-lg font-bold text-[#16A34A] mt-1">₹4,210</p>
+    <span class="font-label-sm text-label-sm text-outline">Physical cash count</span>
+  </div>
+  <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm">
+    <span class="font-label-sm text-label-sm text-outline">Aaj Ka Naya Udhar</span>
+    <p class="font-headline-lg text-headline-lg font-bold text-secondary mt-1">₹1,250</p>
+    <span class="font-label-sm text-label-sm text-[#B45309]">4 Grahak pending</span>
+  </div>
+</div>
+
+<!-- Voice & Quick Actions Banner -->
+<div class="bg-surface-container-low p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 border border-surface-container">
+  <div class="flex items-center gap-2">
+    <button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm active:scale-95 transition-transform" onclick="dockToggleMic()" title="Record Hisab by voice">
+      <span class="material-symbols-outlined text-xl text-white">mic</span>
+    </button>
+    <span class="font-label-md text-label-md font-bold text-on-surface">Bolkar Hisab Likhein:</span>
+    <span class="font-body-md text-body-md text-on-surface-variant text-sm">Boliye '10 packet Maggi 12 mein kharid 14 mein bechna'</span>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-primary font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('10 packet Maggi 12 mein kharid, 14 mein bechna.')">+10 Maggi Voice Entry</button>
+    <button class="px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-container text-[#16A34A] font-label-sm text-label-sm rounded-lg shadow-sm" onclick="dockExecuteCommand('Aaj ki bikri batao.')">Aaj ki Bikri</button>
+  </div>
+</div>
+
+<!-- Comprehensive 10-Column Smart Ledger Table Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md lg:p-space-lg shadow-sm flex flex-col gap-space-md">
+  <!-- Header with Title and Global Ledger Actions -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-sm border-b border-surface-container">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-headline-sm text-headline-sm font-bold text-on-surface">10-Column Smart Hisab-Kitab Ledger</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold">Auto-Calculated</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Live tracking of procurement cost, retail pricing, margins, cumulative revenue, and interest.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="dockTriggerCamera()">
+        <span class="material-symbols-outlined text-primary text-lg">photo_camera</span>
+        <span>Upload Bill Photo</span>
+      </button>
+      <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="dockToggleMic()">
+        <span class="material-symbols-outlined text-secondary text-lg">mic</span>
+        <span>Voice Dictation</span>
+      </button>
+      <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all active:scale-95" onclick="hkAddNewRow()">
+        <span class="material-symbols-outlined text-base">add</span>
+        <span>+ Add Missing Row</span>
+      </button>
+      <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-label-md text-label-md shadow-sm transition-all active:scale-95" onclick="hkExportCSV()">
+        <span class="material-symbols-outlined text-base">file_download</span>
+        <span>📥 Export CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search and Date Filter Bar -->
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm bg-surface-container-low p-3 rounded-xl border border-surface-container">
+    <div class="relative flex-1 max-w-md">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+      <input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-sm border-0 focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" id="hk-search-input" oninput="hkFilterLedger()" placeholder="Search Product, Brand or Entry ID..." type="text">
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-label-sm text-label-sm text-outline">Date Range:</span>
+      <input class="h-10 px-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm border border-surface-container focus:outline-none focus:ring-2 focus:ring-primary-container" id="hk-date-filter-start" onchange="hkFilterLedger()" type="date" value="2024-11-20">
+      <span class="text-outline font-label-sm">to</span>
+      <input class="h-10 px-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm border border-surface-container focus:outline-none focus:ring-2 focus:ring-primary-container" id="hk-date-filter-end" onchange="hkFilterLedger()" type="date" value="2024-11-26">
+      <button class="px-3 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors" onclick="hkResetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <!-- 10-Column Responsive Table with Sticky Header -->
+  <div class="overflow-x-auto max-h-[550px] overflow-y-auto rounded-xl border border-surface-container shadow-inner" id="hk-table-container">
+    <table class="w-full text-left border-collapse min-w-[1100px]" id="hk-smart-ledger-table">
+      <thead class="sticky top-0 z-20 bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider shadow-sm">
+        <tr>
+          <th class="py-3 px-3 whitespace-nowrap">1. Date</th>
+          <th class="py-3 px-3 whitespace-nowrap">2. No. &amp; ID</th>
+          <th class="py-3 px-3 whitespace-nowrap min-w-[200px]">3. Product &amp; Brand</th>
+          <th class="py-3 px-3 whitespace-nowrap">4. Qty &amp; Unit</th>
+          <th class="py-3 px-3 whitespace-nowrap text-right">5. Cost Price</th>
+          <th class="py-3 px-3 whitespace-nowrap text-right">6. Sell Price</th>
+          <th class="py-3 px-3 whitespace-nowrap text-right">7. Retail Amt</th>
+          <th class="py-3 px-3 whitespace-nowrap text-right">8. Profit</th>
+          <th class="py-3 px-3 whitespace-nowrap text-right">9. Revenue</th>
+          <th class="py-3 px-3 whitespace-nowrap text-center">10. Interest</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface bg-surface-container-lowest" id="hk-ledger-body">
+        <!-- Row 1 -->
+        <tr class="hover:bg-surface-container-low transition-colors hk-data-row" data-id="HK-0001" data-name="Fortune Mustard Oil 1L" data-brand="Fortune" data-date="2024-11-26">
+          <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="26-11-2024"></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">1</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">HK-0001</span></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">Fortune Mustard Oil 1L</span><span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">Verified</span></div>
+            <p class="text-xs text-outline">Fortune • फॉर्च्यून सरसों तेल 1 लीटर</p>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">14</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Pouch</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹110.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹140.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹1,960.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹420.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('Fortune Mustard Oil 1L', 'HK-0001', '₹12,480.00', '38 sales')">
+            <span class="font-bold text-on-surface hover:text-primary underline decoration-dotted">₹12,480.00</span>
+            <span class="block text-[11px] text-primary font-semibold">38 sales ↗</span>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-surface-container text-outline text-xs" title="Cash / 0% interest">—</span></td>
+        </tr>
+
+        <!-- Row 2 -->
+        <tr class="hover:bg-surface-container-low transition-colors hk-data-row" data-id="HK-0002" data-name="India Gate Basmati Rice 5kg" data-brand="India Gate" data-date="2024-11-26">
+          <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="26-11-2024"></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">2</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">HK-0002</span></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">India Gate Basmati Rice 5kg</span><span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">Verified</span></div>
+            <p class="text-xs text-outline">India Gate • इंडिया गेट बासमती चावल 5 किग्रा</p>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">8</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Pkt</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹260.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹300.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹2,400.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹320.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('India Gate Basmati Rice 5kg', 'HK-0002', '₹16,800.00', '26 sales')">
+            <span class="font-bold text-on-surface hover:text-primary underline decoration-dotted">₹16,800.00</span>
+            <span class="block text-[11px] text-primary font-semibold">26 sales ↗</span>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-surface-container text-outline text-xs" title="UPI / 0% interest">—</span></td>
+        </tr>
+
+        <!-- Row 3 -->
+        <tr class="hover:bg-surface-container-low transition-colors hk-data-row" data-id="HK-0003" data-name="Aashirvaad Shudh Chakki Atta 10kg" data-brand="ITC Aashirvaad" data-date="2024-11-25">
+          <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="25-11-2024"></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">3</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">HK-0003</span></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">Aashirvaad Atta 10kg</span><span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">Verified</span></div>
+            <p class="text-xs text-outline">ITC Aashirvaad • आशीर्वाद शुद्ध चक्की आटा 10 किग्रा</p>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">6</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Bag</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹380.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹425.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹2,550.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹270.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('Aashirvaad Atta 10kg', 'HK-0003', '₹28,900.00', '68 sales')">
+            <span class="font-bold text-on-surface hover:text-primary underline decoration-dotted">₹28,900.00</span>
+            <span class="block text-[11px] text-primary font-semibold">68 sales ↗</span>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] text-xs font-bold" title="Credit ₹650 @ 1.5% for 12 days = ₹3.90">₹3.90</span></td>
+        </tr>
+
+        <!-- Row 4 -->
+        <tr class="hover:bg-surface-container-low transition-colors hk-data-row" data-id="HK-0004" data-name="Maggi 2-Minute Masala Noodles 70g" data-brand="Nestlé" data-date="2024-11-25">
+          <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="25-11-2024"></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">4</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">HK-0004</span></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">Maggi 2-Min Noodles 70g</span><span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">Verified</span></div>
+            <p class="text-xs text-outline">Nestlé • मैगी 2-मिनट मसाला नूडल्स</p>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">30</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Pkt</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹12.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹14.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹420.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹60.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('Maggi 2-Min Noodles 70g', 'HK-0004', '₹7,140.00', '154 sales')">
+            <span class="font-bold text-on-surface hover:text-primary underline decoration-dotted">₹7,140.00</span>
+            <span class="block text-[11px] text-primary font-semibold">154 sales ↗</span>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-surface-container text-outline text-xs" title="Fast retail / 0% interest">—</span></td>
+        </tr>
+
+        <!-- Row 5 -->
+        <tr class="hover:bg-surface-container-low transition-colors hk-data-row" data-id="HK-0005" data-name="Tata Salt Vacuum Evaporated 1kg" data-brand="Tata Consumer" data-date="2024-11-24">
+          <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="24-11-2024"></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">5</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">HK-0005</span></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">Tata Salt 1kg</span><span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#16A34A] text-[10px] font-bold">Verified</span></div>
+            <p class="text-xs text-outline">Tata Consumer • टाटा नमक वैक्यूम 1 किग्रा</p>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">16</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Pcs</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹22.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹28.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹448.00</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹96.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+          <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('Tata Salt 1kg', 'HK-0005', '₹5,320.00', '95 sales')">
+            <span class="font-bold text-on-surface hover:text-primary underline decoration-dotted">₹5,320.00</span>
+            <span class="block text-[11px] text-primary font-semibold">95 sales ↗</span>
+          </td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-surface-container text-outline text-xs" title="Cash / 0% interest">—</span></td>
+        </tr>
+      </tbody>
+      <!-- Sticky Footer Totals Row -->
+      <tfoot class="sticky bottom-0 z-20 bg-surface-container-high font-label-md text-label-md text-on-surface border-t-2 border-surface-container-highest shadow-md">
+        <tr>
+          <td class="py-3 px-3 font-bold uppercase" colspan="3">Ledger Summary Totals (5 Active Entries)</td>
+          <td class="py-3 px-3 font-bold whitespace-nowrap" id="hk-total-qty">74 Units</td>
+          <td class="py-3 px-3 text-right text-outline text-xs font-semibold">Avg Cost</td>
+          <td class="py-3 px-3 text-right text-outline text-xs font-semibold">Avg Sell</td>
+          <td class="py-3 px-3 text-right font-black text-primary text-base whitespace-nowrap" id="hk-total-retail">₹7,778.00</td>
+          <td class="py-3 px-3 text-right font-black text-[#16A34A] text-base whitespace-nowrap" id="hk-total-profit">+₹1,166.00</td>
+          <td class="py-3 px-3 text-right font-black text-on-surface text-base whitespace-nowrap" id="hk-total-revenue">₹70,640.00</td>
+          <td class="py-3 px-3 text-center font-bold text-[#B45309] text-sm whitespace-nowrap" id="hk-total-interest">₹3.90</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Sub-ledger helper & audit note -->
+  <div class="flex flex-wrap items-center justify-between text-xs text-outline px-1">
+    <span>💡 Click any Revenue cell to inspect sales transaction breakdown &amp; audit receipts.</span>
+    <span>Showing 5 verified items • Formula: Profit = (Sell - Cost) × Qty • Interest = Credit × Rate% × Days / 3000</span>
+  </div>
+</div>
+
+<!-- Sales History Modal -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center p-4 hidden" id="sales-history-modal">
+  <div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-space-md shadow-2xl flex flex-col gap-space-sm">
+    <div class="flex items-center justify-between pb-2 border-b border-surface-container">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">receipt_long</span>
+        <div>
+          <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="history-product-title">Sales History</h4>
+          <p class="font-label-sm text-label-sm text-outline" id="history-product-sub">Permanent Entry ID: HK-0001</p>
+        </div>
+      </div>
+      <button class="text-outline hover:text-on-surface" onclick="hkCloseSalesHistory()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="flex items-center justify-between bg-surface-container-low p-3 rounded-xl">
+      <div>
+        <span class="font-label-sm text-label-sm text-outline">Cumulative Revenue</span>
+        <p class="font-headline-md text-headline-md font-black text-primary" id="history-total-revenue">₹12,480.00</p>
+      </div>
+      <div class="text-right">
+        <span class="font-label-sm text-label-sm text-outline">Completed Orders</span>
+        <p class="font-label-lg text-label-lg font-bold text-[#16A34A]" id="history-sales-count">38 sales</p>
+      </div>
+    </div>
+    <div class="space-y-2 max-h-60 overflow-y-auto no-scrollbar" id="history-txn-list">
+      <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+        <div>
+          <p class="font-label-md text-label-md font-bold text-on-surface">Sold 2 units @ ₹140.00</p>
+          <p class="font-label-sm text-label-sm text-outline">26-11-2024, 03:15 PM • Cash Counter</p>
+        </div>
+        <span class="font-label-lg text-label-lg font-bold text-on-surface">₹280.00</span>
+      </div>
+      <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+        <div>
+          <p class="font-label-md text-label-md font-bold text-on-surface">Sold 5 units @ ₹140.00</p>
+          <p class="font-label-sm text-label-sm text-outline">25-11-2024, 11:40 AM • UPI QR Settled</p>
+        </div>
+        <span class="font-label-lg text-label-lg font-bold text-on-surface">₹700.00</span>
+      </div>
+      <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+        <div>
+          <p class="font-label-md text-label-md font-bold text-on-surface">Sold 7 units @ ₹140.00</p>
+          <p class="font-label-sm text-label-sm text-outline">24-11-2024, 07:20 PM • Bill #DK-9810</p>
+        </div>
+        <span class="font-label-lg text-label-lg font-bold text-on-surface">₹980.00</span>
+      </div>
+    </div>
+    <div class="flex justify-end pt-2">
+      <button class="px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm" onclick="hkCloseSalesHistory()">Theek Hai (Done)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Today's Transaction Log Feed -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md lg:p-space-lg shadow-sm">
+  <div class="flex items-center justify-between pb-space-sm mb-space-sm">
+    <div>
+      <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Today's Day Book Transactions</span>
+      <p class="font-body-md text-body-md text-on-surface-variant">Real-time ledger of bills recorded via voice, QR scan, or manual register</p>
+    </div>
+    <button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container" onclick="downloadSalesCSV()">
+      <span class="material-symbols-outlined text-lg">download</span>
+      Export Day Book
+    </button>
+  </div>
+  <div class="space-y-3" id="sales-transactions-feed">
+    <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">qr_code_scanner</span>
+        </div>
+        <div>
+          <p class="font-label-lg text-label-lg font-bold text-on-surface">Fortune Mustard Oil (1L) + Tata Salt (1kg)</p>
+          <p class="font-label-sm text-label-sm text-outline">03:42 PM • Soundbox verified • Customer: Walk-in</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="font-label-lg text-label-lg font-bold text-on-surface">₹210</span>
+        <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold block mt-0.5">UPI Settled</span>
+      </div>
+    </div>
+    <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">mic</span>
+        </div>
+        <div>
+          <p class="font-label-lg text-label-lg font-bold text-on-surface">Maggi 2-Minute Noodles x2</p>
+          <p class="font-label-sm text-label-sm text-outline">03:15 PM • Voice Logged via Mic • Customer: Sonu</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="font-label-lg text-label-lg font-bold text-on-surface">₹28</span>
+        <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold block mt-0.5">Cash Paid</span>
+      </div>
+    </div>
+    <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">menu_book</span>
+        </div>
+        <div>
+          <p class="font-label-lg text-label-lg font-bold text-on-surface">5kg Basmati Rice + Refined Oil</p>
+          <p class="font-label-sm text-label-sm text-outline">01:10 PM • Khata Entry • Customer: Ram Ray</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="font-label-lg text-label-lg font-bold text-secondary">₹650</span>
+        <span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-bold block mt-0.5">Udhar (Credit)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Smart Ledger Helper Functions
+  window.hkFilterLedger = function() {
+    const q = (document.getElementById('hk-search-input')?.value || '').toLowerCase();
+    const rows = document.querySelectorAll('#hk-ledger-body tr.hk-data-row');
+    rows.forEach(row => {
+      const name = (row.getAttribute('data-name') || '').toLowerCase();
+      const brand = (row.getAttribute('data-brand') || '').toLowerCase();
+      const id = (row.getAttribute('data-id') || '').toLowerCase();
+      const match = name.includes(q) || brand.includes(q) || id.includes(q);
+      row.style.display = match ? '' : 'none';
+    });
+  };
+
+  window.hkResetFilters = function() {
+    const search = document.getElementById('hk-search-input');
+    if (search) search.value = '';
+    window.hkFilterLedger();
+  };
+
+  window.hkOpenSalesHistory = function(product, id, revenue, sales) {
+    const modal = document.getElementById('sales-history-modal');
+    const title = document.getElementById('history-product-title');
+    const sub = document.getElementById('history-product-sub');
+    const rev = document.getElementById('history-total-revenue');
+    const sc = document.getElementById('history-sales-count');
+    if (title) title.innerText = product;
+    if (sub) sub.innerText = 'Permanent Entry ID: ' + id;
+    if (rev) rev.innerText = revenue;
+    if (sc) sc.innerText = sales;
+    if (modal) modal.classList.remove('hidden');
+  };
+
+  window.hkCloseSalesHistory = function() {
+    const modal = document.getElementById('sales-history-modal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  window.hkExportCSV = function() {
+    const csvRows = [
+      ['Date', 'Entry ID', 'Product Name', 'Brand', 'Quantity', 'Unit', 'Cost Price (INR)', 'Selling Price (INR)', 'Retail Amount (INR)', 'Estimated Profit (INR)', 'Revenue Generated (INR)', 'Interest (INR)'],
+      ['26-11-2024', 'HK-0001', 'Fortune Mustard Oil 1L', 'Fortune', '14', 'Pouch', '110.00', '140.00', '1960.00', '420.00', '12480.00', '0.00'],
+      ['26-11-2024', 'HK-0002', 'India Gate Basmati Rice 5kg', 'India Gate', '8', 'Pkt', '260.00', '300.00', '2400.00', '320.00', '16800.00', '0.00'],
+      ['25-11-2024', 'HK-0003', 'Aashirvaad Shudh Chakki Atta 10kg', 'ITC Aashirvaad', '6', 'Bag', '380.00', '425.00', '2550.00', '270.00', '28900.00', '3.90'],
+      ['25-11-2024', 'HK-0004', 'Maggi 2-Minute Masala Noodles 70g', 'Nestle', '30', 'Pkt', '12.00', '14.00', '420.00', '60.00', '7140.00', '0.00'],
+      ['24-11-2024', 'HK-0005', 'Tata Salt Vacuum Evaporated 1kg', 'Tata Consumer', '16', 'Pcs', '22.00', '28.00', '448.00', '96.00', '5320.00', '0.00']
+    ];
+    const csvContent = 'data:text/csv;charset=utf-8,' + csvRows.map(e => e.join(',')).join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', 'Sharma_Kirana_Smart_Ledger_10Col.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    alert('Sharma_Kirana_Smart_Ledger_10Col.csv safal download hua!');
+  };
+
+  window.hkAddNewRow = function() {
+    const tbody = document.getElementById('hk-ledger-body');
+    if (!tbody) return;
+    const rowCount = tbody.querySelectorAll('tr').length + 1;
+    const entryId = 'HK-000' + rowCount;
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-surface-container-low transition-colors hk-data-row';
+    tr.setAttribute('data-id', entryId);
+    tr.setAttribute('data-name', 'Naya Item ' + rowCount);
+    tr.setAttribute('data-brand', 'Kirana');
+    tr.setAttribute('data-date', '2024-11-26');
+    tr.innerHTML = `
+      <td class="py-3 px-3 whitespace-nowrap"><input class="bg-surface-container-low px-2 py-1 rounded text-xs border border-surface-container focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="26-11-2024"></td>
+      <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold text-xs">${rowCount}</span> <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[11px] font-bold">${entryId}</span></td>
+      <td class="py-3 px-3">
+        <div class="flex items-center gap-1.5"><span class="font-bold text-on-surface text-sm">Naya Grocery Item ${rowCount}</span><span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-bold">Draft</span></div>
+        <p class="text-xs text-outline">Kirana • नया सामान</p>
+      </td>
+      <td class="py-3 px-3 whitespace-nowrap"><span class="font-bold">10</span> <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant text-xs">Pcs</span></td>
+      <td class="py-3 px-3 text-right whitespace-nowrap font-medium text-outline">₹50.00</td>
+      <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-on-surface">₹65.00</td>
+      <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-primary">₹650.00</td>
+      <td class="py-3 px-3 text-right whitespace-nowrap"><span class="font-bold text-[#16A34A]">+₹150.00</span><span class="block text-[10px] text-outline">Estimated</span></td>
+      <td class="py-3 px-3 text-right whitespace-nowrap cursor-pointer hover:bg-surface-container p-1 rounded" onclick="hkOpenSalesHistory('Naya Grocery Item ${rowCount}', '${entryId}', '₹0.00', '0 sales')">
+        <span class="font-bold text-on-surface">₹0.00</span>
+        <span class="block text-[11px] text-outline">0 sales</span>
+      </td>
+      <td class="py-3 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-surface-container text-outline text-xs">—</span></td>
+    `;
+    tbody.appendChild(tr);
+    alert(`Row #${rowCount} (${entryId}) jod diya gaya!`);
+  };
+</script></section>
+<!-- ========================================================================= -->
+<!-- MODULE 4: AI INTELLIGENCE HUB -->
+<!-- ========================================================================= -->
+<section class="module-pane flex-col gap-space-lg hidden" id="module-reports"><div class="bg-surface-container-lowest p-3.5 rounded-2xl shadow-sm border border-surface-container flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2.5"><button class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:scale-95" onclick="dockToggleMic()"><span class="material-symbols-outlined text-xl text-white">mic</span></button><div><p class="font-label-lg text-label-lg font-bold text-on-surface">AI Intelligence Hub Voice Assistant</p><p class="font-body-md text-body-md text-on-surface-variant text-xs">Boliye 'Is hafte kya zyada bika?' ya 'Kaunsa saaman mangwana chahiye?'</p></div></div><div class="flex items-center gap-2"><button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-container text-primary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm" onclick="dockExecuteCommand('Is hafte kya zyada bika?')">📈 Top Selling Items</button><button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-container text-secondary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm" onclick="dockExecuteCommand('Kaunsa saaman mangwana chahiye?')">📦 Stock Reorders</button></div></div><div class="bg-surface-container-lowest p-3.5 rounded-2xl shadow-sm border border-surface-container flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2.5"><button class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:scale-95" onclick="dockToggleMic()"><span class="material-symbols-outlined text-xl text-white">mic</span></button><div><p class="font-label-lg text-label-lg font-bold text-on-surface">AI Intelligence Hub Voice Assistant</p><p class="font-body-md text-body-md text-on-surface-variant text-xs">Boliye 'Is hafte kya zyada bika?' ya 'Kaunsa saaman mangwana chahiye?'</p></div></div><div class="flex items-center gap-2"><button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-container text-primary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm" onclick="dockExecuteCommand('Is hafte kya zyada bika?')">📈 Top Selling Items</button><button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-container text-secondary font-label-sm text-label-sm font-semibold rounded-xl shadow-sm" onclick="dockExecuteCommand('Kaunsa saaman mangwana chahiye?')">📦 Stock Reorders</button></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Monthly Udhar Recovery Analytics -->
+<div class="bg-surface-container-lowest p-space-md lg:p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Udhar Recovery Rate (इस महीने का खाता)</span>
+<p class="font-body-md text-body-md text-on-surface-variant">82% of credit recovered within agreed 15-day neighborhood cycle</p>
+</div>
+<!-- Inline SVG Visualization -->
+<div class="py-6 flex items-center justify-center relative">
+<svg class="w-48 h-48 transform -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#E2E8F0" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#4169E1" stroke-dasharray="251.2" stroke-dashoffset="45" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-lg text-display-lg font-black text-primary">82%</span>
+<span class="font-label-sm text-label-sm text-outline">Vasooli Done</span>
+</div>
+</div>
+<div class="flex items-center justify-around text-center pt-2 border-t border-surface-container">
+<div>
+<span class="font-label-sm text-label-sm text-outline">Total Disbursed</span>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">₹42,300</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline">Collected Back</span>
+<p class="font-label-lg text-label-lg font-bold text-[#16A34A]">₹34,680</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline">Pending Watch</span>
+<p class="font-label-lg text-label-lg font-bold text-secondary">₹7,620</p>
+</div>
+</div>
+</div>
+<!-- AI Insights and Reorder Guidance -->
+<div class="bg-surface-container-lowest p-space-md lg:p-space-lg rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">AI Intelligence Insights</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] font-label-sm text-label-sm font-bold">Auto-Optimized</span>
+</div>
+<div class="space-y-3" id="ai-hub-insights">
+<div class="p-3.5 rounded-xl bg-[#FEF3C7] border border-amber-300/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#B45309] text-2xl">trending_up</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-[#B45309]">Maggi &amp; Aashirvaad Atta Fastest Moving</p>
+<p class="font-label-sm text-label-sm text-amber-900 mt-0.5">Is hafte Maggi ke 128 packet aur Atta ke 32 bori bike hain (+24% growth).</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-[#FEE2E2] flex items-start gap-3">
+<span class="material-symbols-outlined text-[#B91C1C] text-2xl">warning</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-[#B91C1C]">Reorder Alert: Loose Sugar (चीनी)</p>
+<p class="font-label-sm text-label-sm text-red-900 mt-0.5">Sirf 0.5 bori bachi hai. Kal subah se pehle 2 bori sugar wholesale se mangwayein.</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Gupta Wholesale (Fast Restock)</p>
+<p class="font-label-sm text-label-sm text-outline">Ph: +91 98112-90182 • Old Mandi</p>
+</div>
+<a class="p-2 rounded-lg bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container" href="tel:+919811290182">
+<span class="material-symbols-outlined text-lg">call</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Missed Demand & Sellers Directory -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-2">
+  <div class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/40 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="font-title-md text-title-md font-bold text-on-surface">Customer Requests (Out of Stock)</h3>
+        <p class="text-xs text-on-surface-variant">Log items customers asked for so you never lose a sale</p>
+      </div>
+      <span class="material-symbols-outlined text-primary">inventory_2</span>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-2 mb-4">
+      <input id="missed-demand-input" type="text" placeholder="e.g. Clinic Plus Shampoo" class="flex-1 px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+      <input id="missed-demand-brand" type="text" placeholder="Brand (optional)" class="sm:w-36 px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+      <button type="button" onclick="logMissedDemandFromUI()" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-bold text-sm hover:opacity-90 cursor-pointer">Log Request</button>
+    </div>
+    <div id="missed-demand-recommendations" class="flex flex-col gap-2.5 max-h-72 overflow-y-auto text-sm text-on-surface-variant">
+      <p class="text-xs text-outline">No out-of-stock requests logged yet.</p>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/40 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="font-title-md text-title-md font-bold text-on-surface">Sellers &amp; Brands Directory</h3>
+        <p class="text-xs text-on-surface-variant">Track which seller supplies which brands and products</p>
+      </div>
+      <span class="material-symbols-outlined text-primary">storefront</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+      <input id="seller-name-input" type="text" placeholder="Seller Name" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+      <input id="seller-phone-input" type="text" placeholder="Phone (optional)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+      <input id="seller-brands-input" type="text" placeholder="Brands (e.g. HUL, Clinic Plus)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+      <input id="seller-categories-input" type="text" placeholder="Products (e.g. Shampoo, Soap)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-sm" />
+    </div>
+    <button type="button" onclick="addSellerFromUI()" class="w-full mb-4 px-4 py-2 rounded-xl bg-surface-container-high text-on-surface font-bold text-sm hover:bg-surface-container cursor-pointer">Add Seller</button>
+    <div id="sellers-directory-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto text-sm text-on-surface-variant">
+      <p class="text-xs text-outline">No sellers added yet.</p>
+    </div>
+  </div>
+</div>
+<!-- Near-Expiry Clearance (BOGO / Discount) & Blinkit Pre-Stock -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-2">
+  <div class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/40 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="font-title-md text-title-md font-bold text-on-surface">Near-Expiry Clearance (BOGO / Discount)</h3>
+        <p class="text-xs text-on-surface-variant">Clear expiring items fast before 100% expiry loss</p>
+      </div>
+      <span class="material-symbols-outlined text-amber-600">sell</span>
+    </div>
+    <div id="near-expiry-clearance-list" class="flex flex-col gap-2.5 max-h-64 overflow-y-auto text-sm text-on-surface-variant">
+      <p class="text-xs text-outline">No products expiring within 7 days.</p>
+    </div>
+  </div>
+  <div class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/40 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="font-title-md text-title-md font-bold text-on-surface">Pre-Stock Ready List (Blinkit Formula)</h3>
+        <p class="text-xs text-on-surface-variant">Auto-combines low stock + customer requests so you never run out</p>
+      </div>
+      <span class="material-symbols-outlined text-emerald-600">bolt</span>
+    </div>
+    <div id="prestock-ready-list" class="flex flex-col gap-2.5 max-h-64 overflow-y-auto text-sm text-on-surface-variant">
+      <p class="text-xs text-outline">Inventory is well stocked.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MODALS & DIALOGS -->
+<!-- ========================================================================= -->
+<!-- Interactive Confirmation Dialog for Payments & Voice Commands -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4 hidden" id="payment-confirm-modal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-space-md lg:p-space-lg shadow-2xl flex flex-col gap-space-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Bhugtan Pushti (Confirm Payment)</span>
+<p class="font-body-md text-body-md text-on-surface-variant" id="modal-prompt-line">Ram Ray ₹200 diya, naya baaki ₹1,050. Confirm?</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl space-y-2">
+<div class="flex justify-between">
+<span class="font-body-md text-body-md text-outline">Grahak (Customer):</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface" id="modal-customer-name">Ram Ray</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md text-outline">Pichla Udhar (Old Due):</span>
+<span class="font-label-lg text-label-lg text-secondary font-bold" id="modal-old-due">₹1,250</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-md text-body-md text-[#16A34A] font-bold">Jama Kiya (Received Now):</span>
+<span class="font-headline-sm text-headline-sm text-[#16A34A] font-black" id="modal-amount-paid">- ₹200</span>
+</div>
+<div class="border-t border-surface-container pt-2 flex justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Naya Baaki (New Remaining):</span>
+<span class="font-headline-sm text-headline-sm text-primary font-black" id="modal-new-due">₹1,050</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 h-12 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" onclick="closeModal('payment-confirm-modal')">
+          Radd Karein (Cancel)
+        </button>
+<button class="flex-1 h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-transform active:scale-95" onclick="commitPaymentRecord()">
+          Haan, Confirm Karein
+        </button>
+</div>
+</div>
+</div>
+<!-- Image Preview Modal with Replace / Remove -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm flex items-center justify-center p-4 hidden" id="image-preview-modal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-space-md shadow-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">receipt_long</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface" id="image-preview-title">Invoice Photo Preview</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('image-preview-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="relative bg-surface-container-high rounded-xl overflow-hidden flex items-center justify-center min-h-[220px]">
+<img class="max-h-72 w-full object-contain" id="image-preview-target" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATM8pp-AjGEnfElStj_AZT0Em15mlDWzn1qfipPtlGfm0O5lmy5hSbuxbmrSpAIO5OLbSpJiLntnf_3TCP1U9DKYTOcEeF41CXstPJYs4uTYPZPtKlOxmRgPdT0gnl7H5KvYC-PT-vjPrQxTo1Fd9AwFCoobEZkwljKvOgNo2B7ahx6eTyvVCZxVg0pgk2yzSL3uHAIU-FN4C3QLZt2vyijYwTnjgKstdmnoP8niU" alt="Uploaded Invoice">
+</div>
+<div class="flex items-center justify-between gap-2 pt-2">
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container" onclick="dockTriggerPhotoPicker()">
+<span class="material-symbols-outlined text-base">change_circle</span>
+            Replace Photo
+          </button>
+<button class="px-3 py-2 rounded-xl bg-error-container text-on-error-container font-label-md text-label-md flex items-center gap-1 hover:opacity-90" onclick="dockRemovePreviewImage()">
+<span class="material-symbols-outlined text-base">delete</span>
+            Remove
+          </button>
+</div>
+<button class="px-5 py-2 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-sm hover:opacity-95" onclick="dockAnalyzeInvoicePhoto()">
+          Scan &amp; Extract OCR
+        </button>
+</div>
+</div>
+</div>
+<!-- Add Customer Generic Modal -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="add-customer-modal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-space-md shadow-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Naya Grahak Khata Kholo</span>
+<button class="text-outline hover:text-on-surface" onclick="closeModal('add-customer-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-3">
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="new-customer-name" placeholder="Customer Name (e.g. Ramesh Verma)" type="text">
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md" id="new-customer-phone" placeholder="Phone Number (+91)" type="tel">
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md" id="new-customer-limit" placeholder="Credit Limit (e.g. ₹3,000)" type="number">
+</div>
+<div class="flex justify-end gap-2 mt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md" onclick="closeModal('add-customer-modal')">Cancel</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm" onclick="alert('Naya khata save ho gaya!'); closeModal('add-customer-modal');">Save Khata</button>
+</div>
+</div>
+</div>
+</div></main></div>
+
+
+
+<!-- Persistent Unified Voice Assistant Dock (All 4 Core Views) -->
+<div class="fixed bottom-0 left-0 right-0 z-50 pointer-events-none lg:pl-64 transition-all duration-300" id="voice-dock-container">
+  <div class="pointer-events-auto mx-auto max-w-7xl px-space-sm sm:px-space-md pb-2 sm:pb-3">
+    <!-- Collapsible 'Bolo Aise / Explain' Panel Synced With Active Tab -->
+    <div class="mb-2 bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl shadow-xl border border-surface-container p-space-sm hidden transition-all duration-300" id="dock-help-panel">
+      <div class="flex items-center justify-between pb-1.5 px-1 border-b border-surface-container">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-lg">lightbulb</span>
+          <span class="font-label-md text-label-md font-bold text-on-surface" id="dock-help-title">🎤 Bolo aise / Explain (Voice Udhar &amp; Customers)</span>
+          <span class="text-xs text-outline hidden sm:inline">• Tap prompt to speak &amp; execute</span>
+        </div>
+        <button class="text-outline hover:text-on-surface p-1 rounded-md" onclick="dockToggleHelpPanel()">
+          <span class="material-symbols-outlined text-base">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2" id="dock-help-prompts">
+      <div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between gap-2">
+        <div class="min-w-0 truncate">
+          <p class="font-label-md text-label-md font-bold text-on-surface truncate">"2 packet Maggi bika."</p>
+          <p class="font-label-sm text-label-sm text-outline truncate">तुरंत खुदरा बिक्री दर्ज कर स्टॉक घटाएं</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="p-1.5 hover:bg-surface-container rounded-md text-on-surface-variant" onclick="dockSpeak('2 packet Maggi bika.')" title="Sunao">
+            <span class="material-symbols-outlined text-base">volume_up</span>
+          </button>
+          <button class="px-2.5 py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-md shadow-sm active:scale-95" onclick="dockExecuteCommand('2 packet Maggi bika.')">
+            Try Karo
+          </button>
+        </div>
+      </div>
+    
+      <div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between gap-2">
+        <div class="min-w-0 truncate">
+          <p class="font-label-md text-label-md font-bold text-on-surface truncate">"Ram Ray ka udhar dikhao."</p>
+          <p class="font-label-sm text-label-sm text-outline truncate">राम राय का बाकी खाता और लिमिट चेक करें</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="p-1.5 hover:bg-surface-container rounded-md text-on-surface-variant" onclick="dockSpeak('Ram Ray ka udhar dikhao.')" title="Sunao">
+            <span class="material-symbols-outlined text-base">volume_up</span>
+          </button>
+          <button class="px-2.5 py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-md shadow-sm active:scale-95" onclick="dockExecuteCommand('Ram Ray ka udhar dikhao.')">
+            Try Karo
+          </button>
+        </div>
+      </div>
+    
+      <div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between gap-2">
+        <div class="min-w-0 truncate">
+          <p class="font-label-md text-label-md font-bold text-on-surface truncate">"Ram Ray ne 200 rupaye diye."</p>
+          <p class="font-label-sm text-label-sm text-outline truncate">200 रुपये जमा दर्ज कर 1050 करें</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="p-1.5 hover:bg-surface-container rounded-md text-on-surface-variant" onclick="dockSpeak('Ram Ray ne 200 rupaye diye.')" title="Sunao">
+            <span class="material-symbols-outlined text-base">volume_up</span>
+          </button>
+          <button class="px-2.5 py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-md shadow-sm active:scale-95" onclick="dockExecuteCommand('Ram Ray ne 200 rupaye diye.')">
+            Try Karo
+          </button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Main Dock Bar -->
+    <div class="bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl shadow-2xl border border-surface-container-high p-2.5 sm:p-3 flex flex-col gap-2">
+      <!-- Top Line: Live Transcription & Status Indicators -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <!-- Status Badge -->
+          <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-error-container text-on-error-container" id="dock-status-badge">
+            <span class="w-2 h-2 rounded-full bg-error" id="dock-status-dot"></span>
+            <span id="dock-status-text">Mic notice: not-allowed</span>
+          </span>
+          <!-- Dual-Script Transcript Display -->
+          <div class="min-w-0 flex items-center gap-2 truncate" id="dock-transcript-wrap">
+            <p class="font-semibold text-on-surface truncate text-sm" id="dock-transcript-hi">"2 packet Maggi bika hain" (दो पैकेट मैगी बिका है)</p>
+            <span class="text-outline hidden md:inline">|</span>
+            <p class="text-on-surface-variant truncate text-xs hidden md:inline" id="dock-transcript-roman">Roman: "2 packet Maggi bika hain" → Auto-Record ₹28</p>
+          </div>
+        </div>
+        <!-- Sound Controls, Replay & Language Indicator -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold hidden sm:inline">🇮🇳 Hindi/Hinglish</span>
+          <button class="flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface text-xs font-semibold" id="dock-sound-toggle-btn" onclick="dockToggleSound()" title="Sound On/Off">
+            <span class="material-symbols-outlined text-base" id="dock-sound-icon">volume_up</span>
+            <span class="hidden sm:inline" id="dock-sound-status">On</span>
+          </button>
+          <div class="hidden md:flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg">
+            <span class="text-[11px] text-outline">Vol</span>
+            <input class="w-14 h-1.5 accent-primary cursor-pointer" id="dock-volume-slider" max="100" min="10" oninput="dockSetVolume(this.value)" type="range" value="90">
+          </div>
+          <button class="flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container text-xs font-bold transition-all" onclick="dockReplayLastSpeech()" title="Dobara sunao">
+            <span class="material-symbols-outlined text-base">replay</span>
+            <span class="hidden sm:inline">Dobara sunao</span>
+          </button>
+          <button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-secondary-container/20 text-secondary hover:bg-secondary-container/30 text-xs font-bold transition-all" onclick="dockToggleHelpPanel()">
+            <span class="material-symbols-outlined text-base">help</span>
+            <span class="hidden sm:inline">Bolo aise</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Big Mic Pill, Camera/Photo Pickers, Text Input Fallback -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 1. Large Interactive Mic Button -->
+        <button class="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all" id="dock-main-mic-btn" onclick="dockToggleMic()" title="Tap to speak">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl" id="dock-mic-icon">mic</span>
+          <span class="absolute -inset-1.5 rounded-2xl border-2 border-primary-container/40 animate-ping hidden" id="dock-mic-ring"></span>
+        </button>
+
+        <!-- 2. Mobile Capture & Gallery Picker Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button class="h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container text-xs sm:text-sm font-semibold flex items-center gap-1 shadow-sm transition-all" onclick="dockTriggerCamera()" title="Camera se photo lo">
+            <span class="material-symbols-outlined text-lg text-primary">photo_camera</span>
+            <span class="hidden sm:inline">📷 Camera</span>
+          </button>
+          <button class="h-10 sm:h-11 px-2.5 sm:px-3 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container text-xs sm:text-sm font-semibold flex items-center gap-1 shadow-sm transition-all" onclick="dockTriggerPhotoPicker()" title="Photo chuno">
+            <span class="material-symbols-outlined text-lg text-secondary">image</span>
+            <span class="hidden sm:inline">🖼️ Photo chuno</span>
+          </button>
+        </div>
+
+        <!-- 3. Typed Input Fallback with Send Button -->
+        <div class="relative flex-1 min-w-0 flex items-center">
+          <input class="w-full h-10 sm:h-11 pl-3 pr-10 rounded-xl bg-surface-container-low text-on-surface font-body-md text-xs sm:text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-primary-container border-0" id="dock-typed-input" onkeydown="if(event.key==='Enter')dockSendTypedQuery()" placeholder="Bolkar ya likhkar bikri darj karein: '2 packet Maggi bika', '1kg Chini cash'..." type="text">
+          <button class="absolute right-1 w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm hover:bg-primary-container transition-all active:scale-95" onclick="dockSendTypedQuery()" title="Send Command">
+            <span class="material-symbols-outlined text-base">send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Unified Dock Master Logic Script -->
+<script>
+  // Persistent Voice Assistant Engine State
+  let dockState = {
+    activeTab: 'udhar',
+    isListening: false,
+    isSoundOn: true,
+    volume: 0.9,
+    lastQuery: 'Ram Ray ka udhar dikhao',
+    lastSpokenReply: 'Ram Ray ka ₹1,250 baaki hai. Pichla payment 12 din pehle ₹300 ka tha. Dhyan rakhein, limit ke paas hain.',
+    lastDevanagari: '"राम राय का बाकी खाता खोलो"',
+    lastRoman: '"Ram Ray ka udhar dikhao"'
+  };
+
+  // Tab Prompt Datasets
+  const tabVoicePrompts = {
+    'register': [
+      { text: 'Aaj ki bikri batao.', sub: 'आज की कुल बिक्री और हिसाब देखें', hi: 'आज की बिक्री बताओ.' },
+      { text: '10 packet Maggi 12 mein kharid, 14 mein bechna.', sub: 'नई इन्वेंटरी खरीद और एमआरपी सेट करें', hi: '10 पैकेट मैगी 12 में खरीद, 14 में बेचना.' }
+    ],
+    'scanner': [
+      { text: 'Bill scan karo.', sub: 'होलसेलर बिल कैमरा या फाइल से स्कैन करें', hi: 'बिल स्कैन करो.' },
+      { text: 'Sugar ka rate theek karo.', sub: 'चीनी का थोक भाव 39 रुपये अपडेट करें', hi: 'शुगर का रेट ठीक करो.' }
+    ],
+    'udhar': [
+      { text: 'Ram Ray ka udhar dikhao.', sub: 'राम राय का बाकी खाता और लिमिट चेक करें', hi: 'राम राय का उधार दिखाओ.' },
+      { text: 'Ram Ray ne 200 rupaye diye.', sub: '200 रुपये जमा दर्ज कर 1050 करें', hi: 'राम राय ने 200 रुपये दिए.' }
+    ],
+    'reports': [
+      { text: 'Is hafte kya zyada bika?', sub: 'मैगी और आशीर्वाद आटा ग्रोथ एनालिसिस', hi: 'इस हफ्ते क्या ज्यादा बिका?' },
+      { text: 'Kaunsa saaman mangwana chahiye?', sub: 'चीनी और स्टॉक रीऑर्डर सुझाव', hi: 'कौन सा सामान मंगवाना चाहिए?' }
+    ]
+  };
+
+  function dockSyncHelpPanel(tabKey) {
+    dockState.activeTab = tabKey || 'udhar';
+    const titleEl = document.getElementById('dock-help-title');
+    const promptContainer = document.getElementById('dock-help-prompts');
+    if (!promptContainer) return;
+
+    const tabNames = {
+      'register': 'Hisab-Kitab Ledger & KPIs',
+      'scanner': 'Smart Bill Scanner (OCR)',
+      'udhar': 'Voice Udhar & Customers',
+      'reports': 'AI Intelligence Hub'
+    };
+
+    if (titleEl) {
+      titleEl.innerText = `🎤 Bolo aise / Explain (${tabNames[tabKey] || 'Kirana OS'})`;
+    }
+
+    const prompts = tabVoicePrompts[tabKey] || tabVoicePrompts['udhar'];
+    promptContainer.innerHTML = prompts.map(p => `
+      <div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between gap-2">
+        <div class="min-w-0 truncate">
+          <p class="font-label-md text-label-md font-bold text-on-surface truncate">"${p.text}"</p>
+          <p class="font-label-sm text-label-sm text-outline truncate">${p.sub}</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="p-1.5 hover:bg-surface-container rounded-md text-on-surface-variant" onclick="dockSpeak('${p.text}')" title="Sunao">
+            <span class="material-symbols-outlined text-base">volume_up</span>
+          </button>
+          <button class="px-2.5 py-1 bg-primary text-on-primary font-label-sm text-label-sm rounded-md shadow-sm active:scale-95" onclick="dockExecuteCommand('${p.text}')">
+            Try Karo
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function dockToggleHelpPanel() {
+    const panel = document.getElementById('dock-help-panel');
+    if (panel) {
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        dockSyncHelpPanel(dockState.activeTab);
+      }
+    }
+  }
+
+  function dockSetStatus(stateText, mode) {
+    const badge = document.getElementById('dock-status-badge');
+    const text = document.getElementById('dock-status-text');
+    const dot = document.getElementById('dock-status-dot');
+    const ring = document.getElementById('dock-mic-ring');
+    if (!badge || !text || !dot) return;
+
+    text.innerText = stateText;
+    if (mode === 'listening') {
+      badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-primary-container text-on-primary-container';
+      dot.className = 'w-2 h-2 rounded-full bg-white animate-ping';
+      if (ring) ring.classList.remove('hidden');
+    } else if (mode === 'processing') {
+      badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-[#FEF3C7] text-[#B45309]';
+      dot.className = 'w-2 h-2 rounded-full bg-[#B45309] animate-pulse';
+      if (ring) ring.classList.add('hidden');
+    } else if (mode === 'done') {
+      badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-[#DCFCE7] text-[#16A34A]';
+      dot.className = 'w-2 h-2 rounded-full bg-[#16A34A]';
+      if (ring) ring.classList.add('hidden');
+    } else if (mode === 'error') {
+      badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-error-container text-on-error-container';
+      dot.className = 'w-2 h-2 rounded-full bg-error';
+      if (ring) ring.classList.add('hidden');
+    } else {
+      badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1.5 shrink-0 bg-surface-container-high text-primary';
+      dot.className = 'w-2 h-2 rounded-full bg-primary';
+      if (ring) ring.classList.add('hidden');
+    }
+  }
+
+  function dockSpeak(text) {
+    if (!dockState.isSoundOn) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'hi-IN';
+      utterance.volume = dockState.volume;
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function dockToggleSound() {
+    dockState.isSoundOn = !dockState.isSoundOn;
+    const icon = document.getElementById('dock-sound-icon');
+    const status = document.getElementById('dock-sound-status');
+    if (icon) icon.innerText = dockState.isSoundOn ? 'volume_up' : 'volume_off';
+    if (status) status.innerText = dockState.isSoundOn ? 'On' : 'Mute';
+    if (dockState.isSoundOn) {
+      dockSpeak('Sound enabled');
+    } else if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function dockSetVolume(val) {
+    dockState.volume = Math.max(0.1, Math.min(1.0, val / 100));
+  }
+
+  function dockReplayLastSpeech() {
+    dockSpeak(dockState.lastSpokenReply);
+    dockSetStatus('Replaying...', 'processing');
+    setTimeout(() => dockSetStatus('Done', 'done'), 1800);
+  }
+
+  function dockToggleMic() {
+    dockState.isListening = !dockState.isListening;
+    if (dockState.isListening) {
+      dockSetStatus('Listening...', 'listening');
+      dockSpeak('Boliye, sun raha hoon');
+      setTimeout(() => {
+        dockSetStatus('Processing...', 'processing');
+        setTimeout(() => {
+          dockExecuteCommand(dockState.lastQuery || 'Ram Ray ka udhar dikhao');
+        }, 900);
+      }, 2000);
+    } else {
+      dockSetStatus('Tap karke bolo', 'idle');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+  }
+
+  function dockSendTypedQuery() {
+    const input = document.getElementById('dock-typed-input');
+    if (!input || !input.value.trim()) return;
+    const query = input.value.trim();
+    dockExecuteCommand(query);
+    input.value = '';
+  }
+
+  function dockUpdateTranscripts(hindi, roman) {
+    const hiEl = document.getElementById('dock-transcript-hi');
+    const roEl = document.getElementById('dock-transcript-roman');
+    dockState.lastDevanagari = hindi;
+    dockState.lastRoman = roman;
+    if (hiEl) hiEl.innerText = hindi;
+    if (roEl) roEl.innerText = 'Roman: "' + roman + '"';
+  }
+
+  // End-to-End Voice Command Dispatcher
+  function dockExecuteCommand(rawQuery) {
+    dockState.lastQuery = rawQuery;
+    dockState.isListening = false;
+    dockSetStatus('Processing...', 'processing');
+    const q = rawQuery.toLowerCase();
+
+    if (q.includes('ram ray ka udhar') || q.includes('ram ray ka hisab') || q.includes('ram ray')) {
+      dockLookupRamRay();
+    } else if (q.includes('200 rupaye diye') || q.includes('ram ray ne 200')) {
+      dockTriggerPromptPayment('Ram Ray', 200);
+    } else if (q.includes('bill scan') || q.includes('scanner kholo') || q.includes('parchi')) {
+      switchTab('scanner');
+      dockUpdateTranscripts('"बिल स्कैन मोड चालू किया गया"', 'Bill scan mode activate kiya');
+      dockState.lastSpokenReply = 'Bill scanner khol diya gaya hai. Camera se photo lein ya file chunein.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('sugar ka rate') || q.includes('rate theek')) {
+      switchTab('scanner');
+      dockUpdateTranscripts('"शुगर का होलसेल भाव 39 रुपये संशोधित"', 'Sugar ka wholesale bhaav ₹39 per kg sanshodhit');
+      const rateEl = document.getElementById('scanner-sugar-rate');
+      if (rateEl) rateEl.innerText = '₹39 / kg (Fixed)';
+      dockState.lastSpokenReply = 'Sugar ka wholesale rate bais rupaye se badal kar unchalis rupaye theek kar diya gaya.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('aaj ki bikri') || q.includes('hisab') || q.includes('hisab-kitab dikhao')) {
+      switchTab('register');
+      dockUpdateTranscripts('"आज की कुल बिक्री ₹14,890 दर्ज है"', 'Aaj ki kul bikri ₹14,890 darj hai');
+      dockState.lastSpokenReply = 'Aaj ki kul bikri chaudah hazar aath sau nabbe rupaye hui hai. UPI se nau hazar char sau tees aaye hain.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('10 packet maggi') || q.includes('maggi 12')) {
+      switchTab('register');
+      dockUpdateTranscripts('"10 पैकेट मैगी खरीद ₹12, बिक्री MRP ₹14 दर्ज"', '10 packet Maggi khareed ₹12, bikri MRP ₹14 darj');
+      dockState.lastSpokenReply = 'Das packet Maggi baarah rupaye khareed aur chaudah rupaye MRP par jod di gayi hai.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('is hafte kya zyada bika') || q.includes('zyada bika')) {
+      switchTab('reports');
+      dockUpdateTranscripts('"इस हफ्ते मैगी और आशीर्वाद आटा सर्वाधिक बिके"', 'Is hafte Maggi aur Aashirvaad Atta sabse zyada bike');
+      dockState.lastSpokenReply = 'Is hafte Maggi ke ek sau athais packet aur atta ke battees bori bike hain, chobees percent teji ke sath.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('kaunsa saaman mangwana') || q.includes('saaman mangwana') || q.includes('ai hub kholo')) {
+      switchTab('reports');
+      dockUpdateTranscripts('"चीनी और आटा तुरंत री-ऑर्डर करने का सुझाव"', 'Chini aur Atta turant reorder karne ka sujhav');
+      dockState.lastSpokenReply = 'Chini sirf aadha bori bachi hai. Kal subah se pehle Gupta wholesale se do bori mangwa lijiye.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else if (q.includes('udhar khata kholo')) {
+      switchTab('udhar');
+      dockUpdateTranscripts('"उधार खाता खोल दिया गया है"', 'Udhar khata khol diya gaya hai');
+      dockState.lastSpokenReply = 'Udhar khata khol diya gaya hai, char active grahak hain.';
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    } else {
+      dockUpdateTranscripts(`"${rawQuery}"`, rawQuery);
+      dockState.lastSpokenReply = `${rawQuery} command samajh li gayi hai. Record update ho gaya.`;
+      dockSpeak(dockState.lastSpokenReply);
+      dockSetStatus('Done', 'done');
+    }
+  }
+
+  // 7. Full Ram Ray Customer Lookup Spec
+  function dockLookupRamRay() {
+    switchTab('udhar');
+    dockUpdateTranscripts('"राम राय का बाकी खाता खोलो"', 'Ram Ray ka udhar dikhao');
+    document.getElementById('active-customer-name').innerText = 'Ram Ray';
+    document.getElementById('active-customer-address').innerText = 'Near Shiva Temple';
+    document.getElementById('active-customer-phone').innerText = '+91 98231-40912';
+    document.getElementById('customer-status-badge').innerText = 'Watch';
+    document.getElementById('customer-limit-used-text').innerText = '(62.5% Limit Used)';
+    document.getElementById('customer-status-note').innerText = 'Limit ₹2,000 ke 60% se upar, 12 din pehle pichla bhugtan';
+    document.getElementById('ram-ray-balance').innerText = '₹1,250';
+    document.getElementById('ram-ray-limit').innerText = 'Credit Limit: ₹2,000';
+    document.getElementById('ram-ray-last-paid').innerText = '₹300';
+    document.getElementById('ram-ray-last-date').innerText = '12 din pehle (12 Oct)';
+    document.getElementById('ram-ray-progress').style.width = '62.5%';
+    document.getElementById('ram-ray-safe-credit').innerText = 'Remaining Safe Credit: ₹750';
+
+    dockState.lastSpokenReply = 'Ram Ray ka ₹1,250 baaki hai. Pichla payment 12 din pehle ₹300 ka tha. Dhyan rakhein, limit ke paas hain.';
+    dockSpeak(dockState.lastSpokenReply);
+    dockSetStatus('Done', 'done');
+  }
+
+  function dockTriggerPromptPayment(name, amount) {
+    dockUpdateTranscripts(`"${name} ने ${amount} रुपये दिए"`, `${name} ne ${amount} rupaye diye`);
+    const currentDue = 1250;
+    const newDue = currentDue - amount;
+    document.getElementById('modal-customer-name').innerText = name;
+    document.getElementById('modal-old-due').innerText = '₹' + currentDue;
+    document.getElementById('modal-amount-paid').innerText = '- ₹' + amount;
+    document.getElementById('modal-new-due').innerText = '₹' + newDue;
+    document.getElementById('modal-prompt-line').innerText = `${name} ₹${amount} diya, naya baaki ₹${newDue}. Confirm?`;
+    
+    openModal('payment-confirm-modal');
+    dockState.lastSpokenReply = `${name} ne do sau rupaye jama kiye, naya baaki ek hazar pachaas rupaye bacha hai. Kya confirm karein?`;
+    dockSpeak(dockState.lastSpokenReply);
+    dockSetStatus('Confirm Payment', 'done');
+  }
+
+  // Camera & Photo Selection Handlers
+  function dockTriggerCamera() {
+    const input = document.getElementById('scanner-file-input');
+    if (input) {
+      input.setAttribute('capture', 'environment');
+      input.click();
+    }
+  }
+
+  function dockTriggerPhotoPicker() {
+    const input = document.getElementById('scanner-file-input');
+    if (input) {
+      input.removeAttribute('capture');
+      input.click();
+    }
+  }
+
+  function dockHandleFileSelected(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const previewImg = document.getElementById('image-preview-target');
+      const title = document.getElementById('image-preview-title');
+      if (previewImg) previewImg.src = evt.target.result;
+      if (title) title.innerText = file.name || 'Uploaded Invoice Photo';
+      openModal('image-preview-modal');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function dockRemovePreviewImage() {
+    const input = document.getElementById('scanner-file-input');
+    if (input) input.value = '';
+    closeModal('image-preview-modal');
+    dockSetStatus('Photo Removed', 'idle');
+  }
+
+  function dockAnalyzeInvoicePhoto() {
+    closeModal('image-preview-modal');
+    switchTab('scanner');
+    processSimulatedScan();
+    dockSpeak('Invoice photo upload safal! AI table OCR extract kar raha hai.');
+  }
+
+  // Wire tab switching to also update Voice Assistant Dock Bolo Aise
+  const originalSwitchTab = window.switchTab;
+  window.switchTab = function(tabId) {
+    if (typeof originalSwitchTab === 'function') {
+      originalSwitchTab(tabId);
+    }
+    dockSyncHelpPanel(tabId);
+  };
+
+  // Initial prompt setup on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    dockSyncHelpPanel('udhar');
+  });
+  // In case DOM is already ready
+  dockSyncHelpPanel('udhar');
+</script>
+
+<script id="kirana-navigation-script">
+(function() {
+  // Core tab switching and navigation synchronizer
+  window.switchTab = function(tabId) {
+    if (!tabId) return;
+    const modules = ['udhar', 'scanner', 'register', 'reports'];
+
+    // 1. Show matching section, hide others
+    modules.forEach(function(m) {
+      const sectionEl = document.getElementById('module-' + m);
+      if (sectionEl) {
+        if (m === tabId) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.classList.add('flex');
+        } else {
+          sectionEl.classList.remove('flex');
+          sectionEl.classList.add('hidden');
+        }
+      }
+    });
+
+    // 2. Update Top Module Tab buttons
+    modules.forEach(function(m) {
+      const btn = document.getElementById('tab-btn-' + m);
+      if (btn) {
+        if (m === tabId) {
+          btn.className = 'module-tab-btn active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-primary-container text-on-primary-container shadow-sm';
+        } else {
+          btn.className = 'module-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-lg text-label-lg whitespace-nowrap transition-all bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-sm';
+        }
+      }
+    });
+
+    // 3. Update Sidebar Nav Links
+    const sidebarLinks = document.querySelectorAll('aside nav a[data-path]');
+    sidebarLinks.forEach(function(link) {
+      const path = link.getAttribute('data-path');
+      if (path === tabId) {
+        link.className = 'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary-container font-bold shadow-sm';
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.className = 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors';
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    // 4. Update Mobile Bottom Nav Links
+    const mobileLinks = document.querySelectorAll('nav.lg\\:hidden a[data-path]');
+    mobileLinks.forEach(function(link) {
+      const path = link.getAttribute('data-path');
+      if (path === 'voice-dock') return;
+      if (path === tabId) {
+        link.className = 'flex flex-col items-center text-primary-container font-bold';
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.className = 'flex flex-col items-center text-on-surface-variant hover:text-on-surface';
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    // 5. Sync Voice Dock Prompts & State
+    if (typeof dockSyncHelpPanel === 'function') {
+      dockSyncHelpPanel(tabId);
+    }
+    if (typeof dockState !== 'undefined') {
+      dockState.activeTab = tabId;
+    }
+  };
+
+  // Navigation handler used by sidebar and bottom navigation links
+  window.navSwitch = function(tabId, el) {
+    window.switchTab(tabId);
+  };
+
+  // Global modal handlers
+  window.openModal = function(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.remove('hidden');
+  };
+  window.closeModal = function(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('hidden');
+  };
+
+  // Customer Filter Handler
+  window.filterUdharList = function(type) {
+    alert('Filter: ' + type);
+  };
+
+  // Quick Customer Switcher
+  window.selectCustomer = function(name, due, limit, status, note) {
+    window.switchTab('udhar');
+    const nameEl = document.getElementById('active-customer-name');
+    const balanceEl = document.getElementById('ram-ray-balance');
+    const limitEl = document.getElementById('ram-ray-limit');
+    const statusBadge = document.getElementById('customer-status-badge');
+    const avatar = document.getElementById('customer-avatar-box');
+    if (nameEl) nameEl.innerText = name;
+    if (balanceEl) balanceEl.innerText = '₹' + due.toLocaleString('en-IN');
+    if (limitEl) limitEl.innerText = 'Credit Limit: ₹' + limit.toLocaleString('en-IN');
+    if (statusBadge) statusBadge.innerText = status;
+    if (avatar) {
+      const initials = name.split(' ').map(function(n) { return n[0]; }).join('').slice(0, 2).toUpperCase();
+      avatar.innerText = initials;
+    }
+  };
+
+  // Process Simulated Bill Scan helper
+  window.processSimulatedScan = function() {
+    const wrap = document.getElementById('scan-progress-wrap');
+    if (wrap) wrap.classList.remove('hidden');
+    setTimeout(function() {
+      if (wrap) wrap.classList.add('hidden');
+      const result = document.getElementById('scanned-result-card');
+      if (result) result.scrollIntoView({ behavior: 'smooth' });
+    }, 1200);
+  };
+
+  window.loadSampleInvoice = function() {
+    processSimulatedScan();
+  };
+
+  window.promptSupplierDiscrepancyCall = function() {
+    window.location.href = 'tel:+919811290182';
+  };
+
+  window.confirmAndStockAll = function() {
+    alert('Sabhi 3 items ka stock inventory me update kar diya gaya!');
+  };
+
+  window.downloadSalesCSV = function() {
+    alert('Day Book CSV export safal!');
+  };
+
+  window.commitPaymentRecord = function() {
+    alert('Bhugtan safaltapoorvak darj kiya gaya!');
+    closeModal('payment-confirm-modal');
+  };
+
+  window.copyReminderText = function(name, amt) {
+    navigator.clipboard.writeText('Namaste ' + name + ' ji, Sharma Kirana se aapka baki udhar ₹' + amt + ' hai. Kripya suvidhanusar jama karein.');
+    alert('Payment reminder SMS copied!');
+  };
+
+  // Initialize default active tab on load
+  window.switchTab('udhar');
+})();
+</script><script id="kirana-real-voice-engine">
+(function() {
+  // Real Browser Web Speech Recognition Engine
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let hasSpeechSupport = false;
+
+  if (SpeechRecognition) {
+    try {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = 'hi-IN'; // Optimized for Hindi/Hinglish speech
+      hasSpeechSupport = true;
+    } catch(e) {
+      console.warn('SpeechRecognition init error:', e);
+    }
+  }
+
+  // Enhance dockState with speech recognition handles
+  if (typeof dockState !== 'undefined') {
+    dockState.recognition = recognition;
+    dockState.hasSpeechSupport = hasSpeechSupport;
+  }
+
+  function updateTopPillVoiceStatus(isListening, label) {
+    const topMicRing = document.getElementById('global-top-mic-ring');
+    const topPreview = document.getElementById('global-voice-feedback-preview');
+    if (topMicRing) {
+      if (isListening) topMicRing.classList.remove('hidden');
+      else topMicRing.classList.add('hidden');
+    }
+    if (topPreview && label) {
+      topPreview.innerText = label;
+    }
+  }
+
+  // Overwrite dockToggleMic to connect to real microphone or provide simulated quick speech fallback
+  window.dockToggleMic = function() {
+    if (dockState.isListening) {
+      // Stop listening
+      dockState.isListening = false;
+      if (recognition) {
+        try { recognition.stop(); } catch(e){}
+      }
+      dockSetStatus('Tap karke bolo', 'idle');
+      updateTopPillVoiceStatus(false, "Mic dabayein aur boliye: 'Ram Ray ka udhar dikhao'");
+      return;
+    }
+
+    dockState.isListening = true;
+    dockSetStatus('Sun raha hoon... (Listening)', 'listening');
+    updateTopPillVoiceStatus(true, '🎙️ Sun raha hoon... Kirana command boliye...');
+    dockSpeak('Boliye, sun raha hoon');
+
+    if (hasSpeechSupport && recognition) {
+      try {
+        recognition.start();
+      } catch (err) {
+        console.warn('Recognition start caught:', err);
+      }
+
+      recognition.onstart = function() {
+        dockSetStatus('Sun raha hoon... (Mic Active)', 'listening');
+        updateTopPillVoiceStatus(true, '🎤 Real mic recording... Boliye...');
+      };
+
+      recognition.onresult = function(event) {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+
+        const spoken = (finalTranscript || interimTranscript).trim();
+        if (spoken) {
+          const typedInput = document.getElementById('dock-typed-input');
+          if (typedInput) typedInput.value = spoken;
+          dockUpdateTranscripts('"' + spoken + '"', spoken);
+          updateTopPillVoiceStatus(true, 'Suna: "' + spoken + '"');
+        }
+
+        if (finalTranscript) {
+          dockState.isListening = false;
+          updateTopPillVoiceStatus(false, 'Processed: ' + finalTranscript);
+          dockExecuteCommand(finalTranscript);
+        }
+      };
+
+      recognition.onerror = function(event) {
+        console.warn('Speech recognition error:', event.error);
+        dockSetStatus('Mic notice: ' + (event.error || 'Check permission'), 'error');
+        // Fallback to active contextual prompt prompt
+        setTimeout(function() {
+          if (dockState.isListening) {
+            dockState.isListening = false;
+            const fallbackQuery = dockState.lastQuery || 'Ram Ray ka udhar dikhao';
+            dockUpdateTranscripts('"राम राय का बाकी खाता खोलो"', fallbackQuery);
+            dockExecuteCommand(fallbackQuery);
+          }
+        }, 1200);
+      };
+
+      recognition.onend = function() {
+        dockState.isListening = false;
+        updateTopPillVoiceStatus(false, 'Command finished');
+      };
+    } else {
+      // Fallback simulation if browser engine does not have mic permissions
+      setTimeout(function() {
+        dockSetStatus('Processing audio...', 'processing');
+        updateTopPillVoiceStatus(true, 'Audio process ho raha hai...');
+        setTimeout(function() {
+          const prompts = tabVoicePrompts[dockState.activeTab] || tabVoicePrompts['udhar'];
+          const chosen = prompts[0].text;
+          const typedInput = document.getElementById('dock-typed-input');
+          if (typedInput) typedInput.value = chosen;
+          dockExecuteCommand(chosen);
+          updateTopPillVoiceStatus(false, 'Ready');
+        }, 900);
+      }, 1500);
+    }
+  };
+
+  // Enhance dockExecuteCommand to visually update feedback on top global banner as well
+  const originalExecute = window.dockExecuteCommand;
+  window.dockExecuteCommand = function(cmd) {
+    if (typeof originalExecute === 'function') {
+      originalExecute(cmd);
+    }
+    const topPreview = document.getElementById('global-voice-feedback-preview');
+    if (topPreview) {
+      topPreview.innerText = 'Exceuted: "' + cmd + '"';
+    }
+  };
+})();
+</script>
+
+
+
+
+
+<script id="voice-retail-sales-handler">
+window.dockTriggerVoiceSale = function(query) {
+  const card = document.getElementById('live-voice-sale-card');
+  if (card) {
+    card.classList.remove('hidden');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  if (typeof dockUpdateTranscripts === 'function') {
+    dockUpdateTranscripts('"2 पैकेट मैगी बिका है - ₹28 नकद"', query || '2 packet Maggi bika hain');
+  }
+  if (typeof dockSetStatus === 'function') {
+    dockSetStatus('Sale Logged: ₹28', 'done');
+  }
+  if (typeof dockSpeak === 'function') {
+    dockSpeak('Do packet Maggi bika, athais rupaye naya jama.');
+  }
+};
+
+window.dismissVoiceSaleCard = function() {
+  const card = document.getElementById('live-voice-sale-card');
+  if (card) card.classList.add('hidden');
+};
+
+window.undoVoiceSale = function() {
+  alert('Bikri undo kar di gayi. ₹28 ledger se hata diya gaya.');
+  dismissVoiceSaleCard();
+};
+
+window.confirmVoiceSale = function(mode) {
+  alert('Bikri safalta se darj! ₹28 (' + mode + ') Today Sales mein jud gaya.');
+  dismissVoiceSaleCard();
+  if (typeof dockSpeak === 'function') {
+    dockSpeak('Chime soundbox: Sharma Kirana mein athais rupaye prapt hue.');
+  }
+};
+
+// Add retail sale prompt to tabVoicePrompts registry if available
+if (typeof tabVoicePrompts !== 'undefined') {
+  tabVoicePrompts['register'].unshift({
+    text: '2 packet Maggi bika hain.',
+    sub: 'दो पैकेट मैगी बिक्री (₹28 नकद/UPI) तुरंत दर्ज करें',
+    hi: '2 पैकेट मैगी बिका है.'
+  });
+  tabVoicePrompts['udhar'].unshift({
+    text: '2 packet Maggi bika.',
+    sub: 'तुरंत खुदरा बिक्री दर्ज कर स्टॉक घटाएं',
+    hi: '2 पैकेट मैगी बिका.'
+  });
+}
+</script><script id="kirana-language-switcher-controller">
+(function() {
+  window.currentKiranaLang = 'HINGLISH';
+
+  const langData = {
+    'EN': {
+      chimeBtn: 'Chime Test',
+      soundboxOnline: 'Soundbox Online',
+      dashboardSub: 'Sharma Kirana Store • Voice, Bills & Credit Automation',
+      soundboxStatus: 'Online • 94% Vol',
+      soundboxLabel: 'Smart Soundbox',
+      todaySalesLabel: 'Today Total',
+      universalVoiceBtn: 'Universal Voice Command',
+      voiceSaleHeading: '🎙️ Live Voice Sale & Orders',
+      autoSoundboxBadge: 'Auto-Soundbox Ready',
+      quickSpeakPrefix: '⚡ Quick Speak:',
+      quickChipMaggi: '🍜 2 pkts Maggi sold',
+      quickChipSugar: '🧂 1kg Sugar sold',
+      quickChipRamRay: '📋 Ram Ray Credit',
+      quickChipToday: '💰 Today Sales',
+      voicePreviewPrompt: 'Say: "2 packets Maggi sold" or "1kg Sugar cash paid"',
+      tabUdhar: 'Credit Ledger',
+      tabScanner: 'Smart Bill Scanner',
+      tabRegister: 'Day Book & KPIs',
+      tabReports: 'AI Intelligence Hub',
+      searchPlaceholder: 'Search customer name or phone (e.g. Ram Ray)...',
+      filterAll: 'All (4)',
+      filterRisky: 'Risky (1)',
+      newKhataBtn: 'New Customer',
+      recordPayBtn: 'Record ₹200 Payment',
+      addUdharBillBtn: 'Add Credit Bill',
+      whatsappBtn: 'WhatsApp Remind',
+      auditTitle: 'Transaction History (Audit Ledger)',
+      khataDirTitle: 'Customer Directory',
+      khataScanTitle: 'Scan old paper khata diary',
+      khataScanSub: 'Auto customer register via AI',
+      takePhotoBtn: 'Take Photo',
+      dockSpeechLangBadge: '🇬🇧 English',
+      dockInputPlaceholder: 'Speak or type: "2 packets Maggi sold", "1kg sugar cash"...'
+    },
+    'HI': {
+      chimeBtn: 'चाइम टेस्ट',
+      soundboxOnline: 'साउंडबॉक्स चालू',
+      dashboardSub: 'शर्मा किराना स्टोर • आवाज़, बिल और उधार स्वचालन',
+      soundboxStatus: 'ऑनलाइन • ९४% आवाज़',
+      soundboxLabel: 'स्मार्ट साउंडबॉक्स',
+      todaySalesLabel: 'आज की कुल बिक्री',
+      universalVoiceBtn: 'सार्वभौमिक वॉइस कमांड',
+      voiceSaleHeading: '🎙️ लाइव वॉइस बिक्री और आर्डर (बोलकर बिक्री लिखें)',
+      autoSoundboxBadge: 'ऑटो-साउंडबॉक्स तैयार',
+      quickSpeakPrefix: '⚡ जल्दी बोलें:',
+      quickChipMaggi: '🍜 २ पैकेट मैगी बिका',
+      quickChipSugar: '🧂 १ किग्रा चीनी बिका',
+      quickChipRamRay: '📋 राम राय का उधार',
+      quickChipToday: '💰 आज की बिक्री',
+      voicePreviewPrompt: 'बोलिए: "२ पैकेट मैगी बिका" या "१ किलो चीनी नकद दिया"',
+      tabUdhar: 'उधार खाता',
+      tabScanner: 'स्मार्ट बिल स्कैनर',
+      tabRegister: 'हिसाब-किताब बहीखाता',
+      tabReports: 'एआई इंटेलिजेंस हब',
+      searchPlaceholder: 'ग्राहक का नाम या मोबाइल नंबर खोजें (जैसे राम राय)...',
+      filterAll: 'सभी (४)',
+      filterRisky: 'जोखिम (१)',
+      newKhataBtn: 'नया खाता',
+      recordPayBtn: '₹२०० जमा दर्ज करें',
+      addUdharBillBtn: 'उधार बिल जोड़ें',
+      whatsappBtn: 'व्हाट्सएप तगादा',
+      auditTitle: 'पिछले लेन-देन (ऑडिट बहीखाता)',
+      khataDirTitle: 'खाता डायरेक्टरी',
+      khataScanTitle: 'पुरानी डायरी का पन्ना स्कैन करें',
+      khataScanSub: 'एआई से स्वचालित बहीखाता तैयार होगा',
+      takePhotoBtn: 'फोटो लें',
+      dockSpeechLangBadge: '🇮🇳 हिन्दी',
+      dockInputPlaceholder: 'बोलकर या लिखकर बिक्री दर्ज करें: "२ पैकेट मैगी बिका", "१ किलो चीनी नकद"...'
+    },
+    'HINGLISH': {
+      chimeBtn: 'Chime Test',
+      soundboxOnline: 'Soundbox Online',
+      dashboardSub: 'Sharma Kirana Store • Voice, Bills & Udhar Automation',
+      soundboxStatus: 'Online • 94% Vol',
+      soundboxLabel: 'Smart Soundbox',
+      todaySalesLabel: 'Today Total',
+      universalVoiceBtn: 'Universal Voice Command',
+      voiceSaleHeading: '🎙️ Live Voice Sale & Orders (बोलकर बिक्री लिखें)',
+      autoSoundboxBadge: 'Auto-Soundbox Ready',
+      quickSpeakPrefix: '⚡ Quick bolen:',
+      quickChipMaggi: '🍜 2 pkt Maggi bika',
+      quickChipSugar: '🧂 1kg Chini bika',
+      quickChipRamRay: '📋 Ram Ray ka baki',
+      quickChipToday: '💰 Aaj ki bikri',
+      voicePreviewPrompt: "Boliye: '2 packet Maggi bika hain' ya '1kg Chini cash diya'",
+      tabUdhar: 'Udhar Khata (Credit)',
+      tabScanner: 'Smart Bill Scanner',
+      tabRegister: 'Hisab-Kitab Ledger',
+      tabReports: 'AI Intelligence Hub',
+      searchPlaceholder: 'Grahak ka naam ya phone number khojo (e.g. Ram Ray)...',
+      filterAll: 'Sabhi (4)',
+      filterRisky: 'Risky (1)',
+      newKhataBtn: 'Naya Khata',
+      recordPayBtn: 'Record ₹200 Payment',
+      addUdharBillBtn: 'Add Udhar Bill',
+      whatsappBtn: 'WhatsApp Remind',
+      auditTitle: 'Pichle Len-Den (Audit Ledger)',
+      khataDirTitle: 'Khata Directory',
+      khataScanTitle: 'Puraani diary ka panna scan karein',
+      khataScanSub: 'AI se automatic khata banega',
+      takePhotoBtn: 'Photo Lo',
+      dockSpeechLangBadge: '🇮🇳 Hindi/Hinglish',
+      dockInputPlaceholder: "Bolkar ya likhkar bikri darj karein: '2 packet Maggi bika', '1kg Chini cash'..."
+    }
+  };
+
+  window.setKiranaLanguage = function(langKey) {
+    window.currentKiranaLang = langKey;
+    const conf = langData[langKey] || langData['HINGLISH'];
+
+    // 1. Highlight selected language button
+    ['EN', 'HI', 'HINGLISH'].forEach(k => {
+      const btn = document.getElementById('lang-btn-' + k.toLowerCase());
+      if (!btn) return;
+      if (k === langKey) {
+        btn.className = 'px-2.5 py-1 rounded-md font-label-sm text-label-sm bg-primary-container text-on-primary-container font-bold transition-colors';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors';
+      }
+    });
+
+    // 2. Header and Dashboard strip
+    const chimeSpan = document.querySelector('header button span.font-label-md');
+    if (chimeSpan) chimeSpan.innerText = conf.chimeBtn;
+    const soundboxOnlineSpan = document.querySelector('header .rounded-full span.font-label-sm');
+    if (soundboxOnlineSpan) soundboxOnlineSpan.innerText = conf.soundboxOnline;
+    const dashSub = document.querySelector('section > div > p.font-body-md');
+    if (dashSub) dashSub.innerText = conf.dashboardSub;
+    const univVoiceBtn = document.querySelector('section button span.font-label-lg');
+    if (univVoiceBtn) univVoiceBtn.innerText = conf.universalVoiceBtn;
+
+    // 3. Live Voice Sale Banner
+    const voiceHeading = document.querySelector('#global-top-mic-btn + div span.font-label-lg');
+    if (voiceHeading) voiceHeading.innerText = conf.voiceSaleHeading;
+    const autoBadge = document.querySelector('#global-top-mic-btn + div span.rounded-full');
+    if (autoBadge) {
+      autoBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>' + conf.autoSoundboxBadge;
+    }
+    const voicePreview = document.getElementById('global-voice-feedback-preview');
+    if (voicePreview) voicePreview.innerText = conf.voicePreviewPrompt;
+
+    const quickPrefix = document.querySelector('.shrink-0 > span.font-label-sm');
+    if (quickPrefix) quickPrefix.innerText = conf.quickSpeakPrefix;
+
+    const quickBtns = document.querySelectorAll('.shrink-0 > button');
+    if (quickBtns.length >= 4) {
+      quickBtns[0].innerHTML = '<span>' + conf.quickChipMaggi + '</span><span class="bg-white px-1.5 py-0.2 rounded text-[11px]">₹28</span>';
+      quickBtns[1].innerText = conf.quickChipSugar;
+      quickBtns[2].innerText = conf.quickChipRamRay;
+      quickBtns[3].innerText = conf.quickChipToday;
+    }
+
+    // 4. Tab Navigation buttons
+    const btnUdhar = document.getElementById('tab-btn-udhar');
+    if (btnUdhar) {
+      btnUdhar.childNodes[2].nodeValue = ' ' + conf.tabUdhar + ' ';
+    }
+    const btnScanner = document.getElementById('tab-btn-scanner');
+    if (btnScanner) {
+      btnScanner.childNodes[2].nodeValue = ' ' + conf.tabScanner + ' ';
+    }
+    const btnRegister = document.getElementById('tab-btn-register');
+    if (btnRegister) {
+      btnRegister.childNodes[2].nodeValue = ' ' + conf.tabRegister + ' ';
+    }
+    const btnReports = document.getElementById('tab-btn-reports');
+    if (btnReports) {
+      btnReports.childNodes[2].nodeValue = ' ' + conf.tabReports + ' ';
+    }
+
+    // 5. Search bar & Udhar controls
+    const searchInput = document.getElementById('udhar-search-input');
+    if (searchInput) searchInput.setAttribute('placeholder', conf.searchPlaceholder);
+    const searchVoiceSpan = document.querySelector('#module-udhar button span.font-label-sm');
+    if (searchVoiceSpan) {
+      searchVoiceSpan.innerText = langKey === 'HI' ? 'बोलकर खोजें' : (langKey === 'EN' ? 'Voice search' : 'Udhar se bolo');
+    }
+    const filterButtons = document.querySelectorAll('#module-udhar .shrink-0 > button');
+    if (filterButtons.length >= 3) {
+      filterButtons[0].innerText = conf.filterAll;
+      filterButtons[1].innerText = conf.filterRisky;
+      const nayaTextNode = filterButtons[2].childNodes[2];
+      if (nayaTextNode) nayaTextNode.nodeValue = ' ' + conf.newKhataBtn + ' ';
+    }
+
+    // 6. Active customer card action buttons
+    const payBtn = document.querySelector('#module-udhar button[onclick*="dockTriggerPromptPayment"]');
+    if (payBtn) {
+      const textNode = payBtn.childNodes[2];
+      if (textNode) textNode.nodeValue = ' ' + conf.recordPayBtn + ' ';
+    }
+    const addBillBtn = document.querySelector('#module-udhar button[onclick*="Add Udhar Bill"]');
+    if (addBillBtn) {
+      const textNode = addBillBtn.childNodes[2];
+      if (textNode) textNode.nodeValue = ' ' + conf.addUdharBillBtn + ' ';
+    }
+    const waBtn = document.getElementById('whatsapp-reminder-btn');
+    if (waBtn) {
+      const textNode = waBtn.childNodes[2];
+      if (textNode) textNode.nodeValue = ' ' + conf.whatsappBtn + ' ';
+    }
+
+    // 7. Audit header and Directory column
+    const auditHeader = document.querySelector('#module-udhar .mt-space-sm span.font-label-lg');
+    if (auditHeader) auditHeader.innerText = conf.auditTitle;
+    const dirHeader = document.querySelector('#module-udhar .lg\\:col-span-4 span.font-label-lg');
+    if (dirHeader) dirHeader.innerText = conf.khataDirTitle;
+    const scanTitle = document.querySelector('#module-udhar .bg-surface-container-high\\/60 p.font-bold');
+    if (scanTitle) scanTitle.innerText = conf.khataScanTitle;
+    const scanSub = document.querySelector('#module-udhar .bg-surface-container-high\\/60 p.text-outline');
+    if (scanSub) scanSub.innerText = conf.khataScanSub;
+    const scanBtn = document.querySelector('#module-udhar .bg-surface-container-high\\/60 button');
+    if (scanBtn) scanBtn.innerText = conf.takePhotoBtn;
+
+    // 8. Voice Dock Toolbar and prompt display
+    const dockLangBadge = document.querySelector('#voice-dock-container span.text-\\[11px\\]');
+    if (dockLangBadge) dockLangBadge.innerText = conf.dockSpeechLangBadge;
+    const dockInput = document.getElementById('dock-typed-input');
+    if (dockInput) dockInput.setAttribute('placeholder', conf.dockInputPlaceholder);
+
+    // Configure Speech Synthesis Voice accent according to selected language
+    if (typeof dockState !== 'undefined') {
+      dockState.speechLang = (langKey === 'EN') ? 'en-IN' : 'hi-IN';
+      if (dockState.recognition) {
+        dockState.recognition.lang = (langKey === 'EN') ? 'en-IN' : 'hi-IN';
+      }
+    }
+
+    // Sync Help Panel prompts
+    if (typeof dockSyncHelpPanel === 'function') {
+      dockSyncHelpPanel(dockState ? dockState.activeTab : 'udhar');
+    }
+  };
+})();
+</script>
+<script src="/static/dukaaniq-api.js"></script>
+<script src="/static/dukaaniq-dashboard-wire.js"></script>
+</body></html>

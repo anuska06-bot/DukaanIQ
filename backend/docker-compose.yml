@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    container_name: dukaaniq-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - DATABASE_URL=sqlite:///./data/dukaaniq.db
+      - UPLOAD_DIR=/app/storage/uploads
+      - SEED_DEMO=true
+    volumes:
+      - dukaaniq_data:/app/data
+      - dukaaniq_uploads:/app/storage/uploads
+
+volumes:
+  dukaaniq_data:
+  dukaaniq_uploads:

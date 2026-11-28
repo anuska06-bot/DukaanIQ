@@ -1,0 +1,32 @@
+# Environment & Secrets (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Python Virtual Environments & Cache
+.venv/
+venv/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+backend/.pytest_cache/
+
+# Local SQLite Databases & Uploads
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

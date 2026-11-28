@@ -1,0 +1,2390 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type">
+<title>DukaanIQ — Shopkeeper Kirana AI OS</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block" rel="stylesheet">
+<link href="css/shared.css" rel="stylesheet">
+<script src="js/app-config.js"></script>
+<script src="js/api-client.js"></script><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{overflow:hidden;max-width:1.4em;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;}#sidebar-nav .nav-item[data-active="true"],.ai-lang-pill[data-active="true"],#ai-mode-chips button[data-active="true"],#ai-reply-mode-chips button[data-active="true"]{background-color:#214fc7!important;color:#ffffff!important;font-weight:700!important;}#sidebar-nav .nav-item[data-active="false"]{background-color:transparent!important;color:#434654!important;}#lang-switch-toolbar .lang-btn[data-active="true"]{background-color:#ffffff!important;color:#214fc7!important;font-weight:700!important;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-high":"#e2e7ff","outline-variant":"#c4c5d6","surface-dim":"#d2d9f4","surface-container-highest":"#dae2fd","on-error":"#ffffff","on-secondary-fixed-variant":"#822800","on-primary-fixed-variant":"#003baf","surface":"#faf8ff","tertiary-fixed":"#ffe083","error-container":"#ffdad6","on-tertiary":"#ffffff","secondary-fixed":"#ffdbcf","inverse-primary":"#b6c4ff","outline":"#747685","on-primary-container":"#f8f7ff","error":"#ba1a1a","background":"#faf8ff","secondary-container":"#fe7e4f","surface-variant":"#dae2fd","on-secondary":"#ffffff","on-primary-fixed":"#00164e","surface-container-lowest":"#ffffff","primary-fixed-dim":"#b6c4ff","on-secondary-fixed":"#380c00","tertiary-fixed-dim":"#eec200","on-tertiary-fixed":"#231b00","on-background":"#131b2e","inverse-on-surface":"#eef0ff","inverse-surface":"#283044","on-tertiary-fixed-variant":"#574500","primary":"#214fc7","on-secondary-container":"#6b1f00","on-error-container":"#93000a","surface-container-low":"#f2f3ff","secondary":"#a43c12","primary-container":"#4169e1","surface-tint":"#2854cc","on-primary":"#ffffff","on-tertiary-container":"#4e3e00","on-surface-variant":"#434654","primary-fixed":"#dce1ff","tertiary":"#735c00","secondary-fixed-dim":"#ffb59c","surface-container":"#eaedff","surface-bright":"#faf8ff","tertiary-container":"#cea700","on-surface":"#131b2e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1rem","gutter-desktop":"1.5rem","gutter":"1rem","space-lg":"1.5rem","space-md":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-xl":"2rem","space-xs":"0.25rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-40 hidden md:hidden transition-opacity" id="sidebar-backdrop" onclick="window.toggleSidebar(false)"></div>
+<aside class="fixed left-0 top-0 h-full bg-surface-container-lowest shadow-md z-50 flex flex-col justify-between overflow-y-auto overflow-x-hidden transition-all duration-200 w-[260px]" id="app-sidebar" style="width: 260px;">
+<div class="flex flex-col">
+<div class="h-16 px-4 flex items-center justify-between border-b border-surface-container">
+<a class="sidebar-brand-block flex items-center gap-space-sm overflow-hidden cursor-pointer no-underline" href="#dashboard" onclick="window.navigateToView('dashboard'); return false;">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<div class="flex flex-col whitespace-nowrap brand-text transition-opacity" style="display: flex;">
+<span class="font-title-lg text-title-lg text-primary tracking-tight font-bold">DukaanIQ</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Kirana AI OS</span>
+</div>
+</a>
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors flex-shrink-0" onclick="window.toggleSidebar()" title="Toggle Sidebar (मेनू)" type="button">
+<span class="material-symbols-outlined text-[20px]">menu_open</span>
+</button>
+</div>
+<div class="sidebar-store-card mx-3 my-3 p-2.5 rounded-lg bg-surface-container-low transition-all" style="display: block;">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5 overflow-hidden">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">storefront</span>
+<span id="sidebar-store-name" class="font-label-md text-label-md text-on-surface truncate font-semibold">Sharma Kirana</span>
+</div>
+<span class="flex h-2 w-2 relative flex-shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-[11px] text-on-surface-variant">
+<span>POS #01</span>
+<span class="text-primary font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">cloud_done</span> Online</span>
+</div>
+</div>
+<nav class="flex flex-col gap-1 px-3 mt-1" id="sidebar-nav">
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard" href="#dashboard" onclick="window.navigateToView('dashboard'); return false;" title="Dashboard">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0">space_dashboard</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_dashboard" style="display: flex;">Dashboard</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="ledger" href="#ledger" onclick="window.navigateToView('ledger'); return false;" title="Hisab-Kitab Ledger">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0">menu_book</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_ledger" style="display: flex;">Hisab-Kitab Ledger</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="scanner" href="#scanner" onclick="window.navigateToView('scanner'); return false;" title="Smart Bill Scanner">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0">document_scanner</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_scanner" style="display: flex;">Smart Bill Scanner</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="khata" href="#khata" onclick="window.navigateToView('khata'); return false;" title="Voice Udhar &amp; Khata">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0 text-secondary-container">mic</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_khata" style="display: flex;">Voice Udhar &amp; Khata</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all bg-primary text-on-primary shadow-sm" data-path="ai-hub" href="#ai-hub" onclick="window.navigateToView('ai-hub'); return false;" title="AI Intelligence Hub">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0">psychology</span>
+<div class="nav-label flex items-center justify-between flex-1 min-w-0" style="display: flex;">
+<span class="font-label-md text-label-md truncate" data-i18n="nav_ai_hub">AI Intelligence Hub</span>
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary text-[10px] font-bold whitespace-nowrap shadow-sm" title="Hindi, Bengali, English, Hinglish, Benglish Active">5 Langs</span>
+</div>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="expiry-rescue" href="#expiry-rescue" onclick="window.navigateToView('expiry-rescue'); return false;" title="Expiry Rescue">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0 text-amber-600">event_busy</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_expiry_rescue" style="display: flex;">एक्सपायरी बचाओ</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="suppliers" href="#suppliers" onclick="window.navigateToView('suppliers'); return false;" title="Nearby Suppliers & Offer Compare">
+<span class="material-symbols-outlined text-[22px] flex-shrink-0 text-primary">local_shipping</span>
+<span class="nav-label font-label-md text-label-md truncate" data-i18n="nav_suppliers" style="display: flex;">सप्लायर व ऑफर</span>
+</a>
+</nav>
+</div>
+<div class="p-3 border-t border-surface-container flex flex-col gap-1">
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg" data-path="settings" href="#settings" onclick="window.openShopSettingsModal(); return false;" title="Settings">
+<span class="material-symbols-outlined text-[20px] flex-shrink-0">settings</span>
+<span class="nav-label font-label-sm text-label-sm truncate" data-i18n="nav_settings" style="display: flex;">Settings</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" href="#" onclick="window.DukaanAuth.logout(); return false;" title="Logout">
+<span class="material-symbols-outlined text-[20px] flex-shrink-0">logout</span>
+<span class="nav-label font-label-sm text-label-sm truncate font-semibold" data-i18n="nav_logout" style="display: flex;">Logout</span>
+</a>
+</div>
+</aside><div class="transition-all duration-200 ml-[260px] min-h-screen flex flex-col" id="content-wrapper" style="margin-left: 260px;">
+<header class="sticky top-0 h-16 bg-surface/90 backdrop-blur-xl border-b border-surface-container z-40 flex items-center justify-between px-space-md lg:px-space-xl">
+<div class="flex items-center gap-space-sm">
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" onclick="window.toggleSidebar()" title="Toggle Menu" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="flex items-center gap-1.5 font-label-md text-label-md whitespace-nowrap">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors cursor-pointer" href="#dashboard" onclick="window.navigateToView('dashboard'); return false;">DukaanIQ</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-bold whitespace-nowrap" id="header-page-title">AI Intelligence Hub</span>
+</div>
+<span class="hidden md:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-medium border border-surface-container whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px] text-primary">store</span> <span id="header-store-name">Sharma Kirana Store</span>
+</span>
+</div>
+<div class="flex items-center gap-2 lg:gap-space-md">
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-label-sm text-[11px]">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span data-i18n="online_status" id="sync-status-label">Online</span>
+</div>
+<button aria-label="Soundbox Chime Test" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors shadow-sm border border-surface-container" onclick="window.triggerSoundboxChime()" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">volume_up</span>
+<span class="font-label-sm text-[12px] font-semibold hidden sm:inline" data-i18n="soundbox">Soundbox</span>
+</button>
+<div class="flex items-center p-0.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm border border-surface-container" id="lang-switch-toolbar">
+<button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="en" onclick="window.setLanguage('en')" type="button">English</button>
+<button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="hi" onclick="window.setLanguage('hi')" type="button">हिन्दी</button>
+<button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="bn" onclick="window.setLanguage('bn')" type="button">বাংলা</button>
+<button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="hinglish" onclick="window.setLanguage('hinglish')" type="button">Hinglish</button>
+<button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="benglish" onclick="window.setLanguage('benglish')" type="button">Benglish</button>
+</div>
+<div id="header-user-avatar" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-[12px] shadow-sm cursor-pointer" onclick="window.navigateToView('dashboard')" title="Shopkeeper Account">
+SK
+</div>
+</div>
+</header>
+<main class="flex-1 bg-surface-container-low p-space-md lg:p-space-lg flex flex-col justify-start relative">
+<div id="shop-toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<!-- ================= 1. DASHBOARD VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-dashboard">
+<!-- Greeting Bar + Live Shop Health + Voice Read Aloud -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl flex-shrink-0">
+        🙏
+      </div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="text-headline-sm font-bold text-on-surface tracking-tight" id="dash-greeting">Namaste Sharma Ji! (नमस्ते शर्मा जी)</h1>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-ping"></span> Live Health 94%
+          </span>
+</div>
+<p id="dash-subline" class="text-[13px] text-on-surface-variant mt-0.5">Sharma Kirana POS #01 • AI Copilot Active</p>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-container text-on-surface flex items-center gap-2 text-[12px] font-bold transition-all shadow-sm" onclick="window.readDashboardAloud()" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">record_voice_over</span>
+<span data-i18n="dash_read_aloud">AI Voice: Read Dashboard Aloud</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] flex items-center gap-1.5 shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.navigateToView('scanner')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_a_photo</span>
+<span data-i18n="dash_scan_bill">Scan New Bill</span>
+</button>
+</div>
+</div>
+<!-- 5 Top KPI Cards -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-on-surface-variant" data-i18n="kpi_sales_title">Today's Sales</span>
+<span class="material-symbols-outlined text-primary text-[20px]">currency_rupee</span>
+</div>
+<div class="my-1.5">
+<div class="text-headline-sm font-extrabold text-on-surface">₹14,850</div>
+<div class="text-[11px] font-bold text-[#16A34A] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> <span data-i18n="kpi_sales_delta">+18% vs yesterday</span>
+        </div>
+</div>
+<span class="text-[10px] text-on-surface-variant" data-i18n="kpi_sales_sub">42 customer bills settled</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-on-surface-variant" data-i18n="kpi_profit_title">Net Profit</span>
+<span class="material-symbols-outlined text-[#16A34A] text-[20px]">savings</span>
+</div>
+<div class="my-1.5">
+<div class="text-headline-sm font-extrabold text-[#16A34A]">₹3,420</div>
+<div class="text-[11px] font-bold text-primary flex items-center gap-0.5">
+<span data-i18n="kpi_profit_margin">23.0% net margin</span>
+</div>
+</div>
+<span class="text-[10px] text-on-surface-variant" data-i18n="kpi_profit_sub">Highest margin: Spices &amp; Tea</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-[#FCA5A5]/60 bg-red-50/20 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-error" data-i18n="kpi_loss_title">Loss Alert</span>
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<div class="my-1.5">
+<div id="kpi-loss-alert" class="text-headline-sm font-extrabold text-error">-₹180</div>
+<div id="kpi-loss-count" class="text-[11px] font-semibold text-error flex items-center gap-0.5" data-i18n="kpi_loss_sub">
+          2 items below wholesale
+        </div>
+</div>
+<button class="text-[11px] font-bold text-primary underline text-left" onclick="window.openFixModal()" type="button" data-i18n="kpi_loss_cta">Fix pricing now →</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm flex flex-col justify-between cursor-pointer hover:border-secondary transition-colors" onclick="window.navigateToView('khata')">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-on-surface-variant" data-i18n="kpi_udhar_title">Pending Udhar</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+</div>
+<div class="my-1.5">
+<div class="text-headline-sm font-extrabold text-secondary">₹48,900</div>
+<div class="text-[11px] font-semibold text-on-surface-variant flex items-center gap-0.5" data-i18n="kpi_udhar_sub">
+          38 active accounts
+        </div>
+</div>
+<span class="text-[10px] text-primary font-bold" data-i18n="kpi_udhar_cta">₹6,200 collected today →</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-on-surface-variant" data-i18n="kpi_lowstock_title">Low Stock Radar</span>
+<span class="material-symbols-outlined text-tertiary-container text-[20px]">inventory_2</span>
+</div>
+<div class="my-1.5">
+<div class="text-headline-sm font-extrabold text-[#D97706]">4 items</div>
+<div class="text-[11px] font-semibold text-on-surface-variant flex items-center gap-0.5" data-i18n="kpi_lowstock_sub">
+          Critical reorder level
+        </div>
+</div>
+<button class="text-[11px] font-bold text-primary underline text-left" onclick="window.reorderToDealer('Toor Dal 50kg, Madhur Sugar 25kg, Fortune Oil 1 Carton', '₹12,800')" type="button" data-i18n="kpi_lowstock_cta">Draft 1-Tap Reorder →</button>
+</div>
+</div>
+<!-- Row: Stock Replenishment Radar & Live Inventory + Loss Making & Profit Champions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left 2 Cols: Low Stock Radar & Inventory Action Table -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+</span>
+<div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface" data-i18n="radar_title">Stock Replenishment Radar</h3>
+<p class="text-[12px] text-on-surface-variant" data-i18n="radar_subtitle">Predicted stockouts within 48 hours based on daily billing</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[12px] flex items-center gap-1.5 shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.reorderToDealer('Urgent Kirana Restock Bundle (4 Low SKUs)', '₹18,450')" type="button">
+<span class="material-symbols-outlined text-[16px]">chat</span> <span data-i18n="radar_wa_btn">WhatsApp 1-Tap Order</span>
+        </button>
+</div>
+<div class="overflow-x-auto mt-2">
+<table class="w-full text-left text-[13px] border-collapse">
+<thead>
+<tr class="border-b border-surface-container text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
+<th class="py-2.5 px-3">Product Name</th>
+<th class="py-2.5 px-3">Current Stock</th>
+<th class="py-2.5 px-3">Min Safe Level</th>
+<th class="py-2.5 px-3">Est. Days Left</th>
+<th class="py-2.5 px-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2.5 px-3 font-bold text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span> Toor Dal Premium (Loose)
+              </td>
+<td class="py-2.5 px-3 text-error font-bold">3.2 kg</td>
+<td class="py-2.5 px-3 text-on-surface-variant">15.0 kg</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-red-100 text-error font-bold">Under 1 Day</span></td>
+<td class="py-2.5 px-3 text-right">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-semibold text-[11px] shadow-sm hover:opacity-90" onclick="window.reorderToDealer('50kg Toor Dal Premium', '₹7,100')">Reorder 50kg</button>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-bold text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span> Madhur Pure Sugar 1kg
+              </td>
+<td class="py-2.5 px-3 text-error font-bold">2 packets</td>
+<td class="py-2.5 px-3 text-on-surface-variant">25 packets</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-red-100 text-error font-bold">Today</span></td>
+<td class="py-2.5 px-3 text-right">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-semibold text-[11px] shadow-sm hover:opacity-90" onclick="window.reorderToDealer('2 Sacks Madhur Pure Sugar', '₹4,300')">Reorder 50kg</button>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-bold text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span> Fortune Mustard Oil 1L Pouch
+              </td>
+<td class="py-2.5 px-3 text-secondary font-bold">14 pouches</td>
+<td class="py-2.5 px-3 text-on-surface-variant">30 pouches</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-orange-100 text-secondary font-bold">2 Days</span></td>
+<td class="py-2.5 px-3 text-right">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold text-[11px]" onclick="window.reorderToDealer('1 Carton Fortune Mustard Oil 1L', '₹2,040')">Order 1 Carton</button>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-bold text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span> Aashirvaad Shudh Chakki Atta 5kg
+              </td>
+<td class="py-2.5 px-3 text-secondary font-bold">6 bags</td>
+<td class="py-2.5 px-3 text-on-surface-variant">20 bags</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-orange-100 text-secondary font-bold">2.5 Days</span></td>
+<td class="py-2.5 px-3 text-right">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold text-[11px]" onclick="window.reorderToDealer('10 Bags Aashirvaad Atta 5kg', '₹2,250')">Order 10 Bags</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Col: Loss-Making Products & 1-Tap Fix -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-red-100 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">money_off</span>
+</span>
+<div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface" data-i18n="loss_title">Loss-Making Products</h3>
+<p class="text-[12px] text-error font-semibold" data-i18n="loss_subtitle">Wholesale price rose, selling price unchanged!</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 mt-1">
+<div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-bold text-[13px] text-on-surface">Tata Salt 1kg</span>
+<span class="px-1.5 py-0.5 rounded bg-red-100 text-error font-extrabold text-[11px]">-₹2.50 / pkt loss</span>
+</div>
+<div class="text-[12px] text-on-surface-variant flex justify-between">
+<span>Cost: ₹28.50</span>
+<span class="line-through text-error">Sell: ₹26.00</span>
+<span class="text-primary font-bold">Rec: ₹30.00</span>
+</div>
+<button class="mt-1 w-full py-1.5 rounded-lg bg-primary text-on-primary font-bold text-[11px] shadow-sm hover:opacity-90" onclick="window.fixLossItem(this, 'Tata Salt 1kg', '₹30.00', 90)" type="button">
+            ⚡ 1-Tap Fix Selling Price to ₹30
+          </button>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-bold text-[13px] text-on-surface">Everest Turmeric Powder 100g</span>
+<span class="px-1.5 py-0.5 rounded bg-red-100 text-error font-extrabold text-[11px]">-₹3.00 / pkt loss</span>
+</div>
+<div class="text-[12px] text-on-surface-variant flex justify-between">
+<span>Cost: ₹37.00</span>
+<span class="line-through text-error">Sell: ₹34.00</span>
+<span class="text-primary font-bold">Rec: ₹40.00</span>
+</div>
+<button class="mt-1 w-full py-1.5 rounded-lg bg-primary text-on-primary font-bold text-[11px] shadow-sm hover:opacity-90" onclick="window.fixLossItem(this, 'Everest Turmeric Powder 100g', '₹40.00', 90)" type="button">
+            ⚡ 1-Tap Fix Selling Price to ₹40
+          </button>
+</div>
+</div>
+<!-- Quick Champions summary -->
+<div class="mt-auto pt-3 border-t border-surface-container flex items-center justify-between text-[12px]">
+<span class="text-on-surface-variant font-medium">🏆 Top Margin Champion:</span>
+<span class="text-[#16A34A] font-bold">Wagh Bakri Tea (+34% margin)</span>
+</div>
+</div>
+</div>
+<!-- Bottom Voice Shortcut Dock -->
+<div class="p-4 rounded-2xl bg-gradient-to-r from-primary/10 via-surface-container-lowest to-secondary-container/10 border border-outline-variant/30 flex items-center justify-between gap-4 flex-wrap">
+<div class="flex items-center gap-3">
+<button class="w-12 h-12 rounded-full bg-[#F97316] text-on-secondary shadow-md flex items-center justify-center flex-shrink-0 hover:scale-105 active:scale-95 transition-all" onclick="window.navigateToView('ai-hub'); setTimeout(() =&gt; window.toggleVoiceInput(), 200);" title="Tap to Speak" type="button">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</button>
+<div>
+<div class="font-bold text-on-surface text-[14px]" data-i18n="dash_voice_title">Need anything? Just speak in Hindi, Bengali, or English!</div>
+<div class="text-[12px] text-on-surface-variant" data-i18n="dash_voice_sub">Try saying: "Aaj kitna bika?" or "Ramesh ko 500 udhar likho"</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-surface-container text-on-surface text-[12px] font-semibold hover:bg-surface-container shadow-sm" onclick="window.navigateToView('ledger')" type="button" data-i18n="dash_open_ledger">Open Ledger</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-[12px] font-bold shadow-sm hover:opacity-90" onclick="window.navigateToView('ai-hub')" type="button" data-i18n="dash_open_ai">Open DukaanIQ AI Copilot →</button>
+</div>
+</div>
+</section>
+<!-- ================= 2. HISAB-KITAB LEDGER VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-ledger">
+<!-- Top Bar: Title & Date Selector -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</span>
+<h2 class="text-headline-sm font-bold text-on-surface" data-i18n="ledger_title">Hisab-Kitab Ledger</h2>
+</div>
+<p class="text-[13px] text-on-surface-variant mt-1" data-i18n="ledger_subtitle">Real-time daily cashbook, UPI settlements, and credit journal</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-surface-container text-[12px] font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span id="ledger-today-badge">Today</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-bold text-[12px] flex items-center gap-1 shadow-sm hover:opacity-90" onclick="window.exportLedgerCSV()" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span> <span data-i18n="ledger_export_btn">Export Day PDF</span>
+      </button>
+</div>
+</div>
+<!-- 4 Money KPI Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm">
+<div class="text-[12px] font-semibold text-on-surface-variant">Total Inflow (Cash In)</div>
+<div class="text-headline-sm font-extrabold text-[#16A34A] mt-1">₹14,850</div>
+<div class="text-[11px] text-on-surface-variant mt-1">From 42 transactions</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm">
+<div class="text-[12px] font-semibold text-on-surface-variant">Supplier Outflow (Cash Out)</div>
+<div class="text-headline-sm font-extrabold text-error mt-1">₹4,200</div>
+<div class="text-[11px] text-on-surface-variant mt-1">Milk &amp; Bread Delivery</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm">
+<div class="text-[12px] font-semibold text-on-surface-variant">Net Cash in Drawer</div>
+<div class="text-headline-sm font-extrabold text-primary mt-1">₹8,150</div>
+<div class="text-[11px] text-on-surface-variant mt-1">Matches physical tally</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-sm">
+<div class="text-[12px] font-semibold text-on-surface-variant">Today's Udhar Issued</div>
+<div class="text-headline-sm font-extrabold text-secondary mt-1">₹2,500</div>
+<div class="text-[11px] text-on-surface-variant mt-1">5 trusted patrons</div>
+</div>
+</div>
+<!-- Payment Distribution Bar: 55% Cash / 30% UPI / 15% Udhar -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-[13px] font-bold text-on-surface">
+<span>Payment Distribution (आज का भुगतान विभाजन)</span>
+<span class="text-on-surface-variant text-[11px]">Total: ₹14,850</span>
+</div>
+<div class="h-4 w-full rounded-full bg-surface-container overflow-hidden flex">
+<div class="bg-[#16A34A] h-full" style="width: 55%;" title="Cash: 55% (₹8,167)"></div>
+<div class="bg-primary h-full" style="width: 30%;" title="UPI: 30% (₹4,455)"></div>
+<div class="bg-secondary-container h-full" style="width: 15%;" title="Udhar: 15% (₹2,228)"></div>
+</div>
+<div class="flex items-center gap-5 text-[12px] font-semibold text-on-surface-variant flex-wrap">
+<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#16A34A]"></span> 55% Cash (₹8,168)</div>
+<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-primary"></span> 30% UPI Soundbox (₹4,455)</div>
+<div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-secondary-container"></span> 15% Udhar (₹2,227)</div>
+</div>
+</div>
+<!-- Ledger Transaction Log -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Today's Transactions (आज के लेन-देन)</h3>
+<div class="flex items-center gap-2">
+<input class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-surface-container text-[12px] outline-none" id="ledger-search-input" oninput="window.filterLedgerRows(this.value)" placeholder="Search customer or bill..." type="text">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-bold text-[12px] shadow-sm" onclick="window.promptAddLedgerEntry()">+ Add Manual Entry</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-[13px] border-collapse">
+<thead>
+<tr class="border-b border-surface-container text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
+<th class="py-2.5 px-3">Time</th>
+<th class="py-2.5 px-3">Customer / Vendor</th>
+<th class="py-2.5 px-3">Items Purchased</th>
+<th class="py-2.5 px-3">Mode</th>
+<th class="py-2.5 px-3">Type</th>
+<th class="py-2.5 px-3 text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2.5 px-3 text-on-surface-variant">02:34 PM</td>
+<td class="py-2.5 px-3 font-bold text-on-surface">Rahim Khan (Darzi)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Rice 2kg, Sugar 1kg</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-orange-100 text-secondary font-bold">Udhar Khata</span></td>
+<td class="py-2.5 px-3 text-secondary font-semibold">Credit Given</td>
+<td class="py-2.5 px-3 text-right font-extrabold text-secondary">₹250</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 text-on-surface-variant">02:18 PM</td>
+<td class="py-2.5 px-3 font-bold text-on-surface">Sunil Verma (Teacher)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Fortune Oil 1L, Tata Salt</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-blue-100 text-primary font-bold">UPI Soundbox</span></td>
+<td class="py-2.5 px-3 text-[#16A34A] font-semibold">Sale In</td>
+<td class="py-2.5 px-3 text-right font-extrabold text-[#16A34A]">+₹185</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 text-on-surface-variant">01:45 PM</td>
+<td class="py-2.5 px-3 font-bold text-on-surface">Amul Dairy Van</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Milk 40 pouches, Dahi 10kg</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-gray-100 text-on-surface font-bold">Cash Drawer</span></td>
+<td class="py-2.5 px-3 text-error font-semibold">Supplier Payout</td>
+<td class="py-2.5 px-3 text-right font-extrabold text-error">-₹1,800</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 text-on-surface-variant">01:10 PM</td>
+<td class="py-2.5 px-3 font-bold text-on-surface">Pooja Sharma</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Aashirvaad Atta 10kg, Dal 2kg</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-green-100 text-[#16A34A] font-bold">Cash</span></td>
+<td class="py-2.5 px-3 text-[#16A34A] font-semibold">Sale In</td>
+<td class="py-2.5 px-3 text-right font-extrabold text-[#16A34A]">+₹620</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 text-on-surface-variant">12:30 PM</td>
+<td class="py-2.5 px-3 font-bold text-on-surface">Vikram Singh</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Previous Udhar Repayment</td>
+<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-blue-100 text-primary font-bold">UPI Soundbox</span></td>
+<td class="py-2.5 px-3 text-[#16A34A] font-semibold">Udhar Wapas</td>
+<td class="py-2.5 px-3 text-right font-extrabold text-[#16A34A]">+₹1,200</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Day-close summary bar -->
+<div class="mt-3 p-3 rounded-xl bg-surface-container-low border border-surface-container flex items-center justify-between flex-wrap gap-2 text-[13px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<span class="font-bold text-on-surface">Day Closing Status: Healthy &amp; Balanced</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-[#16A34A] text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90" onclick="window.showShopToast('Day Closed! Daily Hisab-Kitab summary saved &amp; SMS sent.', 'success')" type="button">
+        Confirm Day Close (दुकान बंद हिसाब)
+      </button>
+</div>
+</div>
+</section>
+<!-- ================= 3. SMART BILL SCANNER VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-scanner">
+<!-- Header -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+</span>
+<h2 class="text-headline-sm font-bold text-on-surface" data-i18n="scanner_title">Smart Bill Scanner</h2>
+</div>
+<p class="text-[13px] text-on-surface-variant mt-1" data-i18n="scanner_subtitle">Instant Kirana OCR: Scan handwritten wholesaler parchi or distributor GST invoices</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-surface-container text-on-surface text-[12px] font-semibold" onclick="alert('Camera switched to Back HD Lens');" type="button" data-i18n="scanner_cam_badge">
+        Camera: Back Lens (HD)
+      </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Camera Viewfinder / Dropzone (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+<div class="relative w-full h-[320px] bg-slate-900 rounded-xl overflow-hidden flex flex-col items-center justify-center text-white border-2 border-dashed border-slate-700">
+<img id="scanner-bill-preview" alt="Scanned Bill Preview" class="hidden absolute inset-0 w-full h-full object-contain bg-slate-950/90 z-0 p-2" />
+<!-- Green corner viewfinder brackets -->
+<div class="absolute top-3 left-3 w-8 h-8 border-t-4 border-l-4 border-[#16A34A] rounded-tl-lg z-10"></div>
+<div class="absolute top-3 right-3 w-8 h-8 border-t-4 border-r-4 border-[#16A34A] rounded-tr-lg z-10"></div>
+<div class="absolute bottom-3 left-3 w-8 h-8 border-b-4 border-l-4 border-[#16A34A] rounded-bl-lg z-10"></div>
+<div class="absolute bottom-3 right-3 w-8 h-8 border-b-4 border-r-4 border-[#16A34A] rounded-br-lg z-10"></div>
+<!-- Laser scanning line animation -->
+<div class="absolute top-1/3 left-4 right-4 h-0.5 bg-[#16A34A] shadow-[0_0_12px_#16A34A] animate-pulse z-10"></div>
+<div id="scanner-frame-placeholder" class="z-10 flex flex-col items-center text-center px-4">
+<span class="material-symbols-outlined text-[48px] text-slate-300 mb-2">center_focus_weak</span>
+<span class="font-bold text-[14px]">Align Wholesale Parchi in Frame</span>
+<span class="text-[11px] text-slate-400 mt-0.5">Supports handwritten Hindi, Bengali &amp; English printed bills</span>
+</div>
+<div class="absolute bottom-3 inset-x-3 flex items-center justify-between z-10 px-2">
+<span class="text-[10px] bg-black/60 px-2 py-0.5 rounded text-slate-300">Auto Torch: OFF</span>
+<span class="text-[10px] bg-[#16A34A]/80 px-2 py-0.5 rounded text-white font-bold">AI Vision OCR: Qwen4-Max</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 flex-wrap">
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary font-bold text-[12px] flex items-center justify-center gap-1.5 shadow-md hover:opacity-90 active:scale-95 transition-all cursor-pointer" onclick="window.generateAndScanAiBill()" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span> Generate &amp; Scan AI Bill (Demo)
+        </button>
+<button class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold text-[12px] flex items-center gap-1.5 transition-all cursor-pointer" onclick="document.getElementById('scanner-file-input').click()" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span> Upload Bill
+        </button>
+</div>
+<!-- OCR reading steps simulation -->
+<div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-2" id="ocr-progress-box">
+<div class="flex items-center justify-between text-[12px] font-bold text-on-surface">
+<span>OCR Pipeline Status</span>
+<span class="text-[#16A34A]">Completed 100%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-[#16A34A] h-full w-full"></div>
+</div>
+<div class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-[#16A34A]">check_circle</span>
+<span id="ocr-supplier-label">Supplier detected: <strong>Shree Ganesh Wholesalers, Sadar Bazar</strong></span>
+</div>
+</div>
+</div>
+<!-- Parsed Editable Table (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-4">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Extracted Invoice Items (पहचाने गए सामान)</h3>
+<span class="text-[12px] text-on-surface-variant">Review quantities &amp; cost before stocking into inventory</span>
+</div>
+<input id="scanner-file-input" type="file" accept="image/*,.pdf" class="hidden" onchange="window.handleScannerFileUpload(this)"><span id="scanner-item-count" class="px-2.5 py-1 rounded-full bg-green-100 text-[#16A34A] font-bold text-[11px]">3 Items Extracted</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-[13px] border-collapse">
+<thead>
+<tr class="border-b border-surface-container text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
+<th class="py-2 px-2">Item</th>
+<th class="py-2 px-2">Qty</th>
+<th class="py-2 px-2">Cost/Unit</th>
+<th class="py-2 px-2">Retail Sell</th>
+<th class="py-2 px-2 text-right">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2.5 px-2">
+<input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Aashirvaad Atta 10kg">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="20 bags">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹390.00">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹440.00">
+</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹7,800</td>
+</tr>
+<tr>
+<td class="py-2.5 px-2">
+<input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Tata Salt 1kg Pkt">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="50 pkts">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹24.00">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹28.00">
+</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹1,200</td>
+</tr>
+<tr>
+<td class="py-2.5 px-2">
+<input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Haldi (Turmeric) 100g">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="30 pkts">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹32.00">
+</td>
+<td class="py-2.5 px-2">
+<input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹40.00">
+</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹960</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 p-3 rounded-xl bg-surface-container-low flex items-center justify-between font-bold text-on-surface">
+<span>Total Invoice Amount:</span>
+<span id="scanner-total-amount" class="text-headline-sm text-primary">₹9,960.00</span>
+</div>
+</div>
+<!-- Action row -->
+<div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3">
+<button class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold text-[12px]" onclick="window.addScannerRow()" type="button">
+          + Add Missing Item
+        </button>
+<button class="px-5 py-2.5 rounded-xl bg-[#16A34A] text-on-primary font-bold text-[13px] flex items-center gap-1.5 shadow-md hover:opacity-90 active:scale-95 transition-all" onclick="window.confirmStockScannedBill()" type="button">
+<span class="material-symbols-outlined text-[18px]">done_all</span> Confirm &amp; Stock All
+        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 4. VOICE UDHAR & KHATA VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-khata">
+<!-- Top Bar -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</span>
+<h2 class="text-headline-sm font-bold text-on-surface" data-i18n="khata_title">Voice Udhar &amp; Khata</h2>
+</div>
+<p class="text-[13px] text-on-surface-variant mt-1" data-i18n="khata_subtitle">Manage customer credit, send WhatsApp payment links, and record voice debts</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3 py-1.5 rounded-lg bg-red-100 text-error font-bold text-[12px] flex items-center gap-1">
+<span id="khata-total-badge">Total Udhar: ₹48,900</span>
+</div>
+<div class="px-3 py-1.5 rounded-lg bg-green-100 text-[#16A34A] font-bold text-[12px] flex items-center gap-1">
+<span id="khata-collected-badge">Collected Today: ₹6,200</span>
+</div>
+</div>
+</div>
+<!-- Big Gold Voice Udhar Microphone Card -->
+<div class="bg-gradient-to-r from-amber-500/10 via-tertiary-fixed/30 to-amber-500/10 rounded-2xl p-5 border border-tertiary-container/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+<div class="flex items-center gap-4">
+<div class="relative flex-shrink-0">
+<div class="absolute -inset-2 rounded-full bg-tertiary-container/30 animate-ping"></div>
+<button class="relative w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all" onclick="window.recordVoiceKhata()" title="Tap to Speak Udhar" type="button">
+<span class="material-symbols-outlined text-[32px]">mic</span>
+</button>
+</div>
+<div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary text-on-secondary uppercase tracking-wider">Fast Voice Record</span>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-1">Tap &amp; Speak: "Rahim ko 250 rupaye udhar likho"</h3>
+<p class="text-[12px] text-on-surface-variant">Instant customer name detection, disambiguation &amp; SMS notification</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.promptAddKhataCustomer()" type="button">
+        + New Customer
+      </button>
+</div>
+</div>
+<!-- Search & Filter Row -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-lowest border border-surface-container text-on-surface text-[13px] outline-none focus:border-primary shadow-sm" id="khata-search-input" oninput="window.filterKhataCards(this.value)" placeholder="Search customer by name or phone..." type="text">
+</div>
+<div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto" id="khata-filter-pills">
+<button type="button" onclick="window.filterKhataStatus('all', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-bold text-[11px] shadow-sm cursor-pointer">All</button>
+<button type="button" onclick="window.filterKhataStatus('overdue', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">Overdue &gt; 15 Days</button>
+<button type="button" onclick="window.filterKhataStatus('high', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">High Balance &gt; ₹2,000</button>
+<button type="button" onclick="window.filterKhataStatus('settled', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">Settled Today</button>
+</div>
+</div>
+<!-- Customer Cards Grid -->
+<div id="khata-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Card 1 -->
+<div data-khata-tags="pending" class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3 hover:border-secondary transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold flex items-center justify-center text-[14px]">
+            RK
+          </div>
+<div>
+<div class="font-bold text-on-surface text-[14px]">Rahim Khan (Darzi)</div>
+<div class="text-[11px] text-on-surface-variant">Near Old Mosque • +91 98210 11234</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold">12 days pending</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="khata-balance text-headline-sm font-extrabold text-secondary">₹1,850</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9821011234', 'Rahim Khan', 1850)" type="button">
+<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Khan')" type="button">
+          + Pay
+        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div data-khata-tags="regular" class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3 hover:border-secondary transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed font-bold flex items-center justify-center text-[14px]">
+            SV
+          </div>
+<div>
+<div class="font-bold text-on-surface text-[14px]">Sunil Verma (Masterji)</div>
+<div class="text-[11px] text-on-surface-variant">Govt Primary School • +91 97110 54321</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] bg-green-100 text-[#16A34A] font-bold">Regular</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="khata-balance text-headline-sm font-extrabold text-secondary">₹640</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9711054321', 'Sunil Verma', 640)" type="button">
+<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Sunil Verma')" type="button">
+          + Pay
+        </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div data-khata-tags="overdue high" class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3 hover:border-secondary transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-amber-100 text-tertiary font-bold flex items-center justify-center text-[14px]">
+            RA
+          </div>
+<div>
+<div class="font-bold text-on-surface text-[14px]">Rahim Ali (Auto Driver)</div>
+<div class="text-[11px] text-on-surface-variant">Auto Stand Chowk • +91 94120 88990</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold">Overdue 21d</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="khata-balance text-headline-sm font-extrabold text-secondary">₹3,450</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9412088990', 'Rahim Ali', 3450)" type="button">
+<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+        </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Ali')" type="button">
+          + Pay
+        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 5. AI INTELLIGENCE HUB (CHAT) VIEW ================= -->
+<section class="page-view w-full flex justify-center" id="view-ai-hub">
+<div class="w-full max-w-[760px] bg-surface-container-lowest rounded-2xl shadow-md border border-outline-variant/30 flex flex-col h-[calc(100vh-100px)] overflow-hidden relative">
+<!-- Header: Bot avatar, title with 3 scripts, online indicator, 5 language pills, Clear Chat -->
+<div class="p-3 sm:p-3.5 bg-surface-container-low border-b border-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold leading-tight truncate" data-i18n="ai_assistant_heading">DukaanIQ Assistant / सहायक / সহায়ক</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest text-primary text-[10px] font-bold flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> <span data-i18n="online_status">Online</span>
+              </span>
+</div>
+<div class="flex items-center gap-1 mt-1 overflow-x-auto" id="speech-lang-pill-row"><button class="ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-container text-on-surface" data-speech-lang="hi-IN" onclick="window.setSpeechLang('hi-IN', true)" type="button">🇮🇳 हिन्दी</button><button class="ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-speech-lang="bn-IN" onclick="window.setSpeechLang('bn-IN', true)" type="button">🇧🇩 বাংলা</button><button class="ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-speech-lang="en-IN" onclick="window.setSpeechLang('en-IN', true)" type="button">🇬🇧 English</button><button class="ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-speech-lang="hinglish" onclick="window.setSpeechLang('hinglish', true)" type="button">🗣️ Hinglish</button><button class="ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-speech-lang="benglish" onclick="window.setSpeechLang('benglish', true)" type="button">🗣️ Benglish</button></div>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0">
+<button class="w-9 h-9 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" id="ai-mute-toggle-btn" onclick="window.toggleMuteSpeaker()" title="Toggle Read Aloud Voice" type="button">
+<span class="material-symbols-outlined text-[20px]">volume_up</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-lg hover:bg-error-container/20 text-error flex items-center gap-1 font-label-sm text-[12px] font-bold transition-colors" onclick="window.clearAIChat()" title="Clear conversation" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span class="hidden sm:inline" data-i18n="clear_chat">Clear Chat</span>
+</button>
+</div>
+</div>
+<!-- Mode Chips: [ Shop Help ] [ App Help ] [ Auto ] -->
+<div class="flex items-center gap-2 pt-1 border-t border-surface-container/60"><div class="flex items-center justify-between flex-wrap gap-2 w-full"><div class="flex items-center gap-2"><span class="text-[11px] font-semibold text-on-surface-variant flex-shrink-0" data-i18n="mode_label">Mode:</span><div class="flex items-center gap-1.5" id="ai-mode-chips"><button class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-container text-on-surface" data-mode="shop" onclick="window.setAIMode('shop')" type="button">🏪 Shop Help</button><button class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-mode="app" onclick="window.setAIMode('app')" type="button">📱 App Help</button><button class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-mode="auto" onclick="window.setAIMode('auto')" type="button">⚡ Auto</button></div></div><div class="flex items-center gap-1.5"><span class="text-[11px] font-semibold text-on-surface-variant flex-shrink-0" data-i18n="reply_label">Reply:</span><div class="flex items-center gap-1" id="ai-reply-mode-chips"><button class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-surface-container text-on-surface" data-reply="text" onclick="window.setReplyMode('text')" type="button">📝 Text</button><button class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-reply="voice" onclick="window.setReplyMode('voice')" type="button">🎙️ Voice</button><button class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high" data-reply="text_voice" onclick="window.setReplyMode('text_voice')" type="button">📝+🎙️ Text + Voice</button></div></div></div></div>
+</div>
+<!-- Chat messages stream with provenance badges & WhatsApp bubbles -->
+<div class="flex-1 overflow-y-auto p-3.5 sm:p-4 pb-8 flex flex-col gap-3.5 bg-surface" id="chat-stream-container"><!-- Assistant welcome message --><div class="flex items-start gap-2 max-w-[90%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px] shadow-sm"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm flex-1"><div class="flex items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5"><span class="font-label-sm text-[11px] text-primary font-bold">AI Assistant</span><span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-primary-fixed text-on-primary-fixed">App Guide</span><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20">हिं</span></div><div class="flex items-center gap-1"><button class="speaker-btn text-primary hover:opacity-80 p-0.5" onclick="speakText(this, 'hi')" title="Listen" type="button"><span class="material-symbols-outlined text-[16px]">volume_up</span></button><span class="text-[10px] text-on-surface-variant font-medium">2:32 PM</span></div></div><p class="text-body-md font-medium leading-relaxed">नमस्ते शर्मा जी! 🙏 मैं आपका DukaanIQ असिस्टेंट हूँ। दुकान की बिक्री, उधारी, स्टॉक की जानकारी या ऐप चलाने में मदद के लिए बोलें या लिखें।</p></div></div><!-- User Message: Bengali --><div class="flex justify-end"><div class="bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl rounded-tr-none p-3.5 max-w-[85%] shadow-sm text-on-surface"><div class="flex items-center justify-between gap-3 mb-1"><span class="text-[10px] text-on-surface-variant font-medium">You (Sharma Ji)</span><span class="text-[10px] text-secondary font-semibold">বাংলা • Just now</span></div><p class="text-body-md font-semibold text-on-surface">আজকের মোট বিক্রি কত?</p></div></div><!-- Assistant Reply: Bengali --><div class="flex items-start gap-2 max-w-[90%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px] shadow-sm"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm flex-1"><div class="flex items-center justify-between mb-1"><div class="flex items-center gap-1.5"><span class="font-bold text-primary text-xs">AI Assistant</span><span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-100 text-primary font-bold">বাংলা (bn)</span></div><button class="speaker-btn text-primary hover:text-primary-fixed-variant p-0.5" onclick="speakText(this, 'bn')" aria-label="বাংলায় শুনুন"><span class="material-symbols-outlined text-[16px]">volume_up</span></button></div><p class="text-on-surface text-sm">শর্মা জি, আজ দুপুর পর্যন্ত মোট বিক্রি ₹১৪,৮৫০ (৪২ টি বিল) এবং লাভ ₹৩,৪২০।</p></div></div><!-- User Message: English --><div class="flex justify-end"><div class="bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl rounded-tr-none p-3.5 max-w-[85%] shadow-sm text-on-surface"><div class="flex items-center justify-between gap-3 mb-1"><span class="text-[10px] text-on-surface-variant font-medium">You (Sharma Ji)</span><span class="text-[10px] text-secondary font-semibold">English • Just now</span></div><p class="text-body-md font-semibold text-on-surface">What is the total sales today?</p></div></div><!-- Assistant Reply: English --><div class="flex items-start gap-2 max-w-[90%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px] shadow-sm"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm flex-1"><div class="flex items-center justify-between mb-1"><div class="flex items-center gap-1.5"><span class="font-bold text-primary text-xs">AI Assistant</span><span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-100 text-primary font-bold">English (en)</span></div><button class="speaker-btn text-primary hover:text-primary-fixed-variant p-0.5" onclick="speakText(this, 'en')" aria-label="Listen in English"><span class="material-symbols-outlined text-[16px]">volume_up</span></button></div><p class="text-on-surface text-sm">Sharma Ji, today's total sales stand at ₹14,850 across 42 settled bills, with a net profit of ₹3,420.</p></div></div><!-- Typing indicator --><div class="items-center gap-2 p-2 max-w-[200px] bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none hidden" id="ai-typing-indicator"><span class="w-2 h-2 rounded-full bg-primary animate-bounce"></span><span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 150ms"></span><span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 300ms"></span><span class="text-[11px] text-primary font-bold ml-1">AI thinking...</span></div></div>
+<!-- 10-Second Undo Toast Notification -->
+<div class="absolute top-24 left-1/2 -translate-x-1/2 z-30 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-xl items-center gap-3 border border-outline/30 transition-all hidden" id="undo-toast">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">task_alt</span>
+<span class="text-[12px] font-medium" id="undo-toast-text">Rahim Khan — 2 kg Rice — ₹250 Udhar Added!</span>
+<button class="text-tertiary-fixed font-bold text-[12px] hover:underline px-2 py-0.5 rounded bg-surface-container-lowest/20 flex items-center gap-0.5" onclick="window.undoLastAIAction()" type="button">
+<span class="material-symbols-outlined text-[14px]">undo</span> Undo (10s)
+      </button>
+</div>
+<!-- Bottom Area: Quick Suggestion Chips + Fixed Input Bar + 56px Mic Button -->
+<div class="p-3 sm:p-4 bg-surface-container-lowest border-t border-surface-container flex flex-col gap-2.5">
+<!-- Quick Suggestion Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="quick-suggestion-chips-bar"><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('What is the total sales today?')" title="English query" type="button">🇬🇧 English: What is today's sales?</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('আজকের মোট বিক্রি কত?')" title="Bengali query" type="button">🇧🇩 বাংলা: আজকের মোট বিক্রি কত?</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('आज कितना बिका?')" title="Hindi query" type="button">🇮🇳 हिन्दी: आज कितना बिका?</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('Aaj kitna bika aur kitna profit hua?')" title="Hinglish query" type="button">🗣️ Hinglish: Aaj kitna bika?</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('Aajke koto bikri holo?')" title="Benglish query" type="button">🗣️ Benglish: Aajke koto bikri holo?</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('রহিমকে ২৫০ টাকা বাকি লিখুন')" title="Bengali Udhar" type="button">🇧🇩 বাকি: রহিমকে ২৫০ টাকা</button><button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] font-semibold border border-surface-container shadow-sm flex-shrink-0 transition-colors" onclick="window.sendPreset('Rahul ne 250 rupaye udhar liye')" title="Hinglish Udhar" type="button">📒 Rahul udhar ₹250</button></div>
+<!-- Input Bar with 56px mic and send button -->
+<div class="flex items-center gap-2.5">
+<div class="relative flex-shrink-0 flex items-center justify-center">
+<div class="absolute -inset-2 rounded-full bg-secondary-container/40 animate-ping pointer-events-none hidden" id="mic-soundwave-ring"></div>
+<button class="relative w-14 h-14 rounded-full bg-[#F97316] text-on-secondary shadow-lg hover:opacity-95 active:scale-95 transition-all flex flex-col items-center justify-center flex-shrink-0" id="big-mic-button" onclick="window.toggleVoiceInput()" title="Tap to Speak (बोलें)" type="button">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+<span class="text-[9px] font-bold tracking-tight uppercase leading-none" data-i18n="mic_speak">Speak</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-1.5 h-3.5 px-1">
+<div class="items-end gap-1 h-3 hidden" id="live-audio-bars">
+<span class="w-1 bg-[#F97316] rounded-full h-2 animate-pulse"></span>
+<span class="w-1 bg-[#F97316] rounded-full h-3 animate-pulse" style="animation-delay: 150ms"></span>
+<span class="w-1 bg-[#F97316] rounded-full h-2 animate-pulse" style="animation-delay: 300ms"></span>
+</div>
+<span class="text-[10px] text-on-surface-variant truncate font-medium" id="live-voice-state-hint">🎙️ Language Engine: Auto-detects বাংলা • English • Benglish • Hinglish • हिन्दी (Matches input &amp; voice)</span>
+</div>
+<div class="relative flex items-center">
+<textarea class="w-full h-11 py-2 pl-3 pr-12 rounded-xl bg-surface-container-low border border-surface-container focus:border-primary focus:bg-surface-container-lowest text-on-surface text-body-md outline-none resize-none transition-all leading-normal" id="main-chat-input" onkeydown="if(event.key === 'Enter' &amp;&amp; !event.shiftKey){ event.preventDefault(); window.sendMainMessage(); }" placeholder="Type your question or what happened... (बोलें या यहाँ लिखें...)" rows="1"></textarea>
+<button class="absolute right-1.5 w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all shadow-sm" onclick="window.sendMainMessage()" title="Send" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 6. EXPIRY RESCUE / एक्सपायरी बचाओ VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-expiry-rescue">
+  <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">event_busy</span></span>
+        <h2 class="text-headline-sm font-bold text-on-surface" data-i18n="exp_title">Expiry Rescue &amp; Clearance Alerts</h2>
+      </div>
+      <p class="text-[13px] text-on-surface-variant mt-1" data-i18n="exp_subtitle">Identify products approaching expiry early and recover cash via safe bundles or discounts.</p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button type="button" onclick="window.seedExpiryDemoData()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[12px] flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">science</span> <span data-i18n="exp_seed_btn">Load Demo Scenario (20 Parle-G)</span>
+      </button>
+      <button type="button" onclick="window.navigateToView('suppliers')" class="px-3.5 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">local_shipping</span> <span data-i18n="exp_sup_btn">Suppliers &amp; Offers →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary KPIs -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3.5">
+    <div class="bg-surface-container-lowest rounded-xl p-3.5 border border-amber-200 shadow-sm">
+      <span class="text-[11px] font-semibold text-on-surface-variant" data-i18n="exp_kpi_soon">Expiring Soon</span>
+      <div id="exp-kpi-soon" class="text-headline-sm font-extrabold text-amber-600 mt-1">0</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-3.5 border border-red-200 shadow-sm">
+      <span class="text-[11px] font-semibold text-on-surface-variant" data-i18n="exp_kpi_expired">Already Expired</span>
+      <div id="exp-kpi-expired" class="text-headline-sm font-extrabold text-error mt-1">0</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm">
+      <span class="text-[11px] font-semibold text-on-surface-variant" data-i18n="exp_kpi_qty">Qty at Risk</span>
+      <div id="exp-kpi-qty" class="text-headline-sm font-extrabold text-on-surface mt-1">0</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-sm">
+      <span class="text-[11px] font-semibold text-on-surface-variant" data-i18n="exp_kpi_val">Value at Risk</span>
+      <div id="exp-kpi-value" class="text-headline-sm font-extrabold text-error mt-1">₹0</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-3.5 border border-emerald-200 shadow-sm">
+      <span class="text-[11px] font-semibold text-on-surface-variant" data-i18n="exp_kpi_rescued">Sold Before Expiry</span>
+      <div id="exp-kpi-rescued" class="text-headline-sm font-extrabold text-[#16A34A] mt-1">0</div>
+    </div>
+  </div>
+
+  <!-- Notifications & Add Batch -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
+        <h3 class="font-title-md text-title-md font-bold text-on-surface mb-2" data-i18n="exp_alerts_title">Automatic Expiry Alerts</h3>
+        <div id="expiry-notifications-list" class="flex flex-col gap-2 max-h-48 overflow-y-auto text-[13px]">
+          <p class="text-xs text-on-surface-variant">No expiry alerts right now.</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm">
+        <h3 class="font-title-md text-title-md font-bold text-on-surface mb-3" data-i18n="exp_cards_title">Expiry Rescue Action Cards</h3>
+        <div id="expiry-rescue-cards" class="flex flex-col gap-3">
+          <p class="text-xs text-on-surface-variant">Add a batch or click "Load Demo Scenario" to see Expiry Rescue suggestions.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm h-fit">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <h3 class="font-title-md text-title-md font-bold text-on-surface" data-i18n="exp_form_title">Add Product Batch &amp; Expiry</h3>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary">Barcode + Expiry OCR</span>
+      </div>
+
+      <!-- Back-Camera Barcode & Expiry OCR Scanner -->
+      <div class="mb-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant/40 flex flex-col gap-2">
+        <div class="text-[11px] font-bold text-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-primary">qr_code_scanner</span>
+          <span data-i18n="exp_ocr_title">Scan Barcode &amp; Expiry (Back Camera)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-exp-cam-start" onclick="window.startExpiryCameraScanner()" class="px-2.5 py-2 rounded-lg bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center gap-1 shadow-sm hover:opacity-90 cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+            <span data-i18n="exp_cam_btn">Back Camera</span>
+          </button>
+          <label class="px-2.5 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer text-center">
+            <span class="material-symbols-outlined text-[15px]">add_a_photo</span>
+            <span data-i18n="exp_photo_btn">Capture / Upload</span>
+            <input type="file" id="expiry-ocr-file-input" accept="image/*" capture="environment" class="hidden" onchange="window.handleExpiryPhotoUpload(this)" />
+          </label>
+        </div>
+
+        <div id="expiry-camera-box" class="hidden flex-col gap-2">
+          <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-primary/40">
+            <video id="expiry-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            <div class="absolute inset-4 border-2 border-emerald-400/80 rounded-lg pointer-events-none"></div>
+            <div id="expiry-live-barcode-pill" class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 text-emerald-300 text-[10px] font-bold">Point back camera at Barcode / EXP date...</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btn-exp-cam-capture" onclick="window.captureExpiryFrameForOCR()" class="col-span-2 px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[15px]">document_scanner</span> Read Barcode &amp; Expiry OCR
+            </button>
+            <button type="button" id="btn-exp-cam-stop" onclick="window.stopExpiryCameraScanner()" class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-[11px] font-bold cursor-pointer">Stop</button>
+          </div>
+        </div>
+        <div id="expiry-ocr-status" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg font-medium"></div>
+      </div>
+
+      <form onsubmit="window.submitNewBatch(event)" class="flex flex-col gap-2.5 text-[13px]">
+        <div class="flex gap-2">
+          <input id="batch-barcode" onchange="window.lookupBarcodeField(this.value)" data-i18n-placeholder="ph_batch_barcode" placeholder="Barcode (EAN/UPC — auto-scanned or type)" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px] font-mono" />
+          <button type="button" onclick="window.lookupBarcodeField(document.getElementById('batch-barcode').value)" class="px-2.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container text-[11px] font-bold cursor-pointer" title="Lookup barcode" data-i18n="exp_lookup_btn">Lookup</button>
+        </div>
+        <input id="batch-prod-name" required data-i18n-placeholder="ph_batch_name" placeholder="Product Name (e.g. Parle-G Biscuits)" class="px-3 py-2 rounded-lg border border-outline-variant bg-surface" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="batch-category" value="Biscuits & Snacks" data-i18n-placeholder="ph_batch_cat" placeholder="Category" class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]" />
+          <input id="batch-number" data-i18n-placeholder="ph_batch_no" placeholder="Batch No." class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="batch-qty" type="number" step="0.01" min="0.01" required data-i18n-placeholder="ph_batch_qty" placeholder="Qty (e.g. 20)" class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]" />
+          <select id="batch-unit" class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]">
+            <option value="packet">packet</option><option value="piece">piece</option><option value="kg">kg</option><option value="l">l</option><option value="box">box</option><option value="bottle">bottle</option><option value="carton">carton</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-[11px] text-on-surface-variant" data-i18n="exp_purchase_lbl">Purchase Date</label><input id="batch-purchase-date" type="date" class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-outline-variant bg-surface text-[12px]" /></div>
+          <div><label class="text-[11px] text-on-surface-variant" data-i18n="exp_expiry_lbl">Expiry Date *</label><input id="batch-expiry-date" type="date" required class="w-full min-w-0 px-2 py-1.5 rounded-lg border border-outline-variant bg-surface text-[12px]" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="batch-cost" type="number" step="0.01" min="0" required data-i18n-placeholder="ph_batch_cost" placeholder="Cost ₹" class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]" />
+          <input id="batch-sell" type="number" step="0.01" min="1" required data-i18n-placeholder="ph_batch_sell" placeholder="Sell Price ₹" class="w-full min-w-0 px-2.5 py-2 rounded-lg border border-outline-variant bg-surface text-[12px]" />
+        </div>
+        <input id="batch-supplier" data-i18n-placeholder="ph_batch_sup" placeholder="Supplier Name (optional)" class="px-3 py-2 rounded-lg border border-outline-variant bg-surface" />
+        <button type="submit" class="mt-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold hover:opacity-90 cursor-pointer" data-i18n="exp_save_btn">Save Batch &amp; Track Expiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. NEARBY SUPPLIERS & OFFER COMPARISON VIEW ================= -->
+<section class="page-view flex flex-col gap-6 w-full max-w-[1240px] mx-auto hidden" id="view-suppliers">
+  <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">local_shipping</span></span>
+          <h2 class="text-headline-sm font-bold text-on-surface" data-i18n="sup_title">Nearby Suppliers &amp; Wholesale Offer Comparison</h2>
+        </div>
+        <p class="text-[13px] text-on-surface-variant mt-1" data-i18n="sup_subtitle">Find nearby wholesalers and compare final net cost after delivery &amp; supplier discounts.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="window.requestLocationAndSearchSuppliers()" class="px-3.5 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">my_location</span> <span data-i18n="sup_loc_btn">Use My Location</span>
+        </button>
+        <button type="button" onclick="window.seedExpiryDemoData()" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-[12px] cursor-pointer" data-i18n="sup_seed_btn">Load Demo Suppliers</button>
+      </div>
+    </div>
+    <div id="supplier-demo-disclaimer" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[12px] font-medium">
+      ℹ️ Demo Directory Notice: DEMO लेबल वाले सप्लायर केवल Hackathon Demo के लिए हैं। वास्तविक सत्यापित सप्लायर के लिए पार्टनर डायरेक्टरी API जोड़ना आवश्यक होगा।
+    </div>
+    <!-- Manual location + 5-language voice quick buttons -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <input id="sup-search-q" data-i18n-placeholder="ph_sup_q" placeholder="Product or Dealer (e.g. Oil, Biscuit)" class="col-span-2 sm:col-span-2 px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+      <input id="sup-search-area" data-i18n-placeholder="ph_sup_area" placeholder="Area" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+      <input id="sup-search-pin" data-i18n-placeholder="ph_sup_pin" placeholder="PIN Code (e.g. 110019)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+      <button type="button" onclick="window.searchSuppliersManual()" class="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container font-bold text-[13px] cursor-pointer" data-i18n="sup_search_btn">Search</button>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      <button type="button" onclick="window.runSupplierVoicePreset(this)" data-i18n="sup_voice_1" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold hover:bg-primary hover:text-on-primary cursor-pointer">🎙️ "Which suppliers are near me?"</button>
+      <button type="button" onclick="window.runSupplierVoicePreset(this)" data-i18n="sup_voice_2" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold hover:bg-primary hover:text-on-primary cursor-pointer">🎙️ "Show oil dealers near me."</button>
+      <button type="button" onclick="window.runSupplierVoicePreset(this)" data-i18n="sup_voice_3" class="px-2.5 py-1 rounded-full bg-surface-container text-[11px] font-semibold hover:bg-primary hover:text-on-primary cursor-pointer">🎙️ "Best offer for 10 oil packets?"</button>
+    </div>
+  </div>
+
+  <!-- Supplier Cards -->
+  <div id="nearby-suppliers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <p class="text-xs text-on-surface-variant" data-i18n="sup_empty_grid">Click "Load Demo Suppliers" or search to view suppliers.</p>
+  </div>
+
+  <!-- Smart Supplier Offer & Bulk Purchase Comparison -->
+  <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+      <h3 class="font-title-md text-title-md font-bold text-on-surface" data-i18n="sup_cmp_title">Smart Offer &amp; Bulk Purchase Comparison</h3>
+      <p class="text-[12px] text-on-surface-variant" data-i18n="sup_cmp_subtitle">Net Cost = (Qty × Rate) − Supplier Offer Discount + Delivery Charge. Same pack sizes only.</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+    <input id="cmp-product-input" value="Cooking Oil 1L" data-i18n-placeholder="ph_cmp_prod" placeholder="Product (e.g. Cooking Oil 1L)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+    <input id="cmp-qty-input" type="number" min="1" value="10" data-i18n-placeholder="ph_cmp_qty" placeholder="Quantity (e.g. 10)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+    <input id="cmp-budget-input" type="number" min="1" data-i18n-placeholder="ph_cmp_budget" placeholder="Max Budget ₹ (optional)" class="px-3 py-2 rounded-xl border border-outline-variant bg-surface text-[13px]" />
+    <button type="button" onclick="window.runOfferComparison()" class="px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-[13px] cursor-pointer" data-i18n="sup_cmp_btn">Compare Offers</button>
+    </div>
+    <div id="offer-comparison-result" class="flex flex-col gap-3">
+      <p class="text-xs text-on-surface-variant" data-i18n="sup_cmp_empty">Enter product and quantity to compare supplier offers fairly.</p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function initDukaanIQShopkeeperOS() {
+  // 1. Strict Role Guard: only Shopkeeper sessions allowed here
+  const session = window.DukaanAuth ? window.DukaanAuth.requireAuth('shopkeeper') : null;
+  if (window.DukaanAuth && !session) return;
+
+  // Hydrate Shopkeeper Profile into Header, Sidebar, and Greeting
+  const ownerName = (session && session.fullName) || 'Ramesh Sharma';
+  const shopName = (session && session.businessName) || 'Sharma Kirana Store';
+  const initials = ownerName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'SK';
+
+  const sideStore = document.getElementById('sidebar-store-name');
+  const headStore = document.getElementById('header-store-name');
+  const avatarEl = document.getElementById('header-user-avatar');
+  const greetEl = document.getElementById('dash-greeting');
+  const subEl = document.getElementById('dash-subline');
+  if (sideStore) sideStore.textContent = shopName;
+  if (headStore) headStore.textContent = shopName;
+  if (avatarEl) {
+    avatarEl.textContent = initials;
+    avatarEl.title = `${ownerName} (${shopName})`;
+  }
+  if (greetEl) greetEl.textContent = `Namaste ${ownerName.split(' ')[0]} Ji! (नमस्ते)`;
+  if (subEl) {
+    const todayStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+    subEl.textContent = `${shopName} POS #01 • ${todayStr} • AI Copilot Active`;
+  }
+
+  const i18nDict = {
+    en: {
+      nav_dashboard: 'Dashboard', nav_ledger: 'Hisab-Kitab Ledger', nav_scanner: 'Smart Bill Scanner',
+      nav_khata: 'Voice Udhar & Khata', nav_ai_hub: 'AI Intelligence Hub', nav_expiry_rescue: 'Expiry Rescue', nav_suppliers: 'Suppliers & Offers', nav_settings: 'Settings',
+      nav_logout: 'Logout', ai_hub_title: 'AI Intelligence Hub', ai_assistant_heading: 'DukaanIQ Assistant', online_status: 'Online',
+      soundbox: 'Soundbox', clear_chat: 'Clear Chat', mode_label: 'Mode:', reply_label: 'Reply:', mic_speak: 'Speak',
+      dash_read_aloud: 'AI Voice: Read Dashboard Aloud', dash_scan_bill: 'Scan New Bill',
+      kpi_sales_title: "Today's Sales", kpi_sales_delta: '+18% vs yesterday', kpi_sales_sub: '42 customer bills settled',
+      kpi_profit_title: 'Net Profit', kpi_profit_margin: '23.0% net margin', kpi_profit_sub: 'Highest margin: Spices & Tea',
+      kpi_loss_title: 'Loss Alert', kpi_loss_sub: '2 items below wholesale', kpi_loss_cta: 'Fix pricing now →',
+      kpi_udhar_title: 'Pending Udhar', kpi_udhar_sub: '38 active accounts', kpi_udhar_cta: '₹6,200 collected today →',
+      kpi_lowstock_title: 'Low Stock Radar', kpi_lowstock_sub: 'Critical reorder level', kpi_lowstock_cta: 'Draft 1-Tap Reorder →',
+      radar_title: 'Stock Replenishment Radar', radar_subtitle: 'Predicted stockouts within 48 hours based on daily billing', radar_wa_btn: 'WhatsApp 1-Tap Order',
+      loss_title: 'Loss-Making Products', loss_subtitle: 'Wholesale price rose, selling price unchanged!',
+      dash_voice_title: 'Need anything? Just speak in Hindi, Bengali, or English!', dash_voice_sub: 'Try saying: "Aaj kitna bika?" or "Ramesh ko 500 udhar likho"',
+      dash_open_ledger: 'Open Ledger', dash_open_ai: 'Open DukaanIQ AI Copilot →',
+      ledger_title: 'Hisab-Kitab Ledger', ledger_subtitle: 'Real-time daily cashbook, UPI settlements, and credit journal', ledger_export_btn: 'Export Day PDF',
+      scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Instant Kirana OCR: Scan handwritten wholesaler parchi or distributor GST invoices', scanner_cam_badge: 'Camera: Back Lens (HD)',
+      khata_title: 'Voice Udhar & Khata', khata_subtitle: 'Manage customer credit, send WhatsApp payment links, and record voice debts',
+      exp_title: 'Expiry Rescue & Clearance Alerts', exp_subtitle: 'Identify products approaching expiry early and recover cash via safe bundles or discounts.',
+      exp_seed_btn: 'Load Demo Scenario (20 Parle-G)', exp_sup_btn: 'Suppliers & Offers →',
+      exp_kpi_soon: 'Expiring Soon', exp_kpi_expired: 'Already Expired', exp_kpi_qty: 'Qty at Risk', exp_kpi_val: 'Value at Risk', exp_kpi_rescued: 'Sold Before Expiry',
+      exp_alerts_title: 'Automatic Expiry Alerts', exp_cards_title: 'Expiry Rescue Action Cards', exp_form_title: 'Add Product Batch & Expiry',
+      exp_ocr_title: 'Scan Barcode & Expiry (Back Camera)', exp_cam_btn: 'Back Camera', exp_photo_btn: 'Capture / Upload',
+      exp_lookup_btn: 'Lookup', exp_purchase_lbl: 'Purchase Date', exp_expiry_lbl: 'Expiry Date *', exp_save_btn: 'Save Batch & Track Expiry',
+      ph_batch_barcode: 'Barcode (EAN/UPC — auto-scanned or type)', ph_batch_name: 'Product Name (e.g. Parle-G Biscuits)',
+      ph_batch_cat: 'Category', ph_batch_no: 'Batch No.', ph_batch_qty: 'Qty (e.g. 20)', ph_batch_cost: 'Cost ₹', ph_batch_sell: 'Sell Price ₹', ph_batch_sup: 'Supplier Name (optional)',
+      sup_title: 'Nearby Suppliers & Wholesale Offer Comparison', sup_subtitle: 'Find nearby wholesalers and compare final net cost after delivery & supplier discounts.',
+      sup_loc_btn: 'Use My Location', sup_seed_btn: 'Load Demo Suppliers', sup_search_btn: 'Search',
+      sup_voice_1: '🎙️ "Which suppliers are near me?"', sup_voice_2: '🎙️ "Show oil dealers near me."', sup_voice_3: '🎙️ "Best offer for 10 oil packets?"',
+      sup_empty_grid: 'Click "Load Demo Suppliers" or search to view suppliers.',
+      sup_cmp_title: 'Smart Offer & Bulk Purchase Comparison', sup_cmp_subtitle: 'Net Cost = (Qty × Rate) − Supplier Offer Discount + Delivery Charge. Same pack sizes only.', sup_cmp_btn: 'Compare Offers',
+      sup_cmp_empty: 'Enter product and quantity to compare supplier offers fairly.',
+      ph_sup_q: 'Product or Dealer (e.g. Oil, Biscuit)', ph_sup_area: 'Area', ph_sup_pin: 'PIN Code (e.g. 110019)',
+      ph_cmp_prod: 'Product (e.g. Cooking Oil 1L)', ph_cmp_qty: 'Quantity (e.g. 10)', ph_cmp_budget: 'Max Budget ₹ (optional)',
+      voice_hint: 'Speak Hindi, Bengali, Hinglish, Benglish or English',
+      input_placeholder: 'Type or tap mic: e.g. "What are today\'s sales?", "Rahul took 250 udhar"...',
+      chat_cleared: 'Chat cleared. You can ask a new question or tap the mic to speak.',
+      khata_voice_prompt: 'Please speak: who took how much udhar?'
+    },
+    hi: {
+      nav_dashboard: 'डैशबोर्ड', nav_ledger: 'हिसाब-किताब खाता', nav_scanner: 'स्मार्ट बिल स्कैनर',
+      nav_khata: 'बोलकर उधार और खाता', nav_ai_hub: 'AI इंटेलिजेंस हब', nav_expiry_rescue: 'एक्सपायरी बचाओ', nav_suppliers: 'सप्लायर व ऑफर', nav_settings: 'सेटिंग्स',
+      nav_logout: 'लॉगआउट', ai_hub_title: 'AI इंटेलिजेंस हब', ai_assistant_heading: 'दुकानIQ सहायक', online_status: 'ऑनलाइन',
+      soundbox: 'साउंडबॉक्स', clear_chat: 'चैट साफ करें', mode_label: 'मोड:', reply_label: 'उत्तर:', mic_speak: 'बोलें',
+      dash_read_aloud: 'AI आवाज़: डैशबोर्ड सुनें', dash_scan_bill: 'नया बिल स्कैन करें',
+      kpi_sales_title: 'आज की बिक्री', kpi_sales_delta: 'कल से +18% ज़्यादा', kpi_sales_sub: '42 ग्राहक बिल पूरे हुए',
+      kpi_profit_title: 'शुद्ध मुनाफा', kpi_profit_margin: '23.0% शुद्ध मार्जिन', kpi_profit_sub: 'सबसे ज़्यादा: मसाले और चाय',
+      kpi_loss_title: 'नुकसान अलर्ट', kpi_loss_sub: '2 सामान थोक भाव से कम पर', kpi_loss_cta: 'अभी कीमत सुधारें →',
+      kpi_udhar_title: 'बकाया उधार', kpi_udhar_sub: '38 सक्रिय खाते', kpi_udhar_cta: 'आज ₹6,200 वसूले गए →',
+      kpi_lowstock_title: 'कम स्टॉक रडार', kpi_lowstock_sub: 'तुरंत मंगाने योग्य', kpi_lowstock_cta: '1-टैप ऑर्डर बनाएं →',
+      radar_title: 'स्टॉक रीस्टॉक रडार', radar_subtitle: 'दैनिक बिक्री के आधार पर 48 घंटे में खत्म होने वाला स्टॉक', radar_wa_btn: 'WhatsApp 1-टैप ऑर्डर',
+      loss_title: 'घाटे वाले उत्पाद', loss_subtitle: 'थोक दाम बढ़ गए हैं, बिक्री कीमत अपडेट नहीं हुई!',
+      dash_voice_title: 'कुछ भी पूछना हो? बस हिंदी, बंगाली या अंग्रेजी में बोलें!', dash_voice_sub: 'बोलें: "आज कितना बिका?" या "रमेश को 500 उधार लिखो"',
+      dash_open_ledger: 'खाता खोलें', dash_open_ai: 'DukaanIQ AI खोलें →',
+      ledger_title: 'हिसाब-किताब खाता बही', ledger_subtitle: 'दैनिक नकद, UPI और उधार लेन-देन का रियल-टाइम रिकॉर्ड', ledger_export_btn: 'PDF डाउनलोड करें',
+      scanner_title: 'स्मार्ट बिल स्कैनर', scanner_subtitle: 'हाथ से लिखी थोक पर्ची या GST बिल को तुरंत स्कैन करें', scanner_cam_badge: 'कैमरा: बैक लेंस (HD)',
+      khata_title: 'बोलकर उधार व खाता', khata_subtitle: 'ग्राहक उधार संभालें, WhatsApp पेमेंट लिंक भेजें और बोलकर लिखें',
+      exp_title: 'एक्सपायरी बचाओ और अलर्ट', exp_subtitle: 'एक्सपायर होने वाले सामान की पहचान करें और समय रहते बंडल या छूट से नुकसान बचाएं।',
+      exp_seed_btn: 'डेमो डेटा लोड करें (20 Parle-G)', exp_sup_btn: 'सप्लायर व ऑफर देखें →',
+      exp_kpi_soon: 'जल्द एक्सपायर', exp_kpi_expired: 'एक्सपायर्ड', exp_kpi_qty: 'जोखिम मात्रा', exp_kpi_val: 'जोखिम मूल्य', exp_kpi_rescued: 'बचाया गया माल',
+      exp_alerts_title: 'स्वचालित एक्सपायरी अलर्ट', exp_cards_title: 'एक्सपायरी बचाव सुझाव', exp_form_title: 'नया बैच व एक्सपायरी जोड़ें',
+      exp_ocr_title: 'बैक कैमरा बारकोड व एक्सपायरी स्कैन', exp_cam_btn: 'बैक कैमरा', exp_photo_btn: 'फोटो खींचें / चुनें',
+      exp_lookup_btn: 'खोजें', exp_purchase_lbl: 'खरीद तारीख', exp_expiry_lbl: 'एक्सपायरी तारीख *', exp_save_btn: 'बैच सहेजें व ट्रैक करें',
+      ph_batch_barcode: 'बारकोड (स्कैन करें या लिखें)', ph_batch_name: 'सामान का नाम (जैसे Parle-G)',
+      ph_batch_cat: 'श्रेणी', ph_batch_no: 'बैच नं.', ph_batch_qty: 'मात्रा (जैसे 20)', ph_batch_cost: 'खरीद मूल्य ₹', ph_batch_sell: 'बिक्री मूल्य ₹', ph_batch_sup: 'सप्लायर नाम (वैकल्पिक)',
+      sup_title: 'नज़दीकी सप्लायर खोज व थोक ऑफर तुलना', sup_subtitle: 'नज़दीकी थोक डीलर खोजें और डिलीवरी व छूट के बाद असली कुल कीमत की तुलना करें।',
+      sup_loc_btn: 'मेरी लोकेशन से खोजें', sup_seed_btn: 'डेमो सप्लायर लोड करें', sup_search_btn: 'खोजें',
+      sup_voice_1: '🎙️ "मेरे आस-पास कौन-कौन से सप्लायर हैं?"', sup_voice_2: '🎙️ "मेरे नज़दीक तेल के डीलर दिखाओ।"', sup_voice_3: '🎙️ "दस तेल के पैकेट पर सबसे अच्छा ऑफर?"',
+      sup_empty_grid: 'सप्लायर देखने के लिए "डेमो सप्लायर लोड करें" दबाएं या खोजें।',
+      sup_cmp_title: 'स्मार्ट ऑफर और थोक खरीद तुलना', sup_cmp_subtitle: 'अंतिम कीमत = (मात्रा × दर) − सप्लायर छूट + डिलीवरी चार्ज। केवल समान साइज की तुलना।', sup_cmp_btn: 'तुलना करें',
+      sup_cmp_empty: 'सही तुलना के लिए सामान का नाम और मात्रा लिखें।',
+      ph_sup_q: 'सामान या डीलर (जैसे तेल, बिस्किट)', ph_sup_area: 'इलाका / एरिया', ph_sup_pin: 'पिन कोड (जैसे 110019)',
+      ph_cmp_prod: 'सामान (जैसे Cooking Oil 1L)', ph_cmp_qty: 'मात्रा (जैसे 10)', ph_cmp_budget: 'अधिकतम बजट ₹ (वैकल्पिक)',
+      voice_hint: 'हिंदी, बंगाली, हिंग्लिश, बिंग्लिश या अंग्रेजी में बोलें या टाइप करें',
+      input_placeholder: 'टाइप करें या माइक दबाएं: जैसे "आज कितना बिका?", "राहुल ने 250 रुपये उधार लिए"...',
+      chat_cleared: 'चैट साफ हो गई है। आप नया सवाल पूछ सकते हैं या बोल सकते हैं।',
+      khata_voice_prompt: 'बोलिए, किसको कितना उधार लिखना है?'
+    },
+    bn: {
+      nav_dashboard: 'ড্যাশবোর্ড', nav_ledger: 'হিসাব-খাতা', nav_scanner: 'বিল স্ক্যানার',
+      nav_khata: 'ভয়েস ধার ও খাতা', nav_ai_hub: 'AI ইন্টেলিজেন্স হাব', nav_expiry_rescue: 'এক্সপায়ারি বাঁচাও', nav_suppliers: 'সাপ্লায়ার ও অফার', nav_settings: 'সেটিংস',
+      nav_logout: 'লগআউট', ai_hub_title: 'AI ইন্টেলিজেন্স হাব', ai_assistant_heading: 'দোকানIQ সহায়ক', online_status: 'অনলাইন',
+      soundbox: 'সাউন্ডবক্স', clear_chat: 'চ্যাট মুছুন', mode_label: 'মোড:', reply_label: 'উত্তর:', mic_speak: 'বলুন',
+      dash_read_aloud: 'AI ভয়েস: ড্যাশবোর্ড শুনুন', dash_scan_bill: 'নতুন বিল স্ক্যান করুন',
+      kpi_sales_title: 'আজকের বিক্রি', kpi_sales_delta: 'গতকাল থেকে +১৮%', kpi_sales_sub: '৪২টি বিল সম্পন্ন',
+      kpi_profit_title: 'মোট লাভ', kpi_profit_margin: '২৩.০% লাভের হার', kpi_profit_sub: 'সর্বোচ্চ লাভ: মশলা ও চা',
+      kpi_loss_title: 'ক্ষতির সতর্কতা', kpi_loss_sub: '২টি পণ্য কেনা দামের নিচে', kpi_loss_cta: 'দাম ঠিক করুন →',
+      kpi_udhar_title: 'মোট বাকি', kpi_udhar_sub: '৩৮টি সক্রিয় খাতা', kpi_udhar_cta: 'আজ ₹৬,২০০ আদায় →',
+      kpi_lowstock_title: 'কম স্টক', kpi_lowstock_sub: 'দ্রুত অর্ডার প্রয়োজন', kpi_lowstock_cta: '১-ট্যাপ অর্ডার →',
+      radar_title: 'স্টক রিস্টক রাডার', radar_subtitle: 'দৈনিক বিক্রির ভিত্তিতে ৪৮ ঘণ্টার মধ্যে শেষ হওয়া স্টক', radar_wa_btn: 'WhatsApp ১-ট্যাপ অর্ডার',
+      loss_title: 'ক্ষতিতে চলা পণ্য', loss_subtitle: 'পাইকারি দাম বেড়েছে, বিক্রয় মূল্য বদলানো হয়নি!',
+      dash_voice_title: 'কিছু জানতে চান? বাংলা, হিন্দি বা ইংরেজিতে বলুন!', dash_voice_sub: 'বলুন: "আজকের বিক্রি কত?" বা "রহিম ২৫০ টাকা বাকি নিয়েছে"',
+      dash_open_ledger: 'হিসাব খাতা খুলুন', dash_open_ai: 'DukaanIQ AI খুলুন →',
+      ledger_title: 'হিসাব-খাতা লেজার', ledger_subtitle: 'দৈনিক নগদ, UPI এবং বাকি খাতার লাইভ হিসাব', ledger_export_btn: 'PDF ডাউনলোড',
+      scanner_title: 'স্মার্ট বিল স্ক্যানার', scanner_subtitle: 'হাতে লেখা পাইকারি বিল বা GST ইনভয়েস দ্রুত স্ক্যান করুন', scanner_cam_badge: 'ক্যামেরা: ব্যাক লেন্স (HD)',
+      khata_title: 'ভয়েস বাকি ও খাতা', khata_subtitle: 'গ্রাহকের বাকি পরিচালনা করুন, WhatsApp লিংক পাঠান ও ভয়েসে লিখুন',
+      exp_title: 'এক্সপায়ারি বাঁচাও ও সতর্কতা', exp_subtitle: 'মেয়াদ উত্তীর্ণ হওয়ার আগে পণ্য শনাক্ত করুন এবং বান্ডিল বা ছাড়ে ক্ষতি বাঁচান।',
+      exp_seed_btn: 'ডেমো ডেটা লোড করুন (20 Parle-G)', exp_sup_btn: 'সাপ্লায়ার ও অফার দেখুন →',
+      exp_kpi_soon: 'শীঘ্রই মেয়াদ শেষ', exp_kpi_expired: 'মেয়াদোত্তীর্ণ', exp_kpi_qty: 'ঝুঁকিপূর্ণ পরিমাণ', exp_kpi_val: 'ঝুঁকিপূর্ণ মূল্য', exp_kpi_rescued: 'মেয়াদের আগে বিক্রি',
+      exp_alerts_title: 'স্বয়ংক্রিয় মেয়াদ সতর্কতা', exp_cards_title: 'এক্সপায়ারি বাঁচাও পরামর্শ', exp_form_title: 'নতুন ব্যাচ ও মেয়াদ যোগ করুন',
+      exp_ocr_title: 'ব্যাক ক্যামেরা বারকোড ও মেয়াদ স্ক্যান', exp_cam_btn: 'ব্যাক ক্যামেরা', exp_photo_btn: 'ছবি তুলুন / আপলোড',
+      exp_lookup_btn: 'খুঁজুন', exp_purchase_lbl: 'ক্রয় তারিখ', exp_expiry_lbl: 'মেয়াদ উত্তীর্ণ *', exp_save_btn: 'ব্যাচ সেভ ও ট্র্যাক করুন',
+      ph_batch_barcode: 'বারকোড (স্ক্যান করুন বা লিখুন)', ph_batch_name: 'পণ্যের নাম (যেমন Parle-G)',
+      ph_batch_cat: 'বিভাগ', ph_batch_no: 'ব্যাচ নং', ph_batch_qty: 'পরিমাণ (যেমন 20)', ph_batch_cost: 'কেনা দাম ₹', ph_batch_sell: 'বিক্রয় দাম ₹', ph_batch_sup: 'সাপ্লায়ার নাম (ঐচ্ছিক)',
+      sup_title: 'কাছের সাপ্লায়ার ও পাইকারি অফার তুলনা', sup_subtitle: 'কাছের পাইকারি ডিলার খুঁজুন এবং ডেলিভারি ও ছাড়ের পর আসল দাম তুলনা করুন।',
+      sup_loc_btn: 'আমার লোকেশন ব্যবহার করুন', sup_seed_btn: 'ডেমো সাপ্লায়ার লোড করুন', sup_search_btn: 'খুঁজুন',
+      sup_voice_1: '🎙️ "আমার আশেপাশে কোন কোন সাপ্লায়ার আছে?"', sup_voice_2: '🎙️ "আমার কাছাকাছি তেলের ডিলার দেখাও।"', sup_voice_3: '🎙️ "১০ প্যাকেট তেলের উপর সবচেয়ে ভালো অফার কোনটি?"',
+      sup_empty_grid: 'সাপ্লায়ার দেখতে "ডেমো সাপ্লায়ার লোড করুন" ক্লিক করুন বা খুঁজুন।',
+      sup_cmp_title: 'স্মার্ট অফার ও পাইকারি ক্রয় তুলনা', sup_cmp_subtitle: 'চূড়ান্ত দাম = (পরিমাণ × দর) − সাপ্লায়ার ছাড় + ডেলিভারি চার্জ।', sup_cmp_btn: 'তুলনা করুন',
+      sup_cmp_empty: 'সঠিক তুলনার জন্য পণ্য ও পরিমাণ লিখুন।',
+      ph_sup_q: 'পণ্য বা ডিলার (যেমন তেল, বিস্কুট)', ph_sup_area: 'এলাকা', ph_sup_pin: 'পিন কোড (যেমন 110019)',
+      ph_cmp_prod: 'পণ্য (যেমন Cooking Oil 1L)', ph_cmp_qty: 'পরিমাণ (যেমন 10)', ph_cmp_budget: 'সর্বোচ্চ বাজেট ₹ (ঐচ্ছিক)',
+      voice_hint: 'বাংলা, হিন্দি, ইংরেজি, হিংলিশ বা বেঙ্গলিশে বলুন বা টাইপ করুন',
+      input_placeholder: 'টাইপ করুন বা মাইকে বলুন: যেমন "আজ কত বিক্রি হয়েছে?", "রহিম ২৫০ টাকা বাকি নিয়েছে"...',
+      chat_cleared: 'চ্যাট পরিষ্কার করা হয়েছে। আপনি নতুন প্রশ্ন করতে বা কথা বলতে পারেন।',
+      khata_voice_prompt: 'বলুন, কার নামে কত টাকা বাকি লিখতে হবে?'
+    },
+    hinglish: {
+      nav_dashboard: 'Dashboard', nav_ledger: 'Hisab-Kitab Khata', nav_scanner: 'Smart Bill Scanner',
+      nav_khata: 'Voice Udhar & Khata', nav_ai_hub: 'AI Intelligence Hub', nav_expiry_rescue: 'Expiry Rescue', nav_suppliers: 'Suppliers & Offers', nav_settings: 'Settings',
+      nav_logout: 'Logout', ai_hub_title: 'AI Intelligence Hub', ai_assistant_heading: 'DukaanIQ Sahayak', online_status: 'Online',
+      soundbox: 'Soundbox', clear_chat: 'Chat Clear Karein', mode_label: 'Mode:', reply_label: 'Reply:', mic_speak: 'Bolein',
+      dash_read_aloud: 'AI Voice: Dashboard Sunein', dash_scan_bill: 'Naya Bill Scan Karein',
+      kpi_sales_title: 'Aaj ki Bikri', kpi_sales_delta: 'Kal se +18% zyada', kpi_sales_sub: '42 customer bills settled',
+      kpi_profit_title: 'Shuddh Munafa', kpi_profit_margin: '23.0% net margin', kpi_profit_sub: 'Sabse zyada: Masale aur Chai',
+      kpi_loss_title: 'Nuksan Alert', kpi_loss_sub: '2 saman thok rate se kam', kpi_loss_cta: 'Abhi rate fix karein →',
+      kpi_udhar_title: 'Baki Udhar', kpi_udhar_sub: '38 active khata', kpi_udhar_cta: 'Aaj ₹6,200 vasuli hui →',
+      kpi_lowstock_title: 'Low Stock Radar', kpi_lowstock_sub: 'Jaldi mangwana zaroori', kpi_lowstock_cta: '1-Tap Order Banayein →',
+      radar_title: 'Stock Restock Radar', radar_subtitle: 'Roz ki bikri ke hisab se 48 ghante me khatam hone wala stock', radar_wa_btn: 'WhatsApp 1-Tap Order',
+      loss_title: 'Ghate wale Saman', loss_subtitle: 'Thok bhav badh gaya hai, retail rate wahi hai!',
+      dash_voice_title: 'Kuch bhi poochna ho? Hinglish, Hindi ya Bengali mein bolein!', dash_voice_sub: 'Bolein: "Aaj kitna bika?" ya "Ramesh ko 500 udhar likho"',
+      dash_open_ledger: 'Khata Kholein', dash_open_ai: 'DukaanIQ AI Kholein →',
+      ledger_title: 'Hisab-Kitab Khata', ledger_subtitle: 'Rozana cash, UPI aur udhar ka real-time record', ledger_export_btn: 'Day PDF Export',
+      scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Thok parchi ya GST bill photo se turant scan karein', scanner_cam_badge: 'Camera: Back Lens (HD)',
+      khata_title: 'Voice Udhar & Khata', khata_subtitle: 'Customer udhar manage karein, WhatsApp link bhejein aur bolkar likhein',
+      exp_title: 'Expiry Rescue & Nuksan Bachao', exp_subtitle: 'Jaldi expire hone wala maal pehchanein aur bundle ya discount se loss bachayein.',
+      exp_seed_btn: 'Demo Scenario Load Karein', exp_sup_btn: 'Suppliers & Offers Dekhein →',
+      exp_kpi_soon: 'Jaldi Expire', exp_kpi_expired: 'Expire Ho Chuka', exp_kpi_qty: 'Risk Qty', exp_kpi_val: 'Risk Value', exp_kpi_rescued: 'Bacha Hua Maal',
+      exp_alerts_title: 'Automatic Expiry Alerts', exp_cards_title: 'Expiry Rescue Action Cards', exp_form_title: 'Naya Batch & Expiry Add Karein',
+      exp_ocr_title: 'Back Camera Barcode & Expiry Scan', exp_cam_btn: 'Back Camera', exp_photo_btn: 'Photo Khinchein / Upload',
+      exp_lookup_btn: 'Khojein', exp_purchase_lbl: 'Kharid Tarikh', exp_expiry_lbl: 'Expiry Tarikh *', exp_save_btn: 'Batch Save & Track Karein',
+      ph_batch_barcode: 'Barcode (scan karein ya likhein)', ph_batch_name: 'Product Naam (jaise Parle-G)',
+      ph_batch_cat: 'Category', ph_batch_no: 'Batch No.', ph_batch_qty: 'Qty (jaise 20)', ph_batch_cost: 'Cost ₹', ph_batch_sell: 'Sell Price ₹', ph_batch_sup: 'Supplier Naam (optional)',
+      sup_title: 'Nazdeeki Suppliers & Wholesale Offer Compare', sup_subtitle: 'Aas-paas ke thok dealer khojein aur delivery + discount ke baad asli rate compare karein.',
+      sup_loc_btn: 'Meri Location Use Karein', sup_seed_btn: 'Demo Suppliers Load Karein', sup_search_btn: 'Khojein',
+      sup_voice_1: '🎙️ "Mere aas-paas kaun-kaun se supplier hain?"', sup_voice_2: '🎙️ "Mere nazdeek tel ke dealer dikhao."', sup_voice_3: '🎙️ "Das tel ke packet par sabse accha offer?"',
+      sup_empty_grid: 'Suppliers dekhne ke liye "Demo Suppliers Load Karein" dabayein ya search karein.',
+      sup_cmp_title: 'Smart Offer & Bulk Purchase Compare', sup_cmp_subtitle: 'Final Rate = (Qty × Price) − Supplier Discount + Delivery Charge.', sup_cmp_btn: 'Compare Karein',
+      sup_cmp_empty: 'Fair comparison ke liye product aur quantity dalein.',
+      ph_sup_q: 'Product ya Dealer (jaise Tel, Biscuit)', ph_sup_area: 'Area / Ilaka', ph_sup_pin: 'PIN Code (jaise 110019)',
+      ph_cmp_prod: 'Product (jaise Cooking Oil 1L)', ph_cmp_qty: 'Quantity (jaise 10)', ph_cmp_budget: 'Max Budget ₹ (optional)',
+      voice_hint: 'Hinglish, Hindi, Bengali, Benglish ya English mein bolein ya type karein',
+      input_placeholder: 'Type karein ya mic dabayein: "Aaj kitna bika?", "Rahul ne 250 rupaye udhar liye"...',
+      chat_cleared: 'Chat clear ho gayi hai. Aap naya sawal pooch sakte hain ya bol sakte hain.',
+      khata_voice_prompt: 'Boliye, kisko kitna udhar likhna hai?'
+    },
+    benglish: {
+      nav_dashboard: 'Dashboard', nav_ledger: 'Hisab-Khata Ledger', nav_scanner: 'Bill Scanner',
+      nav_khata: 'Voice Bakir Khata', nav_ai_hub: 'AI Intelligence Hub', nav_expiry_rescue: 'Expiry Bachao', nav_suppliers: 'Supplier o Offer', nav_settings: 'Settings',
+      nav_logout: 'Logout', ai_hub_title: 'AI Intelligence Hub', ai_assistant_heading: 'DukaanIQ Sohayok', online_status: 'Online',
+      soundbox: 'Soundbox', clear_chat: 'Chat Clear Korun', mode_label: 'Mode:', reply_label: 'Uttor:', mic_speak: 'Bolun',
+      dash_read_aloud: 'AI Voice: Dashboard Shunun', dash_scan_bill: 'Notun Bill Scan Korun',
+      kpi_sales_title: 'Aajker Bikri', kpi_sales_delta: 'Gotokal theke +18%', kpi_sales_sub: '42 ta bill complete',
+      kpi_profit_title: 'Mot Lav', kpi_profit_margin: '23.0% net margin', kpi_profit_sub: 'Shobcheye beshi: Moshla o Cha',
+      kpi_loss_title: 'Khotir Alert', kpi_loss_sub: '2 ta jinish kena dam er niche', kpi_loss_cta: 'Dam thik korun →',
+      kpi_udhar_title: 'Mot Baki', kpi_udhar_sub: '38 ta active khata', kpi_udhar_cta: 'Aaj ₹6,200 aday hoyeche →',
+      kpi_lowstock_title: 'Kom Stock Radar', kpi_lowstock_sub: 'Taratari order dorkar', kpi_lowstock_cta: '1-Tap Order Korun →',
+      radar_title: 'Stock Restock Radar', radar_subtitle: 'Daily bikrir hisabe 48 ghontay shesh howa stock', radar_wa_btn: 'WhatsApp 1-Tap Order',
+      loss_title: 'Khotite Chola Product', loss_subtitle: 'Paikari dam bereche, bikri dam bodlano hoyni!',
+      dash_voice_title: 'Kichu jante chan? Benglish, Bangla, Hindi ba English e bolun!', dash_voice_sub: 'Bolun: "Aajke koto bikri holo?" ba "Rahim 250 taka baki nilo"',
+      dash_open_ledger: 'Khata Khulun', dash_open_ai: 'DukaanIQ AI Khulun →',
+      ledger_title: 'Hisab-Khata Ledger', ledger_subtitle: 'Daily cash, UPI ebong bakir hisab live dekhun', ledger_export_btn: 'Day PDF Export',
+      scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Hate lekha paikari bill ba GST invoice scan korun', scanner_cam_badge: 'Camera: Back Lens (HD)',
+      khata_title: 'Voice Baki o Khata', khata_subtitle: 'Customer baki dekhuun, WhatsApp link pathan ebong mukhe bole likhun',
+      exp_title: 'Expiry Bachao o Alert', exp_subtitle: 'Expire howar aage maal chinte parun ebong bundle ba chhar diye loss bachan.',
+      exp_seed_btn: 'Demo Scenario Load Korun', exp_sup_btn: 'Supplier o Offer Dekhun →',
+      exp_kpi_soon: 'Shighroi Expire', exp_kpi_expired: 'Expire Hoye Geche', exp_kpi_qty: 'Risk Poriman', exp_kpi_val: 'Risk Dam', exp_kpi_rescued: 'Bacha Maal',
+      exp_alerts_title: 'Auto Expiry Alert', exp_cards_title: 'Expiry Bachao Action Cards', exp_form_title: 'Notun Batch o Expiry Add Korun',
+      exp_ocr_title: 'Back Camera Barcode o Expiry Scan', exp_cam_btn: 'Back Camera', exp_photo_btn: 'Chobi Tulun / Upload',
+      exp_lookup_btn: 'Khunjun', exp_purchase_lbl: 'Kena Tarikh', exp_expiry_lbl: 'Expiry Tarikh *', exp_save_btn: 'Batch Save o Track Korun',
+      ph_batch_barcode: 'Barcode (scan korun ba likhun)', ph_batch_name: 'Product Nam (jemon Parle-G)',
+      ph_batch_cat: 'Category', ph_batch_no: 'Batch No.', ph_batch_qty: 'Poriman (jemon 20)', ph_batch_cost: 'Kena Dam ₹', ph_batch_sell: 'Bikri Dam ₹', ph_batch_sup: 'Supplier Nam (optional)',
+      sup_title: 'Kacher Supplier o Paikari Offer Comparison', sup_subtitle: 'Kacher wholesaler khunjun ebong delivery + chhar er por asol dam compare korun.',
+      sup_loc_btn: 'Amar Location Use Korun', sup_seed_btn: 'Demo Suppliers Load Korun', sup_search_btn: 'Khunjun',
+      sup_voice_1: '🎙️ "Amar ashepashe kon kon supplier ache?"', sup_voice_2: '🎙️ "Amar kache teler dealer dekhao."', sup_voice_3: '🎙️ "10 packet teler upor shobcheye bhalo offer?"',
+      sup_empty_grid: 'Supplier dekhte "Demo Suppliers Load Korun" click korun ba khunjun.',
+      sup_cmp_title: 'Smart Offer o Bulk Purchase Comparison', sup_cmp_subtitle: 'Final Cost = (Qty × Rate) − Supplier Offer Discount + Delivery.', sup_cmp_btn: 'Compare Korun',
+      sup_cmp_empty: 'Thik tulona korte product ebong poriman din.',
+      ph_sup_q: 'Product ba Dealer (jemon Tel, Biscuit)', ph_sup_area: 'Elaka / Area', ph_sup_pin: 'PIN Code (jemon 110019)',
+      ph_cmp_prod: 'Product (jemon Cooking Oil 1L)', ph_cmp_qty: 'Poriman (jemon 10)', ph_cmp_budget: 'Max Budget ₹ (optional)',
+      voice_hint: 'Benglish, Bangla, Hindi, Hinglish ba English e bolun ba type korun',
+      input_placeholder: 'Type korun ba mic e bolun: "Aajke koto bikri hoyeche?", "Rahim 250 taka baki nilo"...',
+      chat_cleared: 'Chat clear kora hoyeche. Apni notun proshno korte ba bolte paren.',
+      khata_voice_prompt: 'Bolun, kar name koto taka baki likhte hobe?'
+    }
+  };
+  i18nDict.be_nglish = i18nDict.benglish;
+
+  const pageTitlesByLang = {
+    en: { dashboard: 'Dashboard', ledger: 'Hisab-Kitab Ledger', scanner: 'Smart Bill Scanner', khata: 'Voice Udhar & Khata', 'ai-hub': 'AI Intelligence Hub', 'expiry-rescue': 'Expiry Rescue', suppliers: 'Nearby Suppliers & Offer Comparison' },
+    hi: { dashboard: 'डैशबोर्ड', ledger: 'हिसाब-किताब खाता', scanner: 'स्मार्ट बिल स्कैनर', khata: 'बोलकर उधार व खाता', 'ai-hub': 'AI इंटेलिजेंस हब', 'expiry-rescue': 'एक्सपायरी बचाओ', suppliers: 'नज़दीकी सप्लायर व ऑफर तुलना' },
+    bn: { dashboard: 'ড্যাশবোর্ড', ledger: 'হিসাব-খাতা লেজার', scanner: 'স্মার্ট বিল স্ক্যানার', khata: 'ভয়েস বাকি ও খাতা', 'ai-hub': 'AI ইন্টেলিজেন্স হাব', 'expiry-rescue': 'এক্সপায়ারি বাঁচাও', suppliers: 'কাছের সাপ্লায়ার ও অফার তুলনা' },
+    hinglish: { dashboard: 'Dashboard', ledger: 'Hisab-Kitab Khata', scanner: 'Smart Bill Scanner', khata: 'Voice Udhar & Khata', 'ai-hub': 'AI Intelligence Hub', 'expiry-rescue': 'Expiry Rescue', suppliers: 'Nazdeeki Suppliers & Offers' },
+    benglish: { dashboard: 'Dashboard', ledger: 'Hisab-Khata Ledger', scanner: 'Smart Bill Scanner', khata: 'Voice Baki o Khata', 'ai-hub': 'AI Intelligence Hub', 'expiry-rescue': 'Expiry Bachao', suppliers: 'Kacher Supplier o Offer' }
+  };
+  let currentActiveView = 'ai-hub';
+
+  let isSidebarExpanded = localStorage.getItem('dq_sidebar') !== 'collapsed';
+  window.isMuted = false;
+  window.selectedSpeechLang = 'hi-IN';
+  window.currentAIMode = 'shop';
+  window.currentReplyMode = localStorage.getItem('dq_reply_mode') || 'text';
+  window.isRecording = false;
+  window.undoTimer = null;
+  let lastDetectedLang = (session && session.language) || 'hi';
+  let lastAIActionRecord = null;
+  let lossAlertRemaining = 180;
+  let totalUdharAmount = 48900;
+  let collectedTodayAmount = 6200;
+
+  // Toast helper
+  window.showShopToast = function(message, type = 'primary') {
+    const container = document.getElementById('shop-toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    const bgClass = type === 'success' ? 'bg-emerald-700 text-white' : type === 'warning' ? 'bg-secondary-container text-on-secondary' : 'bg-inverse-surface text-inverse-on-surface';
+    toast.className = `${bgClass} pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-[12px] font-semibold transition-all duration-300`;
+    toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">verified</span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3600);
+  };
+
+  function applySidebarState() {
+    const sidebar = document.getElementById('app-sidebar');
+    const contentWrapper = document.getElementById('content-wrapper');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const brandText = sidebar ? sidebar.querySelector('.brand-text') : null;
+    const storeCard = sidebar ? sidebar.querySelector('.sidebar-store-card') : null;
+    const navLabels = sidebar ? sidebar.querySelectorAll('.nav-label') : [];
+
+    if (window.innerWidth < 768) {
+      if (isSidebarExpanded) {
+        sidebar.classList.remove('-translate-x-full');
+        sidebar.classList.add('w-[260px]', 'translate-x-0');
+        backdrop?.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        sidebar.classList.remove('translate-x-0');
+        backdrop?.classList.add('hidden');
+      }
+      contentWrapper.style.marginLeft = '0px';
+      return;
+    }
+
+    backdrop?.classList.add('hidden');
+    sidebar?.classList.remove('-translate-x-full', 'translate-x-0');
+
+    if (isSidebarExpanded) {
+      sidebar.style.width = '260px';
+      contentWrapper.style.marginLeft = '260px';
+      if (brandText) brandText.style.display = 'flex';
+      if (storeCard) storeCard.style.display = 'block';
+      navLabels.forEach(el => el.style.display = 'flex');
+    } else {
+      sidebar.style.width = '72px';
+      contentWrapper.style.marginLeft = '72px';
+      if (brandText) brandText.style.display = 'none';
+      if (storeCard) storeCard.style.display = 'none';
+      navLabels.forEach(el => el.style.display = 'none');
+    }
+  }
+
+  window.toggleSidebar = function(force) {
+    isSidebarExpanded = typeof force === 'boolean' ? force : !isSidebarExpanded;
+    localStorage.setItem('dq_sidebar', isSidebarExpanded ? 'expanded' : 'collapsed');
+    applySidebarState();
+  };
+
+  window.navigateToView = function(viewId, pushHash = true) {
+    let normalized = (viewId || '').replace('#', '').replace('/', '');
+    if (normalized === '' || normalized === 'home') normalized = 'dashboard';
+    if (normalized === 'hisab-kitab') normalized = 'ledger';
+    if (normalized === 'smart-scanner') normalized = 'scanner';
+    if (normalized === 'voice-udhar') normalized = 'khata';
+    if (normalized === 'ai-intelligence') normalized = 'ai-hub';
+
+    document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+    const targetSection = document.getElementById(`view-${normalized}`);
+    if (targetSection) {
+      targetSection.classList.remove('hidden');
+    } else {
+      document.getElementById('view-dashboard')?.classList.remove('hidden');
+      normalized = 'dashboard';
+    }
+    if (normalized === 'expiry-rescue' && window.loadExpiryRescueDashboard) window.loadExpiryRescueDashboard();
+    if (normalized !== 'expiry-rescue' && window.stopExpiryCameraScanner) window.stopExpiryCameraScanner();
+    if (normalized === 'suppliers' && window.loadSuppliersAndCompare) window.loadSuppliersAndCompare();
+
+    document.querySelectorAll('#sidebar-nav .nav-item').forEach(el => {
+      const path = el.getAttribute('data-path');
+      const active = path === normalized;
+      el.setAttribute('data-active', active ? 'true' : 'false');
+      el.className = active
+        ? 'nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-on-primary shadow-sm'
+        : 'nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface';
+    });
+
+    currentActiveView = normalized;
+    const titleEl = document.getElementById('header-page-title');
+    const curUiLang = localStorage.getItem('dq_lang') || 'en';
+    const langTitles = pageTitlesByLang[curUiLang] || pageTitlesByLang.en;
+    if (titleEl) titleEl.textContent = langTitles[normalized] || 'DukaanIQ';
+
+    if (pushHash && window.location.hash !== `#${normalized}`) {
+      window.location.hash = `#${normalized}`;
+    }
+    if (window.innerWidth < 768) window.toggleSidebar(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.openShopSettingsModal = function() {
+    window.showShopToast(`Shop: ${shopName} • Owner: ${ownerName} • Language: ${localStorage.getItem('dq_lang') || 'en'}`, 'primary');
+  };
+
+  window.setLanguage = function(lang) {
+    if (lang === 'be_nglish') lang = 'benglish';
+    localStorage.setItem('dq_lang', lang);
+    lastDetectedLang = lang;
+    document.querySelectorAll('#lang-switch-toolbar .lang-btn').forEach(b => {
+      const bLang = b.getAttribute('data-lang');
+      const active = bLang === lang;
+      b.setAttribute('data-active', active ? 'true' : 'false');
+      b.className = active
+        ? 'lang-btn px-2 py-1 rounded-md text-[11px] font-bold bg-surface-container-lowest text-primary shadow-sm'
+        : 'lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface';
+    });
+    const dict = i18nDict[lang] || i18nDict.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.placeholder = dict[key];
+    });
+    const titleEl = document.getElementById('header-page-title');
+    const langTitles = pageTitlesByLang[lang] || pageTitlesByLang.en;
+    if (titleEl) titleEl.textContent = langTitles[currentActiveView] || 'DukaanIQ';
+    const firstOwner = ownerName.split(' ')[0];
+    if (greetEl) {
+      const greetings = {
+        en: `Hello ${firstOwner}!`,
+        hi: `नमस्ते ${firstOwner} जी!`,
+        bn: `নমস্কার ${firstOwner}!`,
+        hinglish: `Namaste ${firstOwner} Ji!`,
+        benglish: `Nomoshkar ${firstOwner} Da!`
+      };
+      greetEl.textContent = greetings[lang] || greetings.en;
+    }
+    const hintEl = document.getElementById('live-voice-state-hint');
+    if (hintEl && dict.voice_hint) hintEl.textContent = dict.voice_hint;
+    const chatInput = document.getElementById('main-chat-input');
+    if (chatInput && dict.input_placeholder) chatInput.placeholder = dict.input_placeholder;
+    const speechMap = { en: 'en-IN', hi: 'hi-IN', hinglish: 'hinglish', bn: 'bn-IN', benglish: 'benglish' };
+    window.setSpeechLang(speechMap[lang] || 'hi-IN', false);
+    if (window.loadExpiryRescueDashboard && !document.getElementById('view-expiry-rescue')?.classList.contains('hidden')) {
+      window.loadExpiryRescueDashboard();
+    }
+    if (window.loadSuppliersAndCompare && !document.getElementById('view-suppliers')?.classList.contains('hidden')) {
+      window.loadSuppliersAndCompare();
+    }
+  };
+
+  window.setSpeechLang = function(langCode, syncUiLang = false) {
+    window.selectedSpeechLang = langCode;
+    document.querySelectorAll('.ai-lang-pill').forEach(btn => {
+      const btnCode = btn.getAttribute('data-speech-lang');
+      const active = btnCode === langCode;
+      btn.setAttribute('data-active', active ? 'true' : 'false');
+      btn.className = active
+        ? 'ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-on-primary shadow-sm'
+        : 'ai-lang-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high';
+    });
+    if (syncUiLang) {
+      const uiMap = { 'hi-IN': 'hi', 'bn-IN': 'bn', 'en-IN': 'en', hinglish: 'hinglish', benglish: 'benglish' };
+      const mapped = uiMap[langCode];
+      if (mapped && localStorage.getItem('dq_lang') !== mapped) {
+        window.setLanguage(mapped);
+      }
+    }
+  };
+
+  let cachedVoices = [];
+  function refreshSpeechVoices() {
+    if ('speechSynthesis' in window && window.speechSynthesis.getVoices) {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+  }
+  if ('speechSynthesis' in window) {
+    refreshSpeechVoices();
+    window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+  }
+
+  function prepareTextForSpeech(rawText, uiLang) {
+    let txt = String(rawText || '');
+    // Strip visual emojis & symbols that screen readers/TTS misread
+    txt = txt.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ');
+    txt = txt.replace(/[→•*#_`~|]/g, ' ');
+    // Pronounce rupee currency naturally in target language
+    const curWord = uiLang === 'bn' ? ' টাকা' : uiLang === 'benglish' ? ' taka' : uiLang === 'hi' ? ' रुपये' : uiLang === 'hinglish' ? ' rupaye' : ' rupees';
+    txt = txt.replace(/₹\s*([0-9,]+(?:\.[0-9]+)?)/g, (_, num) => num.replace(/,/g, '') + curWord);
+    txt = txt.replace(/\bUPI\b/gi, 'U P I').replace(/\bDukaanIQ\b/gi, 'Dukaan I Q');
+    return txt.replace(/\s+/g, ' ').trim();
+  }
+
+  function resolveTtsLocale(text, selectedSpeech) {
+    if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+    if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN';
+    // Hinglish / Benglish / English in Latin script sound far clearer in en-IN than Devanagari/Bengali engines
+    if (selectedSpeech === 'hi-IN' || selectedSpeech === 'bn-IN') {
+      return selectedSpeech;
+    }
+    return 'en-IN';
+  }
+
+  window.readAloudText = function(text, forceSpeak = false) {
+    if (window.isMuted || !text) return;
+    if (!forceSpeak && window.currentReplyMode === 'text') return;
+    const uiLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'en';
+    const cleanText = prepareTextForSpeech(text, uiLang);
+    if (!cleanText || !('speechSynthesis' in window)) return;
+
+    refreshSpeechVoices();
+    window.speechSynthesis.cancel();
+    const targetLang = resolveTtsLocale(cleanText, window.selectedSpeechLang);
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = targetLang;
+    utter.rate = (uiLang === 'hinglish' || uiLang === 'benglish') ? 0.92 : 0.95;
+    utter.pitch = 1.0;
+
+    const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []);
+    if (voices.length) {
+      const langPrefix = targetLang.split('-')[0].toLowerCase();
+      const preferred =
+        voices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase() && /google|microsoft|natural|neural|online/i.test(v.name)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-in')) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (preferred) utter.voice = preferred;
+    }
+    window.speechSynthesis.speak(utter);
+  };
+
+  window.readDashboardAloud = function() {
+    const lang = localStorage.getItem('dq_lang') || 'en';
+    const lines = {
+      en: "Today's total sales are ₹14,850 with a net profit of ₹3,420 across 42 bills.",
+      hi: "आज की कुल बिक्री ₹14,850 है और शुद्ध मुनाफा ₹3,420 है, कुल 42 बिल बने हैं।",
+      bn: "আজকের মোট বিক্রি ₹14,850 এবং মোট লাভ ₹3,420, মোট 42টি বিল সম্পন্ন হয়েছে।",
+      hinglish: "Aaj ki total bikri ₹14,850 hai aur net profit ₹3,420 hua hai, 42 bills settle huye.",
+      benglish: "Aajker mot bikri ₹14,850 ebong mot lav ₹3,420, 42 ta bill complete hoyeche."
+    };
+    window.readAloudText(lines[lang] || lines.en, true);
+  };
+
+  window.speakText = function(btn, lang) {
+    const card = btn ? btn.closest('.bg-\\[\\#EFF6FF\\]') : null;
+    const text = card && card.querySelector('p') ? card.querySelector('p').textContent : '';
+    if (!text) return;
+    window.selectedSpeechLang = lang === 'bn' ? 'bn-IN' : (lang === 'en' ? 'en-IN' : 'hi-IN');
+    window.readAloudText(text, true);
+  };
+
+  window.toggleMuteSpeaker = function() {
+    window.isMuted = !window.isMuted;
+    const btn = document.getElementById('ai-mute-toggle-btn');
+    if (btn) {
+      btn.innerHTML = window.isMuted
+        ? '<span class="material-symbols-outlined text-[20px] text-error">volume_off</span>'
+        : '<span class="material-symbols-outlined text-[20px]">volume_up</span>';
+    }
+    if (window.isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  };
+
+  function playSoundboxBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [660, 880].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.08, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.19);
+      });
+    } catch (_) {}
+  }
+
+  window.triggerSoundboxChime = async function() {
+    const lang = localStorage.getItem('dq_lang') || 'en';
+    let upiRupees = 0;
+    try {
+      const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+      const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+      if (sess && sess.token) {
+        const res = await fetch((cfg.API_BASE_URL || '') + '/api/v1/dashboard/summary', {
+          headers: { Authorization: 'Bearer ' + sess.token }
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json && json.data) {
+          upiRupees = Math.round(Number(json.data.upi_today_paise || 0) / 100);
+        }
+      }
+    } catch (_) {
+      upiRupees = 0;
+    }
+
+    playSoundboxBeep();
+    if (upiRupees > 0) {
+      const paidSpeech = {
+        en: `DukaanIQ Soundbox. Today's UPI collection is ₹${upiRupees}.`,
+        hi: `दुकानIQ साउंडबॉक्स। आज UPI पर कुल ₹${upiRupees} प्राप्त हुए हैं।`,
+        bn: `দোকানIQ সাউন্ডবক্স। আজ UPI-তে মোট ₹${upiRupees} জমা হয়েছে।`,
+        hinglish: `DukaanIQ Soundbox. Aaj UPI par total ₹${upiRupees} mile hain.`,
+        benglish: `DukaanIQ Soundbox. Aajke UPI te total ₹${upiRupees} pawa geche.`
+      };
+      const paidToast = {
+        en: `🔔 Soundbox Active: ₹${upiRupees} received via UPI today`,
+        hi: `🔔 साउंडबॉक्स चालू: आज UPI से ₹${upiRupees} प्राप्त हुए`,
+        bn: `🔔 সাউন্ডবক্স চালু: আজ UPI-তে ₹${upiRupees} পাওয়া গেছে`,
+        hinglish: `🔔 Soundbox: Aaj UPI se ₹${upiRupees} aaye hain`,
+        benglish: `🔔 Soundbox: Aajke UPI te ₹${upiRupees} esheche`
+      };
+      window.readAloudText(paidSpeech[lang] || paidSpeech.en, true);
+      window.showShopToast(paidToast[lang] || paidToast.en, 'success');
+    } else {
+      const zeroSpeech = {
+        en: 'DukaanIQ Soundbox is active. No UPI payment received yet today.',
+        hi: 'दुकानIQ साउंडबॉक्स चालू है। आज अभी तक कोई UPI भुगतान नहीं आया है।',
+        bn: 'দোকানIQ সাউন্ডবক্স চালু আছে। আজ এখনও কোনো UPI পেমেন্ট আসেনি।',
+        hinglish: 'DukaanIQ Soundbox chalu hai. Aaj abhi tak koi UPI payment nahi aaya hai.',
+        benglish: 'DukaanIQ Soundbox chalu ache. Aajke ekhono kono UPI payment asheni.'
+      };
+      const zeroToast = {
+        en: '🔔 Soundbox Active — ₹0 UPI received today (No UPI transactions yet)',
+        hi: '🔔 साउंडबॉक्स चालू — आज अभी ₹0 UPI (कोई UPI लेन-देन नहीं)',
+        bn: '🔔 সাউন্ডবক্স চালু — আজ ₹0 UPI (এখনও কোনো লেনদেন হয়নি)',
+        hinglish: '🔔 Soundbox Active — Aaj ₹0 UPI (Abhi koi UPI transaction nahi)',
+        benglish: '🔔 Soundbox Active — Aajke ₹0 UPI (Ekhono kono UPI hoyni)'
+      };
+      window.readAloudText(zeroSpeech[lang] || zeroSpeech.en, true);
+      window.showShopToast(zeroToast[lang] || zeroToast.en, 'primary');
+    }
+  };
+
+  window.setAIMode = function(mode) {
+    window.currentAIMode = mode === 'app' ? 'help' : mode;
+    document.querySelectorAll('#ai-mode-chips button').forEach(btn => {
+      const active = btn.getAttribute('data-mode') === mode;
+      btn.setAttribute('data-active', active ? 'true' : 'false');
+      btn.className = active
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-on-primary shadow-sm'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high';
+    });
+  };
+
+  function syncReplyModeUI() {
+    document.querySelectorAll('#ai-reply-mode-chips button').forEach(b => {
+      const active = b.getAttribute('data-reply') === window.currentReplyMode;
+      b.setAttribute('data-active', active ? 'true' : 'false');
+      b.className = active
+        ? 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-primary text-on-primary shadow-sm'
+        : 'px-2 py-0.5 rounded-md text-[11px] font-medium bg-surface-container text-on-surface hover:bg-surface-container-high';
+    });
+  }
+
+  window.setReplyMode = function(mode) {
+    window.currentReplyMode = mode;
+    localStorage.setItem('dq_reply_mode', mode);
+    syncReplyModeUI();
+  };
+
+  // -------------------- DASHBOARD ACTIONS --------------------
+  let lossCountRemaining = 2;
+  window.fixLossItem = function(btn, itemName, newPrice, savedAmt) {
+    btn.disabled = true;
+    btn.textContent = `✓ Fixed (${newPrice})`;
+    btn.className = 'mt-1 w-full py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] shadow-sm';
+    lossAlertRemaining = Math.max(0, lossAlertRemaining - savedAmt);
+    lossCountRemaining = Math.max(0, lossCountRemaining - 1);
+    const kpi = document.getElementById('kpi-loss-alert');
+    if (kpi) kpi.textContent = lossAlertRemaining === 0 ? '₹0' : `-₹${lossAlertRemaining}`;
+    const cntEl = document.getElementById('kpi-loss-count');
+    if (cntEl) {
+      cntEl.textContent = lossCountRemaining === 0
+        ? 'All pricing fixed ✓'
+        : `${lossCountRemaining} item${lossCountRemaining === 1 ? '' : 's'} below wholesale`;
+    }
+    window.showShopToast(`${itemName} selling price updated to ${newPrice}. Profit restored!`, 'success');
+  };
+
+  window.openFixModal = function() {
+    window.showShopToast('AI Price Optimizer ready: tap "1-Tap Fix" on any loss-making SKU below.', 'primary');
+  };
+
+  window.reorderToDealer = async function(itemsSummary, estAmount) {
+    const newReq = {
+      id: 'REQ-' + Math.floor(200 + Math.random() * 800),
+      shop: shopName,
+      phone: (session && session.mobile) || '9876543210',
+      address: (session && session.city) || 'New Delhi',
+      items: itemsSummary,
+      amount: estAmount,
+      terms: 'Voice / 1-Tap Reorder',
+      status: 'PENDING',
+      time: 'Just now'
+    };
+    try {
+      if (window.DukaanAPI && window.DukaanAPI.dealer) {
+        await window.DukaanAPI.dealer.createRequest(newReq);
+      }
+      window.showShopToast(`Restock request ${newReq.id} sent to Wholesaler (${itemsSummary})!`, 'success');
+    } catch (_) {
+      window.showShopToast(`Restock order drafted for ${itemsSummary}`, 'success');
+    }
+  };
+
+  // -------------------- LEDGER ACTIONS --------------------
+  function appendLedgerRow({ time, party, items, mode, type, amountStr, isCredit }) {
+    const tbody = document.querySelector('#view-ledger tbody');
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+    const badgeCls = isCredit ? 'bg-orange-100 text-secondary' : 'bg-green-100 text-[#16A34A]';
+    const amtCls = isCredit ? 'text-secondary' : 'text-[#16A34A]';
+    tr.innerHTML = `
+      <td class="py-2.5 px-3 text-on-surface-variant">${time}</td>
+      <td class="py-2.5 px-3 font-bold text-on-surface">${party}</td>
+      <td class="py-2.5 px-3 text-on-surface-variant">${items}</td>
+      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] ${badgeCls} font-bold">${mode}</span></td>
+      <td class="py-2.5 px-3 ${amtCls} font-semibold">${type}</td>
+      <td class="py-2.5 px-3 text-right font-extrabold ${amtCls}">${amountStr}</td>
+    `;
+    tbody.prepend(tr);
+    return tr;
+  }
+
+  window.filterLedgerRows = function(query) {
+    const q = (query || '').toLowerCase();
+    document.querySelectorAll('#view-ledger tbody tr').forEach(tr => {
+      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  };
+
+  window.promptAddLedgerEntry = function() {
+    const party = prompt('Customer / Vendor Name:', 'Suresh Kumar');
+    if (!party) return;
+    const items = prompt('Items / Description:', 'Atta 5kg, Oil 1L');
+    if (!items) return;
+    const amt = prompt('Amount in ₹:', '450');
+    if (!amt || isNaN(amt)) return;
+    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    appendLedgerRow({ time: nowTime, party, items, mode: 'Cash', type: 'Sale In', amountStr: `+₹${amt}`, isCredit: false });
+    window.showShopToast(`Ledger entry added: ${party} (+₹${amt})`, 'success');
+  };
+
+  window.exportLedgerCSV = function() {
+    const rows = [['Time', 'Customer/Vendor', 'Items', 'Mode', 'Type', 'Amount']];
+    document.querySelectorAll('#view-ledger tbody tr').forEach(tr => {
+      const cols = Array.from(tr.querySelectorAll('td')).map(td => `"${td.textContent.trim().replace(/"/g, '""')}"`);
+      if (cols.length) rows.push(cols);
+    });
+    const csv = rows.map(r => r.join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `DukaanIQ_Ledger_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    window.showShopToast('Daily Hisab-Kitab Ledger exported as CSV!', 'success');
+  };
+
+  // -------------------- SMART BILL SCANNER ACTIONS --------------------
+  function recalcScannerTotal() {
+    let grand = 0;
+    const rows = document.querySelectorAll('#view-scanner tbody tr');
+    rows.forEach(tr => {
+      const inputs = tr.querySelectorAll('input');
+      if (inputs.length >= 3) {
+        const qtyNum = parseFloat(inputs[1].value.replace(/[^0-9.]/g, '')) || 0;
+        const costNum = parseFloat(inputs[2].value.replace(/[^0-9.]/g, '')) || 0;
+        const rowTot = Math.round(qtyNum * costNum);
+        grand += rowTot;
+        const totCell = tr.querySelector('td:last-child');
+        if (totCell) totCell.textContent = `₹${rowTot.toLocaleString('en-IN')}`;
+      }
+    });
+    const totEl = document.getElementById('scanner-total-amount');
+    if (totEl) totEl.textContent = `₹${grand.toLocaleString('en-IN')}.00`;
+    const cntEl = document.getElementById('scanner-item-count');
+    if (cntEl) cntEl.textContent = `${rows.length} Items Extracted`;
+    return grand;
+  }
+
+  document.querySelectorAll('#view-scanner tbody input').forEach(inp => {
+    inp.addEventListener('input', recalcScannerTotal);
+  });
+
+  let activeScannedPurchaseId = null;
+
+  function renderScannedPurchase(purchase) {
+    if (!purchase) return;
+    activeScannedPurchaseId = purchase.id;
+    const lbl = document.getElementById('ocr-supplier-label');
+    if (lbl) lbl.innerHTML = `Supplier detected: <strong>${purchase.supplier_name || 'Wholesale Supplier'}</strong> (${purchase.status})`;
+    if (purchase.generated_bill_image_data_url) {
+      const img = document.getElementById('scanner-bill-preview');
+      const ph = document.getElementById('scanner-frame-placeholder');
+      if (img) {
+        img.src = purchase.generated_bill_image_data_url;
+        img.classList.remove('hidden');
+      }
+      if (ph) ph.classList.add('hidden');
+    }
+    const tbody = document.querySelector('#view-scanner tbody');
+    if (tbody && Array.isArray(purchase.lines) && purchase.lines.length) {
+      tbody.innerHTML = '';
+      purchase.lines.forEach(line => {
+        const costInr = (Number(line.cost_price_paise || 0) / 100).toFixed(2);
+        const sellInr = (Number(line.selling_price_paise || 0) / 100).toFixed(2);
+        const rowTotInr = Math.round(Number(line.line_total_paise || 0) / 100);
+        const reviewTag = line.needs_review ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Review</span>' : '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-2"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="${(line.brand_item_text || '').replace(/"/g, '&quot;')}">${reviewTag}</td>
+          <td class="py-2.5 px-2"><input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${line.qty} ${line.unit || 'pkt'}"></td>
+          <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹${costInr}"></td>
+          <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹${sellInr}"></td>
+          <td class="py-2.5 px-2 text-right font-bold text-on-surface">₹${rowTotInr.toLocaleString('en-IN')}</td>
+        `;
+        tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
+        tbody.appendChild(tr);
+      });
+    }
+    recalcScannerTotal();
+  }
+
+  window.generateAndScanAiBill = async function() {
+    document.getElementById('ocr-progress-box')?.classList.remove('hidden');
+    const lbl = document.getElementById('ocr-supplier-label');
+    if (lbl) lbl.innerHTML = 'Generating AI wholesale bill &amp; running Vision OCR...';
+    try {
+      const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+      const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+      const res = await fetch((cfg.API_BASE_URL || '') + '/api/v1/bills/generate-ai', {
+        method: 'POST',
+        headers: sess && sess.token ? { Authorization: 'Bearer ' + sess.token } : {}
+      });
+      const json = await res.json();
+      if (!res.ok || json.ok === false) throw new Error((json.error && json.error.message_en) || 'AI bill generation failed');
+      renderScannedPurchase(json.data);
+      window.showShopToast('✨ AI bill generated & scanned! Review items and tap Confirm & Stock All.', 'success');
+    } catch (err) {
+      window.showShopToast(err.message || 'Could not generate AI bill', 'warning');
+    }
+  };
+
+  window.simulateCaptureParchi = window.generateAndScanAiBill;
+
+  window.handleScannerFileUpload = async function(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    if (file.type && file.type.startsWith('image/')) {
+      const img = document.getElementById('scanner-bill-preview');
+      const ph = document.getElementById('scanner-frame-placeholder');
+      if (img) {
+        img.src = URL.createObjectURL(file);
+        img.classList.remove('hidden');
+      }
+      if (ph) ph.classList.add('hidden');
+    }
+    const lbl = document.getElementById('ocr-supplier-label');
+    if (lbl) lbl.innerHTML = `Scanning <strong>${file.name}</strong> with AI Vision OCR...`;
+    try {
+      const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+      const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch((cfg.API_BASE_URL || '') + '/api/v1/bills/scan', {
+        method: 'POST',
+        headers: sess && sess.token ? { Authorization: 'Bearer ' + sess.token } : {},
+        body: fd
+      });
+      const json = await res.json();
+      if (!res.ok || json.ok === false) throw new Error((json.error && json.error.message_en) || 'OCR scan failed');
+      renderScannedPurchase(json.data);
+      window.showShopToast(`Bill "${file.name}" scanned! ${json.data.lines.length} items extracted.`, 'success');
+    } catch (err) {
+      window.showShopToast(err.message || 'Scan failed', 'warning');
+    }
+  };
+
+  window.addScannerRow = function() {
+    const tbody = document.querySelector('#view-scanner tbody');
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="py-2.5 px-2"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Fortune Oil 1L"></td>
+      <td class="py-2.5 px-2"><input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="10 pkts"></td>
+      <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹136.00"></td>
+      <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹155.00"></td>
+      <td class="py-2.5 px-2 text-right font-bold text-on-surface">₹1,360</td>
+    `;
+    tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
+    tbody.appendChild(tr);
+    recalcScannerTotal();
+    window.showShopToast('Added editable invoice row', 'primary');
+  };
+
+  window.confirmStockScannedBill = async function() {
+    const total = recalcScannerTotal();
+    if (activeScannedPurchaseId) {
+      try {
+        const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+        const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+        await fetch((cfg.API_BASE_URL || '') + `/api/v1/purchases/${activeScannedPurchaseId}/confirm`, {
+          method: 'POST',
+          headers: sess && sess.token ? { Authorization: 'Bearer ' + sess.token } : {}
+        });
+        activeScannedPurchaseId = null;
+      } catch (_) {}
+    }
+    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    appendLedgerRow({
+      time: nowTime,
+      party: 'Shree Ganesh Wholesalers',
+      items: 'Scanned Parchis (Stock Added)',
+      mode: 'OCR Bill',
+      type: 'Stock Purchase',
+      amountStr: `-₹${total.toLocaleString('en-IN')}`,
+      isCredit: true
+    });
+    window.showShopToast(`✅ Items stocked & Ledger updated (-₹${total.toLocaleString('en-IN')})!`, 'success');
+    window.navigateToView('dashboard');
+  };
+
+  window.filterKhataStatus = function(mode, btn) {
+    document.querySelectorAll('.khata-filter-btn').forEach(b => {
+      b.className = 'khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer';
+    });
+    if (btn) btn.className = 'khata-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-bold text-[11px] shadow-sm cursor-pointer';
+    document.querySelectorAll('#khata-cards-grid > div').forEach(card => {
+      const tags = (card.getAttribute('data-khata-tags') || '').toLowerCase();
+      card.style.display = (mode === 'all' || tags.includes(mode)) ? '' : 'none';
+    });
+  };
+
+  // -------------------- KHATA ACTIONS --------------------
+  function updateKhataBadges() {
+    const tEl = document.getElementById('khata-total-badge');
+    const cEl = document.getElementById('khata-collected-badge');
+    if (tEl) tEl.textContent = `Total Udhar: ₹${totalUdharAmount.toLocaleString('en-IN')}`;
+    if (cEl) cEl.textContent = `Collected Today: ₹${collectedTodayAmount.toLocaleString('en-IN')}`;
+  }
+
+  function addKhataCustomerCard(name, area, phone, amount) {
+    const grid = document.getElementById('khata-cards-grid');
+    if (!grid) return null;
+    const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'CU';
+    const card = document.createElement('div');
+    card.className = 'bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3 hover:border-secondary transition-all';
+    card.innerHTML = `
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold flex items-center justify-center text-[14px]">${initials}</div>
+          <div>
+            <div class="font-bold text-on-surface text-[14px]">${name}</div>
+            <div class="text-[11px] text-on-surface-variant">${area} • +91 ${phone}</div>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 font-bold">Just Added</span>
+      </div>
+      <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
+        <span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+        <span class="khata-balance text-headline-sm font-extrabold text-secondary">₹${Number(amount).toLocaleString('en-IN')}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm" onclick="window.sendKhataWhatsApp('${phone}', '${name.replace(/'/g, '')}', ${amount})" type="button">
+          <span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+        </button>
+        <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px]" onclick="window.recordKhataPayBtn(this, '${name.replace(/'/g, '')}')" type="button">+ Pay</button>
+      </div>
+    `;
+    grid.prepend(card);
+    totalUdharAmount += Number(amount) || 0;
+    updateKhataBadges();
+    return card;
+  }
+
+  window.sendKhataWhatsApp = function(phone, name, amt) {
+    const msg = encodeURIComponent(`Namaste ${name}, your pending Udhar at ${shopName} is ₹${amt}. Please settle via UPI. Thank you!`);
+    window.open(`https://wa.me/91${phone}?text=${msg}`, '_blank');
+    window.showShopToast(`WhatsApp payment link opened for ${name}`, 'success');
+  };
+
+  window.recordKhataPayBtn = function(btn, name) {
+    const card = btn.closest('.rounded-2xl');
+    const balEl = card ? card.querySelector('.khata-balance') : null;
+    const payStr = prompt(`Enter payment received from ${name} (₹):`, '500');
+    if (!payStr || isNaN(payStr) || Number(payStr) <= 0) return;
+    const paid = Number(payStr);
+    if (balEl) {
+      const cur = parseFloat(balEl.textContent.replace(/[^0-9.]/g, '')) || 0;
+      const next = Math.max(0, cur - paid);
+      balEl.textContent = `₹${next.toLocaleString('en-IN')}`;
+    }
+    totalUdharAmount = Math.max(0, totalUdharAmount - paid);
+    collectedTodayAmount += paid;
+    updateKhataBadges();
+    window.showShopToast(`₹${paid} payment recorded from ${name}!`, 'success');
+  };
+
+  window.filterKhataCards = function(query) {
+    const q = (query || '').toLowerCase();
+    document.querySelectorAll('#khata-cards-grid > div').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  };
+
+  window.promptAddKhataCustomer = function() {
+    const name = prompt('Customer Full Name:', 'Suman Devi');
+    if (!name) return;
+    const phone = prompt('10-digit Mobile Number:', '9810011223') || '9810011223';
+    const amt = prompt('Opening Udhar Amount (₹):', '450') || '0';
+    addKhataCustomerCard(name, 'Local Colony', phone, Number(amt) || 0);
+    window.showShopToast(`Added ${name} to Voice Udhar & Khata!`, 'success');
+  };
+
+  window.recordVoiceKhata = function() {
+    const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'hi';
+    const dict = i18nDict[curLang] || i18nDict.hi;
+    window.readAloudText(dict.khata_voice_prompt || 'Boliye, kisko kitna udhar likhna hai?', true);
+    const entry = prompt('🎙️ Speak or type Udhar entry (e.g., "Rahul 250" or "Rahim ko 250 rupaye udhar"):', 'Rahul ko 250 rupaye udhar');
+    if (!entry) return;
+    const amtMatch = entry.match(/\d+/);
+    const amt = amtMatch ? Number(amtMatch[0]) : 250;
+    const custName = entry.split(/\s+/)[0] || 'Customer';
+    addKhataCustomerCard(custName, 'Voice Khata Entry', '9800000000', amt);
+    window.showShopToast(`✅ Voice Udhar recorded: ${custName} (₹${amt})`, 'success');
+  };
+
+  // -------------------- AI CHAT & 5-LANGUAGE DETECTOR --------------------
+  const langDisplayConfig = {
+    en: { badge: 'EN', name: 'English', synthLang: 'en-IN' },
+    hi: { badge: 'हिं', name: 'हिन्दी', synthLang: 'hi-IN' },
+    bn: { badge: 'বাং', name: 'বাংলা', synthLang: 'bn-IN' },
+    hinglish: { badge: 'Hinglish', name: 'Hinglish', synthLang: 'hi-IN' },
+    benglish: { badge: 'Benglish', name: 'Benglish', synthLang: 'bn-IN' }
+  };
+
+  function detectLanguage(text) {
+    if (!text || !text.trim()) return lastDetectedLang || 'hi';
+    const trimmed = text.trim();
+    if (/[\u0900-\u097F]/.test(trimmed)) return 'hi';
+    if (/[\u0980-\u09FF]/.test(trimmed)) return 'bn';
+
+    const lower = trimmed.toLowerCase();
+    const words = lower.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const hinglishMarkers = ['kya', 'kitna', 'hai', 'hain', 'kar', 'karo', 'diye', 'liye', 'bika', 'bikri', 'rupaye', 'maal', 'kaise', 'mera', 'aap', 'nahi', 'nahin', 'udhar', 'jama', 'ko', 'aur', 'khata', 'btao', 'batao', 'kitne', 'aaj', 'dekho', 'chawal', 'paisa', 'paise', 'likho'];
+    const benglishMarkers = ['koto', 'ache', 'achhe', 'ki', 'koro', 'hoyeche', 'holo', 'nilo', 'dilo', 'taka', 'ami', 'tumi', 'bikri', 'dhar', 'kemon', 'kothay', 'bolo', 'korbo', 'pathan', 'aajke', 'baki', 'khata', 'chaler', 'cheni', 'dekhun'];
+    const englishMarkers = ['show', 'how', 'what', 'when', 'help', 'sales', 'stock', 'please', 'the', 'is', 'are', 'can', 'tell', 'me', 'profit', 'due', 'scan', 'bill', 'receipt', 'customer', 'today', 'credit', 'record', 'inventory'];
+
+    let hScore = 0, bScore = 0, eScore = 0;
+    words.forEach(w => {
+      if (hinglishMarkers.includes(w)) hScore++;
+      if (benglishMarkers.includes(w)) bScore++;
+      if (englishMarkers.includes(w)) eScore++;
+    });
+
+    if (hScore > bScore && hScore >= eScore) return 'hinglish';
+    if (bScore > hScore && bScore >= eScore) return 'benglish';
+    if (eScore > 0) return 'en';
+    return lastDetectedLang || 'hinglish';
+  }
+
+  window.toggleVoiceInput = function() {
+    const micRing = document.getElementById('mic-soundwave-ring');
+    const bars = document.getElementById('live-audio-bars');
+    const hint = document.getElementById('live-voice-state-hint');
+    const input = document.getElementById('main-chat-input');
+    const micBtn = document.getElementById('big-mic-button');
+
+    function stopListening() {
+      window.isRecording = false;
+      micRing?.classList.add('hidden');
+      bars?.classList.add('hidden');
+      bars?.classList.remove('flex');
+      if (hint) hint.textContent = 'Speak Hindi, Bengali or English / बोलकर या टाइप करके पूछें';
+      if (micBtn) micBtn.classList.remove('ring-4', 'ring-secondary-container/50');
+    }
+
+    if (!window.isRecording) {
+      window.isRecording = true;
+      micRing?.classList.remove('hidden');
+      bars?.classList.remove('hidden');
+      bars?.classList.add('flex');
+      if (hint) hint.textContent = 'Listening... बोलें (e.g. Aaj kitna bika?)';
+      if (micBtn) micBtn.classList.add('ring-4', 'ring-secondary-container/50');
+
+      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recog = new Speech();
+        const srMap = { 'hi-IN': 'hi-IN', 'bn-IN': 'bn-IN', 'en-IN': 'en-IN', hinglish: 'hi-IN', benglish: 'bn-IN', auto: 'hi-IN' };
+        recog.lang = srMap[window.selectedSpeechLang] || 'hi-IN';
+        recog.onresult = function(ev) {
+          if (input) input.value = ev.results[0][0].transcript;
+          stopListening();
+        };
+        recog.onerror = function() { fallbackSimulateVoice(); };
+        recog.start();
+      } else {
+        fallbackSimulateVoice();
+      }
+    } else {
+      stopListening();
+    }
+
+    function fallbackSimulateVoice() {
+      setTimeout(() => {
+        const sampleQueries = ['Aaj kitna bika aur kitna profit hua?', 'Rahul ne 250 rupaye udhar liye', 'Low stock items batao'];
+        if (input) input.value = sampleQueries[Math.floor(Math.random() * sampleQueries.length)];
+        stopListening();
+      }, 1500);
+    }
+  };
+
+  window.sendPreset = function(text) {
+    const input = document.getElementById('main-chat-input');
+    if (input) {
+      input.value = text;
+      window.sendMainMessage();
+    }
+  };
+
+  window.sendMainMessage = async function() {
+    const input = document.getElementById('main-chat-input');
+    const text = input ? input.value.trim() : '';
+    if (!text) return;
+    input.value = '';
+
+    const detectedLang = detectLanguage(text);
+    lastDetectedLang = detectedLang;
+    const langInfo = langDisplayConfig[detectedLang] || langDisplayConfig.hi;
+
+    const hint = document.getElementById('live-voice-state-hint');
+    if (hint) hint.innerHTML = `🎙️ Replying in <strong>${langInfo.name}</strong> • Auto-detected`;
+
+    const container = document.getElementById('chat-stream-container');
+    const typing = document.getElementById('ai-typing-indicator');
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    const userMsg = document.createElement('div');
+    userMsg.className = 'flex justify-end';
+    userMsg.innerHTML = `<div class="bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl rounded-tr-none p-3.5 max-w-[85%] shadow-sm text-on-surface"><div class="flex items-center justify-between gap-3 mb-1"><span class="text-[10px] text-on-surface-variant font-medium">You (${escHtml(ownerName.split(' ')[0])} Ji)</span><span class="text-[10px] text-secondary font-semibold">${escHtml(langInfo.name)} • Just now</span></div><p class="text-body-md font-semibold text-on-surface">${escHtml(text)}</p></div>`;
+    container.insertBefore(userMsg, typing);
+    container.scrollTop = container.scrollHeight;
+
+    typing.classList.remove('hidden');
+    typing.classList.add('flex');
+    container.scrollTop = container.scrollHeight;
+
+    // Try live backend API first if available
+    let apiRes = null;
+    if (window.DukaanAPI && window.DukaanAPI.ai) {
+      try {
+        apiRes = await window.DukaanAPI.ai.chat({
+          message: text,
+          language_hint: detectedLang,
+          mode: window.currentAIMode || 'auto',
+          source: 'typed',
+          reply_mode: window.currentReplyMode || 'text'
+        });
+      } catch (_) {
+        apiRes = null;
+      }
+    }
+
+    setTimeout(() => {
+      typing.classList.add('hidden');
+      typing.classList.remove('flex');
+
+      let replyHtml = '';
+      let speechText = '';
+      let sourceLabel = 'From your shop data';
+      const lower = text.toLowerCase();
+
+      if (apiRes && apiRes.reply_text) {
+        speechText = apiRes.reply_text;
+        sourceLabel = apiRes.source_label || sourceLabel;
+        const routeBtn = apiRes.route
+          ? `<div class="mt-2"><button type="button" onclick="window.navigateToView('${apiRes.route}')" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-bold text-[12px] shadow-sm cursor-pointer">Open ${apiRes.route === 'expiry-rescue' ? 'Expiry Rescue / एक्सपायरी बचाओ' : 'Suppliers & Offer Compare'} →</button></div>`
+          : '';
+        let confirmCard = '';
+        if (apiRes.mode === 'pending_confirmation' && apiRes.pending_action) {
+          const pa = apiRes.pending_action;
+          const payload = pa.payload || pa.intent || {};
+          const rawCustLabel = payload.customer_name || (payload.resolved_items && payload.resolved_items[0] && payload.resolved_items[0].product_name) || (payload.items && payload.items[0] && payload.items[0].product_name) || payload.product_name || 'Shop Entry';
+          const custLabel = String(rawCustLabel).replace(/['"<>]/g, '');
+          const amtNum = payload.amount_paise ? Math.round(Number(payload.amount_paise) / 100) : 0;
+          const actionLabel = String(payload.intent || pa.action_type || apiRes.intent || 'Action').replace(/['"<>]/g, '');
+          const amtBadge = amtNum > 0 ? `₹${amtNum}` : actionLabel;
+          sourceLabel = 'Action Pending';
+          confirmCard = `<div class="mt-2.5 p-3 rounded-xl bg-surface-container-lowest border border-surface-container flex flex-col gap-2 shadow-sm"><div class="flex items-center justify-between"><span class="font-bold text-on-surface flex items-center gap-1 text-[14px]"><span class="material-symbols-outlined text-secondary text-[18px]">person</span> ${custLabel}</span><span class="font-extrabold text-secondary text-[15px]">${amtBadge}</span></div><div class="pt-2 border-t border-surface-container flex items-center justify-between gap-2"><div class="flex items-center gap-2"><button type="button" onclick="window.confirmPendingBackendAction(this, '${pa.id}', '${custLabel}', ${amtNum})" class="px-3 py-1 rounded-md bg-[#16A34A] text-white font-bold text-[12px] flex items-center gap-1 shadow-sm hover:opacity-90 active:scale-95 cursor-pointer"><span class="material-symbols-outlined text-[16px]">check</span> Confirm</button><button type="button" onclick="window.cancelPendingBackendAction(this, '${pa.id}')" class="px-3 py-1 rounded-md bg-surface-container text-on-surface hover:bg-surface-container-high font-semibold text-[12px] flex items-center gap-1 cursor-pointer"><span class="material-symbols-outlined text-[16px]">close</span> Cancel</button></div><span class="text-[10px] text-on-surface-variant">Tap Confirm to save</span></div></div>`;
+        }
+        replyHtml = `<p class="text-body-md font-medium">${escHtml(apiRes.reply_text)}</p>${confirmCard}${routeBtn}`;
+      } else if ((lower.includes('udhar') || lower.includes('baki') || lower.includes('dhar') || text.includes('বাকি')) && /\d+/.test(text)) {
+        const amt = (text.match(/\d+/) || ['250'])[0];
+        const cust = text.includes('রহিম') || lower.includes('rahim') ? 'Rahim Khan' : 'Rahul';
+        const promptMap = {
+          bn: `${cust}-এর নামে ₹${amt} টাকার বাকি তৈরি করা হয়েছে, কনফার্ম করবেন?`,
+          benglish: `${cust}-er name ₹${amt} taka udhar entry toiri kora hoyeche, confirm korben?`,
+          hi: `${cust} के खाते में ₹${amt} की उधारी प्रविष्टि तैयार है, क्या पुष्टि करें?`,
+          hinglish: `${cust} ke account me ₹${amt} udhar entry ready hai, kya confirm karein?`,
+          en: `Drafted udhar entry of ₹${amt} for ${cust}. Confirm to record?`
+        };
+        speechText = promptMap[detectedLang] || promptMap.hi;
+        sourceLabel = 'Action Pending';
+        replyHtml = `<p class="text-body-md text-on-surface mb-2 font-medium">${speechText}</p><div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container flex flex-col gap-2 shadow-sm"><div class="flex items-center justify-between"><span class="font-bold text-on-surface flex items-center gap-1 text-[14px]"><span class="material-symbols-outlined text-secondary text-[18px]">person</span> ${cust}</span><span class="font-extrabold text-secondary text-[16px]">₹${amt} Udhar</span></div><div class="mt-1 pt-2 border-t border-surface-container flex items-center justify-between gap-2"><div class="flex items-center gap-2"><button type="button" onclick="window.confirmAIAction(this, '${cust}', ${amt})" class="px-3 py-1 rounded-md bg-[#16A34A] text-on-primary font-bold text-[12px] flex items-center gap-1 shadow-sm hover:opacity-90 active:scale-95 transition-all"><span class="material-symbols-outlined text-[16px]">check</span> Confirm</button><button type="button" onclick="window.cancelAIAction(this)" class="px-3 py-1 rounded-md bg-surface-container text-on-surface hover:bg-surface-container-high font-semibold text-[12px] flex items-center gap-1 transition-all"><span class="material-symbols-outlined text-[16px]">close</span> Cancel</button></div><span class="text-[10px] text-on-surface-variant">Undo window: 10s</span></div></div>`;
+      } else if (lower.includes('bika') || lower.includes('bikri') || lower.includes('sale') || text.includes('बिक्री') || text.includes('বিক্রি') || text.includes('बिका')) {
+        const salesMap = {
+          hi: 'आज दोपहर तक कुल ₹14,850 की बिक्री और ₹3,420 का शुद्ध मुनाफा हुआ है (42 ग्राहक)।',
+          bn: 'আজকের মোট বিক্রি ₹১৪,৮৫০ এবং মোট লাভ ₹৩,৪২০ (৪২টি বিল সম্পন্ন)।',
+          benglish: 'Aajke total bikri hoyeche ₹14,850 ebong lav ₹3,420 (42 ta bills complete).',
+          hinglish: 'Aaj subah se total ₹14,850 ki sale hui hai aur ₹3,420 ka profit bana hai (42 customer bills settled).',
+          en: "Today's total sales stand at ₹14,850 with a net profit of ₹3,420 across 42 transactions."
+        };
+        speechText = salesMap[detectedLang] || salesMap.en;
+        replyHtml = `<p class="text-body-md font-medium">${speechText}</p><div class="mt-2 p-2 rounded-lg bg-surface-container-lowest text-[12px] flex justify-between font-bold"><span>Sales: ₹14,850</span><span class="text-[#16A34A]">Profit: ₹3,420</span></div>`;
+      } else if (lower.includes('stock') || text.includes('माल') || text.includes('कम')) {
+        speechText = '4 items are below minimum stock: Toor Dal (3.2 kg), Madhur Sugar (2 pkts), Fortune Oil (14 pouches), Aashirvaad Atta (6 bags).';
+        replyHtml = `<p class="text-body-md font-medium">⚠️ 4 items need restock:</p><ul class="mt-1 text-[13px] list-disc list-inside space-y-1 text-on-surface font-medium"><li>Toor Dal: 3.2 kg left</li><li>Madhur Sugar: 2 bags left</li><li>Fortune Oil: 14 pouches left</li><li>Aashirvaad Atta: 6 bags left</li></ul><button type="button" onclick="window.reorderToDealer('4 Low Stock Items Bundle', '₹18,450')" class="mt-3 w-full py-2 rounded-lg bg-primary text-on-primary font-bold text-[12px] flex items-center justify-center gap-1.5 shadow-sm">Send 1-Tap Reorder to Dealer</button>`;
+      } else if (lower.includes('udhar') || lower.includes('what') || lower.includes('kaise') || lower.includes('scan')) {
+        sourceLabel = 'From app guide';
+        speechText = lower.includes('scan')
+          ? "Open 'Smart Bill Scanner' from the sidebar, align your wholesale parchi in the green frame or upload an image, and tap Confirm & Stock All."
+          : "Udhar Khata is DukaanIQ's digital credit ledger. Record customer dues by voice or text and send WhatsApp UPI payment reminders.";
+        replyHtml = `<p class="text-body-md font-medium">${speechText}</p>`;
+      } else {
+        speechText = {
+          bn: 'আপনার প্রশ্ন বুঝতে পেরেছি। DukaanIQ আপনার দোকানের হিসাব ও স্টকের তথ্য নিরাপদে আপডেট করছে।',
+          benglish: 'Apnar prosno bujhte perechi. DukaanIQ dokaner shob hisab update rakhche.',
+          hi: 'जी, आपकी बात समझ ली गई है और खाता बही में रिकॉर्ड सुरक्षित है।',
+          hinglish: 'Aapki query process ho gayi hai. DukaanIQ shop data sync kar raha hai.',
+          en: 'Query processed successfully. DukaanIQ is managing your shop ledger and inventory in real time.'
+        }[detectedLang];
+        replyHtml = `<p class="text-body-md font-medium">${speechText}</p>`;
+      }
+
+      const botMsg = document.createElement('div');
+      botMsg.className = 'flex items-start gap-2 max-w-[92%]';
+      botMsg.innerHTML = `<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px] shadow-sm"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm flex-1"><div class="flex items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5"><span class="font-label-sm text-[11px] text-primary font-bold">AI Assistant</span><span class="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed">${sourceLabel}</span><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20">${langInfo.badge}</span></div><div class="flex items-center gap-1"><button type="button" onclick="window.readAloudText('${speechText.replace(/'/g, "\\'")}', true)" class="text-primary hover:opacity-80 p-0.5" title="Listen"><span class="material-symbols-outlined text-[16px]">volume_up</span></button><span class="text-[10px] text-on-surface-variant font-medium">Just now</span></div></div>${replyHtml}</div>`;
+
+      container.insertBefore(botMsg, typing);
+      container.scrollTop = container.scrollHeight;
+      window.selectedSpeechLang = langInfo.synthLang;
+      window.readAloudText(speechText, false);
+    }, 350);
+  };
+
+  window.confirmAIAction = function(btn, cust, amt) {
+    const card = btn.closest('.border-t');
+    if (card) {
+      card.innerHTML = `<div class="flex items-center gap-1.5 text-[#16A34A] font-bold text-[13px]"><span class="material-symbols-outlined text-[18px]">check_circle</span> Entry Confirmed &amp; Saved to Khata!</div>`;
+    }
+    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const ledgerRow = appendLedgerRow({ time: nowTime, party: cust, items: 'Voice/AI Udhar Entry', mode: 'Udhar Khata', type: 'Credit Given', amountStr: `₹${amt}`, isCredit: true });
+    const khataCard = addKhataCustomerCard(cust, 'AI Khata Entry', '9800000000', amt);
+    lastAIActionRecord = { ledgerRow, khataCard, amt: Number(amt) || 0 };
+    showUndoToast(`${cust} — ₹${amt} Udhar Added!`);
+  };
+
+  window.cancelAIAction = function(btn) {
+    const card = btn.closest('.border-t');
+    if (card) card.innerHTML = `<div class="text-on-surface-variant font-medium text-[13px]">❌ Action cancelled.</div>`;
+  };
+
+  window.confirmPendingBackendAction = async function(btn, pendingId, label, amt) {
+    btn.disabled = true;
+    try {
+      const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+      const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+      const res = await fetch((cfg.API_BASE_URL || '') + `/api/v1/pending-actions/${pendingId}/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(sess && sess.token ? { Authorization: 'Bearer ' + sess.token } : {}) }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.ok === false) throw new Error((json.error && json.error.message_en) || 'Confirm failed');
+      const card = btn.closest('.border-t');
+      if (card) card.innerHTML = `<div class="flex items-center gap-1.5 text-[#16A34A] font-bold text-[13px]"><span class="material-symbols-outlined text-[18px]">check_circle</span> Confirmed &amp; Saved!</div>`;
+      if (amt > 0) {
+        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        const ledgerRow = appendLedgerRow({ time: nowTime, party: label, items: 'Voice/AI Confirmed Entry', mode: 'Udhar Khata', type: 'Credit Given', amountStr: `₹${amt}`, isCredit: true });
+        const khataCard = addKhataCustomerCard(label, 'AI Khata Entry', '9800000000', amt);
+        lastAIActionRecord = { ledgerRow, khataCard, amt: Number(amt) || 0 };
+        showUndoToast(`${label} — ₹${amt} Saved!`);
+      } else {
+        window.showShopToast(`Action confirmed for ${label}!`, 'success');
+      }
+    } catch (err) {
+      btn.disabled = false;
+      window.showShopToast(err.message || 'Could not confirm action', 'warning');
+    }
+  };
+
+  window.cancelPendingBackendAction = async function(btn, pendingId) {
+    try {
+      const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
+      const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
+      await fetch((cfg.API_BASE_URL || '') + `/api/v1/pending-actions/${pendingId}/cancel`, {
+        method: 'POST',
+        headers: sess && sess.token ? { Authorization: 'Bearer ' + sess.token } : {}
+      });
+    } catch (_) {}
+    window.cancelAIAction(btn);
+  };
+
+  function showUndoToast(msg) {
+    const toast = document.getElementById('undo-toast');
+    const toastText = document.getElementById('undo-toast-text');
+    if (toast && toastText) {
+      toastText.textContent = msg || 'Entry saved to Khata';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (window.undoTimer) clearTimeout(window.undoTimer);
+      window.undoTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 10000);
+    }
+  }
+
+  window.undoLastAIAction = function() {
+    const toast = document.getElementById('undo-toast');
+    if (toast) {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+    if (lastAIActionRecord) {
+      if (lastAIActionRecord.ledgerRow) lastAIActionRecord.ledgerRow.remove();
+      if (lastAIActionRecord.khataCard) lastAIActionRecord.khataCard.remove();
+      totalUdharAmount = Math.max(0, totalUdharAmount - lastAIActionRecord.amt);
+      updateKhataBadges();
+      lastAIActionRecord = null;
+    }
+    window.showShopToast('↩️ Action undone. Entry removed from Ledger & Khata.', 'primary');
+  };
+
+  window.clearAIChat = function() {
+    if (confirm('Clear AI conversation history?')) {
+      const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'en';
+      const dict = i18nDict[curLang] || i18nDict.en;
+      const container = document.getElementById('chat-stream-container');
+      const typing = document.getElementById('ai-typing-indicator');
+      container.innerHTML = `<div class="flex items-start gap-2.5 max-w-[88%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px]"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm"><p class="text-body-md font-medium">${dict.chat_cleared}</p></div></div>`;
+      container.appendChild(typing);
+    }
+  };
+
+  window.addEventListener('hashchange', () => {
+    const target = window.location.hash.replace('#', '') || 'dashboard';
+    window.navigateToView(target, false);
+  });
+
+  const todayBadge = document.getElementById('ledger-today-badge');
+  if (todayBadge) {
+    todayBadge.textContent = 'Today: ' + new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  const initialHash = window.location.hash.replace('#', '') || 'dashboard';
+  window.navigateToView(initialHash, false);
+  const savedLang = localStorage.getItem('dq_lang') || (session && session.language) || 'hi';
+  window.setLanguage(savedLang);
+  syncReplyModeUI();
+  applySidebarState();
+  window.addEventListener('resize', applySidebarState);
+})();
+</script>
+<script src="js/expiry-supplier-workflow.js"></script>
+</body></html>

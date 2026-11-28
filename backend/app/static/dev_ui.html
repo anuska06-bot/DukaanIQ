@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DukaanIQ API Test Console</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #475569; margin-bottom: 1.5rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    input, select, button { padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem; }
+    button { background: #0f766e; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #115e59; }
+    button.secondary { background: #334155; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; max-height: 360px; }
+  </style>
+</head>
+<body>
+  <h1>DukaanIQ API Test Console</h1>
+  <p class="subtitle">Minimal test harness for /api/v1 endpoints. Swagger docs at <a href="/docs">/docs</a>.</p>
+
+  <div class="card">
+    <h3>1. Auth (Demo OTP: 123456)</h3>
+    <div class="row">
+      <input id="mobile" value="9876543210" placeholder="Mobile" />
+      <input id="shopName" value="Test Kirana" placeholder="Shop Name" />
+      <input id="ownerName" value="Rajesh" placeholder="Owner Name" />
+      <button onclick="signupFlow()">Signup + Verify</button>
+      <button class="secondary" onclick="loginFlow()">Login + Verify</button>
+      <button class="secondary" onclick="callApi('GET', '/auth/me')">GET /auth/me</button>
+    </div>
+    <div>Token: <code id="tokenPreview">none</code></div>
+  </div>
+
+  <div class="card">
+    <h3>2. Dashboard, Ledger &amp; Khata</h3>
+    <div class="row">
+      <button onclick="callApi('GET', '/health')">GET /health</button>
+      <button onclick="callApi('GET', '/dashboard/summary')">Dashboard Summary</button>
+      <button onclick="callApi('GET', '/ledger/kpis?range=today')">Ledger KPIs</button>
+      <button onclick="callApi('GET', '/products')">Products</button>
+      <button onclick="callApi('GET', '/customers')">Customers</button>
+      <button onclick="callApi('GET', '/khata/summary')">Khata Summary</button>
+      <button onclick="callApi('GET', '/ai/insights')">AI Insights</button>
+      <button class="secondary" onclick="callApi('POST', '/undo/last')">Undo Last</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Voice / AI Interpret &amp; Confirm</h3>
+    <div class="row">
+      <input id="voiceText" style="flex:1" value="Rahul ne 250 rupaye udhar liye" />
+      <select id="voiceLang">
+        <option value="auto">Auto</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="hi">Hindi</option>
+        <option value="bn">Bengali</option>
+        <option value="en">English</option>
+      </select>
+      <button onclick="interpretVoice()">Interpret</button>
+      <button class="secondary" onclick="confirmPending()">Confirm Pending</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4. Smart Bill Scanner</h3>
+    <div class="row">
+      <input type="file" id="billFile" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+      <button onclick="scanBill()">POST /bills/scan</button>
+    </div>
+  </div>
+
+  <h3>Response</h3>
+  <pre id="output">Click any button above to test the API...</pre>
+
+  <script>
+    let authToken = "";
+    let lastPendingId = "";
+
+    function show(data) {
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function callApi(method, path, body = null) {
+      const headers = { "Content-Type": "application/json" };
+      if (authToken) headers["Authorization"] = "Bearer " + authToken;
+      const res = await fetch("/api/v1" + path, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : null
+      });
+      const json = await res.json();
+      show(json);
+      return json;
+    }
+
+    async function signupFlow() {
+      const mobile = document.getElementById("mobile").value;
+      const shop_name = document.getElementById("shopName").value;
+      const owner_name = document.getElementById("ownerName").value;
+      await callApi("POST", "/auth/signup/otp/request", { shop_name, owner_name, mobile, language: "hi", shop_type: "kirana" });
+      const res = await callApi("POST", "/auth/signup/otp/verify", { mobile, otp: "123456" });
+      if (res.ok && res.data && res.data.token) {
+        authToken = res.data.token;
+        document.getElementById("tokenPreview").textContent = authToken.slice(0, 16) + "...";
+      }
+    }
+
+    async function loginFlow() {
+      const mobile = document.getElementById("mobile").value;
+      await callApi("POST", "/auth/login/otp/request", { mobile });
+      const res = await callApi("POST", "/auth/login/otp/verify", { mobile, otp: "123456" });
+      if (res.ok && res.data && res.data.token) {
+        authToken = res.data.token;
+        document.getElementById("tokenPreview").textContent = authToken.slice(0, 16) + "...";
+      }
+    }
+
+    async function interpretVoice() {
+      const text = document.getElementById("voiceText").value;
+      const language = document.getElementById("voiceLang").value;
+      const res = await callApi("POST", "/voice/interpret", { text, language, source: "voice" });
+      if (res.ok && res.data && res.data.pending_action) {
+        lastPendingId = res.data.pending_action.id;
+      }
+    }
+
+    async function confirmPending() {
+      if (!lastPendingId) return show({ error: "No pending action id yet." });
+      await callApi("POST", `/pending-actions/${lastPendingId}/confirm`, {});
+    }
+
+    async function scanBill() {
+      const fileInput = document.getElementById("billFile");
+      if (!fileInput.files.length) return show({ error: "Choose a bill file first." });
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      const headers = authToken ? { "Authorization": "Bearer " + authToken } : {};
+      const res = await fetch("/api/v1/bills/scan", { method: "POST", headers, body: fd });
+      show(await res.json());
+    }
+  </script>
+</body>
+</html>

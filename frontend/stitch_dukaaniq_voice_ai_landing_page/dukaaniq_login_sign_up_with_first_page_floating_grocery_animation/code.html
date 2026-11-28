@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DukaanIQ - Login &amp; Sign Up | दुकानIQ</title>
+<!-- Google Fonts: Poppins & Baloo 2 -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              royal: '#214FC7',
+              royalHover: '#1B40A6',
+              coral: '#FF7F50',
+              yellow: '#FACC15',
+              yellowHover: '#EAB308',
+              border: '#E2E8F0',
+              text: '#131B2E',
+              muted: '#64748B',
+              bgLight: '#FAF8FF',
+              error: '#BA1A1A',
+              success: '#16A34A'
+            }
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            baloo: ['"Baloo 2"', 'cursive', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Strict pointer events and layering guarantees */
+    html, body {
+      background-color: transparent !important;
+      position: relative;
+    }
+    body > *:not(#dqbg-root) {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+    }
+    #dqbg-root {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none !important;
+      overflow: hidden;
+      background-color: #FAF8F4;
+      background-image: radial-gradient(circle at 10% 15%, #EEF4FF 0%, transparent 45%), radial-gradient(circle at 90% 85%, #FFF3E8 0%, transparent 45%);
+    }
+
+    .focus-ring:focus-within, .focus-ring:focus {
+      outline: 2px solid #214FC7;
+      outline-offset: 1px;
+      border-color: #214FC7;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .otp-input:focus {
+      border-color: #214FC7;
+      outline: 2px solid #214FC7;
+      box-shadow: 0 0 0 3px rgba(33, 79, 199, 0.15);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes dqbg-blob-drift-1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(45px, 35px) scale(1.1); }
+    }
+    @keyframes dqbg-blob-drift-2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-40px, -30px) scale(1.08); }
+    }
+    @keyframes dqbg-blob-drift-3 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(30px, -40px) scale(0.95); }
+    }
+
+    .dqbg-blob {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none !important;
+      will-change: transform;
+    }
+    .dqbg-blob-1 {
+      width: 26rem;
+      height: 26rem;
+      top: -6rem;
+      left: -6rem;
+      background-color: #BFDBFE;
+      opacity: 0.5;
+      filter: blur(60px);
+      animation: dqbg-blob-drift-1 25s ease-in-out infinite;
+    }
+    .dqbg-blob-2 {
+      width: 30rem;
+      height: 30rem;
+      bottom: -6rem;
+      right: -6rem;
+      background-color: #FED7AA;
+      opacity: 0.5;
+      filter: blur(65px);
+      animation: dqbg-blob-drift-2 28s ease-in-out infinite;
+    }
+    .dqbg-blob-3 {
+      width: 22rem;
+      height: 22rem;
+      top: 35%;
+      right: -5rem;
+      background-color: #BFDBFE;
+      opacity: 0.5;
+      filter: blur(55px);
+      animation: dqbg-blob-drift-3 22s ease-in-out infinite;
+    }
+
+    .dqbg-card-glow {
+      position: absolute;
+      inset: -1.75rem;
+      border-radius: 2rem;
+      background: radial-gradient(circle at 50% 50%, rgba(191, 219, 254, 0.45) 0%, rgba(238, 244, 255, 0.2) 50%, transparent 75%);
+      filter: blur(30px);
+      pointer-events: none !important;
+      z-index: 1;
+    }
+
+    /* Dynamic Kirana Floating Animations */
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-4deg); }
+    }
+    @keyframes float-drift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(8px, -12px) rotate(3deg); }
+      75% { transform: translate(-8px, 10px) rotate(-3deg); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes swim-across-right {
+      0% { transform: translateX(-120vw) translateY(0px); }
+      50% { transform: translateX(0vw) translateY(-18px); }
+      100% { transform: translateX(120vw) translateY(0px); }
+    }
+    @keyframes swim-across-left {
+      0% { transform: translateX(120vw) translateY(0px) scaleX(-1); }
+      50% { transform: translateX(0vw) translateY(18px) scaleX(-1); }
+      100% { transform: translateX(-120vw) translateY(0px) scaleX(-1); }
+    }
+    @keyframes steam-rise {
+      0% { opacity: 0.3; transform: translateY(0) scaleY(1); }
+      50% { opacity: 0.8; transform: translateY(-5px) scaleY(1.2); }
+      100% { opacity: 0.3; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes coin-pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(6deg); }
+    }
+
+    .anim-float-1 { animation: float-gentle 7s ease-in-out infinite; }
+    .anim-float-2 { animation: float-reverse 8.5s ease-in-out infinite; }
+    .anim-float-3 { animation: float-drift 9.5s ease-in-out infinite; }
+    .anim-spin-genda { animation: spin-slow 22s linear infinite; }
+    .anim-swim-right-fast { animation: swim-across-right 32s linear infinite; }
+    .anim-swim-right-slow { animation: swim-across-right 42s linear infinite; }
+    .anim-swim-left { animation: swim-across-left 36s linear infinite; }
+    .anim-steam { animation: steam-rise 2.5s ease-in-out infinite; }
+    .anim-coin { animation: coin-pulse 5s ease-in-out infinite; }
+
+    .dq-kirana-icon {
+      position: absolute;
+      pointer-events: none !important;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+      will-change: transform;
+    }
+
+    @media (max-width: 768px) {
+      .dq-hide-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-brand-text font-poppins flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-brand-royal">
+<!-- Floating Background (Non-blocking z-index: 0, pointer-events: none) -->
+<div aria-hidden="true" id="dqbg-root">
+<div class="dqbg-blob dqbg-blob-1"></div>
+<div class="dqbg-blob dqbg-blob-2"></div>
+<div class="dqbg-blob dqbg-blob-3"></div>
+<!-- ================= Animated Rich Colorful Kirana Floating Layer ================= -->
+<!-- Swimming Fish Streams across the screen -->
+<div class="dq-kirana-icon anim-swim-right-fast top-[12%] left-0 w-20 h-14 z-0">
+<svg class="w-full h-full drop-shadow-md" viewbox="0 0 80 50">
+<!-- Blue Mahseer / Rohu River Fish -->
+<path d="M10 25 C25 10, 52 12, 65 25 C52 38, 25 40, 10 25 Z" fill="#2563EB"></path>
+<path d="M65 25 L78 12 L73 25 L78 38 Z" fill="#1D4ED8"></path>
+<polygon fill="#3B82F6" points="35,14 45,5 48,15"></polygon>
+<polygon fill="#1D4ED8" points="38,36 45,45 48,35"></polygon>
+<circle cx="22" cy="22" fill="#FFFFFF" r="3.5"></circle>
+<circle cx="21" cy="22" fill="#0F172A" r="2"></circle>
+<path d="M30 20 Q35 25 30 30 M38 18 Q43 25 38 32 M46 19 Q51 25 46 31" fill="none" stroke="#93C5FD" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="dq-kirana-icon anim-swim-left top-[74%] right-0 w-16 h-12 z-0">
+<svg class="w-full h-full drop-shadow-md" viewbox="0 0 80 50">
+<!-- Golden Orange Fish -->
+<path d="M10 25 C25 10, 52 12, 65 25 C52 38, 25 40, 10 25 Z" fill="#F97316"></path>
+<path d="M65 25 L78 12 L73 25 L78 38 Z" fill="#EA580C"></path>
+<polygon fill="#FB923C" points="35,14 45,5 48,15"></polygon>
+<polygon fill="#EA580C" points="38,36 45,45 48,35"></polygon>
+<circle cx="22" cy="22" fill="#FFFFFF" r="3"></circle>
+<circle cx="21" cy="22" fill="#431407" r="1.8"></circle>
+<path d="M30 20 Q35 25 30 30 M38 18 Q43 25 38 32" fill="none" stroke="#FED7AA" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="dq-kirana-icon anim-swim-right-slow top-[86%] left-0 w-14 h-10 dq-hide-mobile z-0">
+<svg class="w-full h-full drop-shadow-sm opacity-80" viewbox="0 0 80 50">
+<path d="M10 25 C25 12, 52 14, 65 25 C52 36, 25 38, 10 25 Z" fill="#0284C7"></path>
+<path d="M65 25 L76 14 L72 25 L76 36 Z" fill="#0369A1"></path>
+<circle cx="22" cy="22" fill="#FFFFFF" r="2.5"></circle>
+<circle cx="21.5" cy="22" fill="#0C4A6E" r="1.5"></circle>
+</svg>
+</div>
+<!-- Rotating Marigold / Genda Phool Top Right -->
+<div class="dq-kirana-icon top-[6%] right-[8%] w-16 h-16 anim-float-1">
+<svg class="w-full h-full anim-spin-genda" viewbox="0 0 60 60">
+<circle cx="30" cy="30" fill="#EA580C" r="12"></circle>
+<g fill="#F59E0B">
+<ellipse cx="30" cy="10" rx="6" ry="9"></ellipse>
+<ellipse cx="30" cy="50" rx="6" ry="9"></ellipse>
+<ellipse cx="10" cy="30" rx="9" ry="6"></ellipse>
+<ellipse cx="50" cy="30" rx="9" ry="6"></ellipse>
+<ellipse cx="16" cy="16" rx="7" ry="8" transform="rotate(-45 16 16)"></ellipse>
+<ellipse cx="44" cy="44" rx="7" ry="8" transform="rotate(-45 44 44)"></ellipse>
+<ellipse cx="44" cy="16" rx="7" ry="8" transform="rotate(45 44 16)"></ellipse>
+<ellipse cx="16" cy="44" rx="7" ry="8" transform="rotate(45 16 44)"></ellipse>
+</g>
+<g fill="#FBBF24">
+<circle cx="30" cy="16" r="4.5"></circle>
+<circle cx="30" cy="44" r="4.5"></circle>
+<circle cx="16" cy="30" r="4.5"></circle>
+<circle cx="44" cy="30" r="4.5"></circle>
+<circle cx="20" cy="20" r="4.5"></circle>
+<circle cx="40" cy="40" r="4.5"></circle>
+<circle cx="40" cy="20" r="4.5"></circle>
+<circle cx="20" cy="40" r="4.5"></circle>
+</g>
+<circle cx="30" cy="30" fill="#D97706" r="8"></circle>
+<circle cx="30" cy="30" fill="#B45309" r="4.5"></circle>
+</svg>
+</div>
+<!-- Another Fresh Marigold Flower Bottom-Left -->
+<div class="dq-kirana-icon top-[60%] left-[5%] w-14 h-14 anim-float-2 dq-hide-mobile">
+<svg class="w-full h-full anim-spin-genda" viewbox="0 0 60 60">
+<circle cx="30" cy="30" fill="#EA580C" r="11"></circle>
+<g fill="#F59E0B">
+<ellipse cx="30" cy="12" rx="5" ry="8"></ellipse>
+<ellipse cx="30" cy="48" rx="5" ry="8"></ellipse>
+<ellipse cx="12" cy="30" rx="8" ry="5"></ellipse>
+<ellipse cx="48" cy="30" rx="8" ry="5"></ellipse>
+<ellipse cx="17" cy="17" rx="6" ry="7" transform="rotate(-45 17 17)"></ellipse>
+<ellipse cx="43" cy="43" rx="6" ry="7" transform="rotate(-45 43 43)"></ellipse>
+<ellipse cx="43" cy="17" rx="6" ry="7" transform="rotate(45 43 17)"></ellipse>
+<ellipse cx="17" cy="43" rx="6" ry="7" transform="rotate(45 17 43)"></ellipse>
+</g>
+<circle cx="30" cy="30" fill="#FBBF24" r="7"></circle>
+<circle cx="30" cy="30" fill="#B45309" r="3.5"></circle>
+</svg>
+</div>
+<!-- Hot Steaming Cutting Chai Glass Top-Right -->
+<div class="dq-kirana-icon top-[18%] right-[4%] w-13 h-16 anim-float-3">
+<svg class="w-full h-full" viewbox="0 0 54 64">
+<!-- Steam -->
+<path class="anim-steam" d="M22 14 Q25 8 21 3" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="anim-steam" d="M30 15 Q33 9 29 4" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-width="2.5" style="animation-delay: 0.6s"></path>
+<!-- Glass Cutting Chai -->
+<path d="M12 18 L16 58 C16.5 60 18 61 20 61 L34 61 C36 61 37.5 60 38 58 L42 18 Z" fill="#E0F2FE" fill-opacity="0.65" stroke="#38BDF8" stroke-width="2"></path>
+<!-- Chai tea color -->
+<path d="M14 26 L17 56 C17.3 58 18.5 59 20 59 L34 59 C35.5 59 36.7 58 37 56 L40 26 Z" fill="#D97706"></path>
+<ellipse cx="27" cy="26" fill="#B45309" rx="13" ry="3"></ellipse>
+<!-- Glass ridges / cuts -->
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="22" x2="23" y1="28" y2="54"></line>
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="27" x2="27" y1="28" y2="55"></line>
+<line stroke="#FEF3C7" stroke-opacity="0.7" stroke-width="1.8" x1="32" x2="31" y1="28" y2="54"></line>
+</svg>
+</div>
+<!-- Juicy Red Desi Tomato Top-Left -->
+<div class="dq-kirana-icon top-[8%] left-[7%] w-14 h-14 anim-float-1">
+<svg class="w-full h-full" viewbox="0 0 54 54">
+<!-- Tomato Body -->
+<ellipse cx="27" cy="31" fill="#EF4444" rx="20" ry="17"></ellipse>
+<ellipse cx="22" cy="30" fill="#DC2626" rx="15" ry="15"></ellipse>
+<!-- Shine -->
+<ellipse cx="21" cy="24" fill="#FCA5A5" rx="4" ry="2.5" transform="rotate(-20 21 24)"></ellipse>
+<!-- Green Calyx / Stem -->
+<path d="M27 16 L27 8 C27 7 29 6 30 7" fill="none" stroke="#15803D" stroke-linecap="round" stroke-width="3"></path>
+<path d="M27 16 L22 13 M27 16 L33 13 M27 16 L20 18 M27 16 L34 18 M27 16 L27 21" stroke="#22C55E" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Pouch of Toned Milk (Amul / Nandini style) Mid-Left -->
+<div class="dq-kirana-icon top-[34%] left-[4%] w-14 h-18 anim-float-3">
+<svg class="w-full h-full" viewbox="0 0 56 70">
+<!-- Milk Pouch Pillow Packet -->
+<rect fill="#FFFFFF" height="52" rx="8" stroke="#0284C7" stroke-width="2.5" width="42" x="7" y="10"></rect>
+<path d="M7 26 C16 32, 40 18, 49 26 L49 46 C40 38, 16 52, 7 46 Z" fill="#38BDF8"></path>
+<!-- Cow Silhouette / Drops -->
+<circle cx="28" cy="36" fill="#FFFFFF" r="5"></circle>
+<path d="M28 29 C28 29 25 33 25 35 C25 37 26.5 38.5 28 38.5 C29.5 38.5 31 37 31 35 C31 33 28 29 28 29 Z" fill="#0284C7"></path>
+<text fill="#0369A1" font-family="sans-serif" font-size="8" font-weight="bold" text-anchor="middle" x="28" y="58">MILK / दूध</text>
+</svg>
+</div>
+<!-- Mustard / Refined Oil Plastic Bottle Mid-Right -->
+<div class="dq-kirana-icon top-[38%] right-[5%] w-13 h-20 anim-float-2">
+<svg class="w-full h-full" viewbox="0 0 50 80">
+<!-- Red Cap -->
+<rect fill="#DC2626" height="7" rx="1.5" width="10" x="20" y="4"></rect>
+<!-- Neck -->
+<path d="M19 11 L31 11 L35 22 L15 22 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.5"></path>
+<!-- Bottle Body -->
+<rect fill="#FACC15" height="48" rx="4" stroke="#CA8A04" stroke-width="1.8" width="24" x="13" y="22"></rect>
+<!-- Label -->
+<rect fill="#FFFFFF" height="26" rx="2" width="20" x="15" y="32"></rect>
+<rect fill="#15803D" height="6" width="18" x="16" y="34"></rect>
+<!-- Mustard Flower / Oil Drop inside -->
+<circle cx="25" cy="48" fill="#EAB308" r="3.5"></circle>
+<path d="M25 43 C25 43 22.5 46.5 22.5 48 C22.5 49.5 23.6 50.5 25 50.5 C26.4 50.5 27.5 49.5 27.5 48 C27.5 46.5 25 43 25 43 Z" fill="#D97706"></path>
+</svg>
+</div>
+<!-- Hot Green and Red Chilli Bunch Lower-Left -->
+<div class="dq-kirana-icon top-[68%] left-[7%] w-14 h-14 anim-float-1">
+<svg class="w-full h-full" viewbox="0 0 60 60">
+<!-- Green stem -->
+<path d="M34 10 C34 10 32 16 30 18" fill="none" stroke="#15803D" stroke-linecap="round" stroke-width="3"></path>
+<!-- Green Chilli -->
+<path d="M30 18 C35 24 38 35 34 46 C32 49 29 48 30 45 C34 36 29 28 26 22 Z" fill="#16A34A"></path>
+<!-- Red Chilli -->
+<path d="M30 18 C25 24 16 32 18 45 C19 49 22 47 21 44 C19 35 24 28 28 21 Z" fill="#DC2626"></path>
+</svg>
+</div>
+<!-- Kirana Voice AI Soundbox Lower-Right -->
+<div class="dq-kirana-icon top-[62%] right-[6%] w-15 h-17 anim-float-2">
+<svg class="w-full h-full" viewbox="0 0 60 70">
+<!-- Blue Kirana Soundbox housing -->
+<rect fill="#1E40AF" height="48" rx="10" stroke="#1D4ED8" stroke-width="2" width="44" x="8" y="12"></rect>
+<!-- Speaker Grill -->
+<circle cx="30" cy="36" fill="#172554" r="14"></circle>
+<circle cx="30" cy="36" fill="#1E3A8A" r="10"></circle>
+<circle cx="30" cy="36" fill="#3B82F6" r="6"></circle>
+<!-- Audio Wave lines -->
+<path d="M22 22 Q30 18 38 22" fill="none" stroke="#60A5FA" stroke-linecap="round" stroke-width="2"></path>
+<!-- Status LED (Green live) -->
+<circle cx="43" cy="19" fill="#22C55E" r="2.5"></circle>
+<!-- Rupee symbol on soundbox screen -->
+<text fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle" x="30" y="39">₹</text>
+<!-- Stand -->
+<path d="M18 60 L42 60 L46 66 L14 66 Z" fill="#0F172A"></path>
+</svg>
+</div>
+<!-- Traditional Brass Kirana Tarazu / Weighing Scale Lower-Left -->
+<div class="dq-kirana-icon top-[82%] left-[12%] w-18 h-18 anim-float-3 dq-hide-mobile">
+<svg class="w-full h-full" viewbox="0 0 70 70">
+<!-- Center Rod & Fulcrum -->
+<line stroke="#78350F" stroke-linecap="round" stroke-width="3" x1="35" x2="35" y1="12" y2="48"></line>
+<circle cx="35" cy="12" fill="#D97706" r="3.5"></circle>
+<!-- Beam -->
+<line stroke="#B45309" stroke-linecap="round" stroke-width="3.5" x1="14" x2="56" y1="20" y2="24"></line>
+<circle cx="35" cy="22" fill="#F59E0B" r="3"></circle>
+<!-- Left strings & Pan -->
+<line stroke="#92400E" stroke-width="1.5" x1="14" x2="8" y1="20" y2="38"></line>
+<line stroke="#92400E" stroke-width="1.5" x1="14" x2="22" y1="20" y2="38"></line>
+<ellipse cx="15" cy="39" fill="#F59E0B" rx="10" ry="3.5" stroke="#B45309" stroke-width="1.5"></ellipse>
+<!-- Right strings & Pan (with weights) -->
+<line stroke="#92400E" stroke-width="1.5" x1="56" x2="49" y1="24" y2="42"></line>
+<line stroke="#92400E" stroke-width="1.5" x1="56" x2="63" y1="24" y2="42"></line>
+<ellipse cx="56" cy="43" fill="#F59E0B" rx="10" ry="3.5" stroke="#B45309" stroke-width="1.5"></ellipse>
+<!-- Base -->
+<path d="M26 54 L44 54 L48 60 L22 60 Z" fill="#92400E"></path>
+</svg>
+</div>
+<!-- Big Golden Rupee Coin (₹) Lower-Right -->
+<div class="dq-kirana-icon top-[79%] right-[14%] w-15 h-15 anim-coin">
+<svg class="w-full h-full" viewbox="0 0 60 60">
+<!-- Outer Gold Rim -->
+<circle cx="30" cy="30" fill="#F59E0B" r="26" stroke="#B45309" stroke-width="2.5"></circle>
+<!-- Inner Circle -->
+<circle cx="30" cy="30" fill="#FBBF24" r="21" stroke="#D97706" stroke-dasharray="3,2" stroke-width="1.5"></circle>
+<!-- Rupee glyph in bold -->
+<text fill="#78350F" font-family="'Poppins', sans-serif" font-size="24" font-weight="900" text-anchor="middle" x="30" y="38">₹</text>
+</svg>
+</div>
+<!-- Jute Bori / Grocery Bag Top-Center-Left -->
+<div class="dq-kirana-icon top-[22%] left-[11%] w-13 h-14 anim-float-2 dq-hide-mobile">
+<svg class="w-full h-full" viewbox="0 0 54 60">
+<!-- Bag Handle -->
+<path d="M21 20 V12 C21 8, 33 8, 33 12 V20" fill="none" stroke="#B45309" stroke-linecap="round" stroke-width="3"></path>
+<!-- Jute Bag Body -->
+<path d="M12 20 L15 54 C15.5 56 17 57 19 57 L35 57 C37 57 38.5 56 39 54 L42 20 Z" fill="#D97706" stroke="#92400E" stroke-width="2"></path>
+<!-- Wheat sheaf motif on bag -->
+<path d="M27 28 V46 M27 32 L23 29 M27 32 L31 29 M27 37 L23 34 M27 37 L31 34 M27 42 L23 39 M27 42 L31 39" stroke="#FEF3C7" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Crispy Parle-G Biscuit Mid-Lower-Right -->
+<div class="dq-kirana-icon top-[48%] right-[12%] w-13 h-11 anim-float-3 dq-hide-mobile">
+<svg class="w-full h-full" viewbox="0 0 60 48">
+<rect fill="#F59E0B" height="36" rx="6" stroke="#B45309" stroke-width="2" width="50" x="5" y="6"></rect>
+<rect fill="#FBBF24" height="28" rx="3" stroke="#D97706" stroke-dasharray="2,2" stroke-width="1.2" width="42" x="9" y="10"></rect>
+<!-- Biscuit Holes -->
+<circle cx="16" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="25" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="35" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="44" cy="18" fill="#92400E" r="1.8"></circle>
+<circle cx="16" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="25" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="35" cy="30" fill="#92400E" r="1.8"></circle>
+<circle cx="44" cy="30" fill="#92400E" r="1.8"></circle>
+</svg>
+</div>
+</div>
+<!-- Top App Navigation / Header Bar -->
+<header class="w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-slate-200/80 z-20 bg-white/95 backdrop-blur-md sticky top-0 shadow-sm">
+<a aria-label="DukaanIQ Home" class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-royal rounded-lg p-1" href="#home">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-700 to-blue-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+<span class="material-symbols-outlined text-xl">storefront</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-extrabold text-2xl tracking-tight text-[#214FC7]">Dukaan</span>
+<span class="font-extrabold text-2xl tracking-tight" style="color: #FF7F50; -webkit-text-stroke: 1.5px #131B2E; paint-order: stroke;">IQ</span>
+<span class="ml-1 text-xs font-baloo text-slate-500 font-semibold tracking-normal">(दुकान<span class="text-[#FF7F50]">IQ</span>)</span>
+</div>
+</a>
+<!-- Top Right actions: Language switcher and back link -->
+<div class="flex items-center gap-2 sm:gap-4">
+<!-- Language Toggle EN | हिं -->
+<div aria-label="Language Selector" class="inline-flex items-center bg-slate-100 p-0.5 rounded-full border border-slate-200 text-xs font-semibold" role="group">
+<button class="px-2.5 py-1 rounded-full bg-white text-brand-royal shadow-xs font-bold transition-all" id="langEnBtn" onclick="setLanguage('en')" type="button">
+          EN
+        </button>
+<button class="px-2.5 py-1 rounded-full text-slate-600 hover:text-brand-royal transition-all" id="langHiBtn" onclick="setLanguage('hi')" type="button">
+          हिं
+        </button>
+</div>
+<!-- Back to Home Button -->
+<a class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-brand-royal px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-brand-royal focus:outline-none" href="#home" id="backHomeLink">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span data-i18n="backHome">Back to Home</span>
+</a>
+</div>
+</header>
+<!-- Main Centered Content Container -->
+<main class="w-full flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 z-10">
+<div class="w-full max-w-[450px] mx-auto relative z-10">
+<!-- Soft radial glow behind form card -->
+<div aria-hidden="true" class="dqbg-card-glow"></div>
+<!-- BRAND HEADER -->
+<div class="text-center mb-5 sm:mb-6 relative z-10">
+<h1 class="text-3xl sm:text-[42px] leading-tight font-extrabold tracking-tight">
+<span class="text-[#214FC7]">Dukaan</span><span style="color: #FF7F50; -webkit-text-stroke: 2px #131B2E; paint-order: stroke;">IQ</span>
+</h1>
+<p class="font-baloo text-base sm:text-lg font-bold text-slate-700 mt-0.5">
+          (दुकान<span class="text-[#FF7F50]">IQ</span>)
+        </p>
+<p class="text-xs sm:text-sm font-medium text-slate-600 mt-1" data-i18n="tagline" id="appTagline">
+          Your Shop. Your Language. Your Voice.
+        </p>
+</div>
+<!-- Already Logged In / Active Session Banner -->
+<div class="hidden mb-4 bg-white border border-blue-200 shadow-md rounded-2xl p-4 text-center animate-fade-in relative z-10" id="alreadyLoggedInBanner">
+<div class="flex items-center justify-center gap-1.5 text-blue-700 text-xs font-bold mb-1">
+<span class="material-symbols-outlined text-base">verified</span>
+<span data-i18n="alreadyLoggedIn">Already Logged In</span>
+</div>
+<p class="text-xs text-slate-600 mb-0.5" data-i18n="activeSessionDetected">Active merchant session detected:</p>
+<p class="text-sm font-bold text-slate-900" id="activeUserLabel"></p>
+<div class="flex items-center justify-center gap-2 mt-3">
+<button class="text-xs font-bold px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#131B2E] shadow-sm transition-colors flex items-center gap-1" onclick="goToDashboard()" type="button">
+<span data-i18n="openDashboard">Go to Dashboard</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="text-xs font-semibold px-3 py-2 text-slate-600 hover:text-red-600 transition-colors" onclick="logoutSession()" type="button">
+<span data-i18n="switchAccount">Switch Account</span>
+</button>
+</div>
+</div>
+<!-- AUTHENTICATION CARD -->
+<div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-blue-900/5 p-6 sm:p-7 relative z-10 overflow-hidden">
+<!-- TWO-WAY SWITCHER TAB (Login & Sign Up) -->
+<div aria-label="Authentication Type" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl mb-5" role="tablist">
+<button aria-controls="loginForm" aria-selected="true" class="h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-[#214FC7] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer" id="tabLogin" onclick="switchAuthMode('login')" role="tab" type="button">
+<span class="material-symbols-outlined text-lg">login</span>
+<span data-i18n="tabLogin">Login</span>
+</button>
+<button aria-controls="signupForm" aria-selected="false" class="h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-transparent text-slate-700 hover:text-brand-royal flex items-center justify-center gap-1.5 cursor-pointer" id="tabSignup" onclick="switchAuthMode('signup')" role="tab" type="button">
+<span class="material-symbols-outlined text-lg">app_registration</span>
+<span data-i18n="tabSignup">Sign Up</span>
+</button>
+</div>
+<!-- System Message / Live Alert Region -->
+<div aria-live="polite" class="hidden mb-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium animate-fade-in border flex items-start gap-2.5" id="statusNotification" role="alert">
+<span class="material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5" id="statusIcon">info</span>
+<span id="statusText"></span>
+</div>
+<!-- ======================= LOGIN FORM ======================= -->
+<form class="space-y-4" id="loginForm" novalidate="" onsubmit="handleLoginSubmit(event)">
+<!-- Phone or Username Input -->
+<div class="space-y-1.5">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" for="loginIdentifierInput">
+<span><span data-i18n="loginInputLabel">Mobile Number or Username</span> <span class="text-brand-error">*</span></span>
+<span class="text-[11px] text-slate-400 font-normal" data-i18n="quickOtp">OTP / PIN</span>
+</label>
+<div class="flex items-center rounded-xl border border-slate-300 focus-within:border-[#214FC7] focus-within:ring-2 focus-within:ring-[#214FC7]/20 bg-white transition-all overflow-hidden">
+<span class="h-12 px-3 bg-slate-50 border-r border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 flex items-center select-none" id="loginPhonePrefix">
+                🇮🇳 +91
+              </span>
+<input aria-describedby="loginIdentifierError" aria-required="true" class="w-full h-12 px-3 text-slate-900 text-sm placeholder:text-slate-400 bg-transparent focus:outline-none" id="loginIdentifierInput" name="loginIdentifier" oninput="handleLoginIdentifierInput(this)" placeholder="9876543210" type="text"/>
+</div>
+<p class="text-[11px] text-slate-500" data-i18n="loginHelper" id="loginIdentifierHelper">Enter registered 10-digit mobile number or shop username</p>
+<p class="hidden text-xs text-brand-error font-medium" id="loginIdentifierError" role="alert"></p>
+</div>
+<!-- SEND OTP BUTTON FOR LOGIN -->
+<div class="pt-0.5" id="loginSendOtpContainer">
+<button class="w-full h-12 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] active:bg-[#CA8A04] text-[#131B2E] font-bold text-sm transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#EAB308] focus:ring-offset-2 shadow-sm cursor-pointer" id="loginSendOtpBtn" onclick="handleSendLoginOtp()" type="button">
+<span class="hidden inline-block w-4 h-4 border-2 border-[#131B2E] border-t-transparent rounded-full animate-spin" id="loginSendOtpSpinner"></span>
+<span class="material-symbols-outlined text-lg" id="loginSendOtpIcon">sms</span>
+<span data-i18n="sendOtp" id="loginSendOtpText">Send OTP</span>
+</button>
+</div>
+<!-- OTP VERIFICATION BOXES (Shown after Send OTP) -->
+<div class="hidden space-y-3 pt-3 border-t border-slate-100 animate-fade-in" id="loginOtpSection">
+<div class="flex items-center justify-between">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900">
+<span data-i18n="enterOtpLabel">Enter 6-Digit OTP</span> <span class="text-brand-error">*</span>
+</label>
+<span class="text-[11px] text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full font-bold" data-i18n="demoOtpBadge">Demo OTP: 123456</span>
+</div>
+<!-- 6 Auto-Advancing Single-Digit OTP Inputs -->
+<div aria-label="Six digit verification code" class="flex items-center justify-between gap-1 sm:gap-2" id="loginOtpBoxContainer" role="group">
+<input aria-label="OTP Digit 1" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="0" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="OTP Digit 2" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="1" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="OTP Digit 3" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="2" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="OTP Digit 4" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="3" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="OTP Digit 5" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="4" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="OTP Digit 6" class="login-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="5" inputmode="numeric" maxlength="1" type="text"/>
+</div>
+<div class="flex items-center justify-between pt-0.5">
+<p class="hidden text-xs text-brand-error font-medium" id="loginOtpError" role="alert"></p>
+<div class="ml-auto flex items-center gap-1">
+<button class="text-xs font-semibold text-[#214FC7] hover:underline focus:outline-none cursor-pointer" id="loginResendOtpBtn" onclick="handleResendLoginOtp()" type="button">
+<span data-i18n="resendOtp">Resend OTP</span>
+</button>
+<span class="text-xs text-slate-400" id="loginCountdownTimer"></span>
+</div>
+</div>
+<!-- LOGIN SUBMIT BUTTON -->
+<div class="pt-1.5">
+<button class="w-full h-12 rounded-xl bg-[#214FC7] hover:bg-[#1B40A6] active:bg-blue-900 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#214FC7] focus:ring-offset-2 cursor-pointer" id="loginSubmitBtn" type="submit">
+<span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="loginSubmitSpinner"></span>
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span data-i18n="verifyLogin" id="loginSubmitBtnText">Verify &amp; Login</span>
+</button>
+</div>
+</div>
+<!-- Voice Kirana Soundbox Simulation -->
+<div class="pt-1">
+<button class="w-full py-2.5 px-3 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100/60 text-blue-900 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer" onclick="triggerVoiceSoundboxLogin()" type="button">
+<span class="material-symbols-outlined text-lg text-blue-700 animate-pulse">volume_up</span>
+<span data-i18n="voiceSoundboxBtn">Simulate Voice Soundbox Login (Chime)</span>
+</button>
+</div>
+<!-- FOOTER SWITCH LINK: When in Login mode -->
+<div class="pt-2 text-center border-t border-slate-100">
+<p class="text-xs text-slate-600">
+<span data-i18n="newShopPrompt">New shop?</span>
+<button class="ml-1 text-xs font-bold text-[#214FC7] hover:underline focus:outline-none cursor-pointer" onclick="switchAuthMode('signup')" type="button">
+<span data-i18n="newShopLink">Sign Up / नई दुकान? साइन अप</span>
+</button>
+</p>
+</div>
+</form>
+<!-- ======================= SIGN UP FORM ======================= -->
+<form class="space-y-3.5 hidden" id="signupForm" novalidate="" onsubmit="handleSignupSubmit(event)">
+<!-- Shop Name -->
+<div class="space-y-1">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900" for="signupShopName">
+<span data-i18n="shopNameLabel">Shop Name / दुकान का नाम</span> <span class="text-brand-error">*</span>
+</label>
+<input aria-describedby="signupShopNameError" aria-required="true" class="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 transition-all" id="signupShopName" name="shopName" placeholder="e.g. Sharma Kirana Store" type="text"/>
+<p class="hidden text-xs text-brand-error font-medium" id="signupShopNameError" role="alert"></p>
+</div>
+<!-- Owner Name -->
+<div class="space-y-1">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900" for="signupOwnerName">
+<span data-i18n="ownerNameLabel">Owner Name / मालिक का नाम</span> <span class="text-brand-error">*</span>
+</label>
+<input aria-describedby="signupOwnerNameError" aria-required="true" class="w-full h-11 px-3.5 bg-white border border-slate-300 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 transition-all" id="signupOwnerName" name="ownerName" placeholder="e.g. Ramesh Sharma" type="text"/>
+<p class="hidden text-xs text-brand-error font-medium" id="signupOwnerNameError" role="alert"></p>
+</div>
+<!-- Phone Number (+91, 10 digits starting 6-9) -->
+<div class="space-y-1">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900" for="signupPhone">
+<span data-i18n="phoneLabel">Mobile Number (+91)</span> <span class="text-brand-error">*</span>
+</label>
+<div class="flex items-center rounded-xl border border-slate-300 focus-within:border-[#214FC7] focus-within:ring-2 focus-within:ring-[#214FC7]/20 bg-white transition-all overflow-hidden">
+<span class="h-11 px-3 bg-slate-50 border-r border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 flex items-center select-none">
+                🇮🇳 +91
+              </span>
+<input aria-describedby="signupPhoneError" aria-required="true" class="w-full h-11 px-3 text-slate-900 text-sm placeholder:text-slate-400 bg-transparent focus:outline-none" id="signupPhone" inputmode="numeric" maxlength="10" name="phone" oninput="handlePhoneFilter(this)" placeholder="9876543210" type="tel"/>
+</div>
+<p class="text-[11px] text-slate-500" data-i18n="phoneHelper" id="signupPhoneHelper">10-digit Indian mobile number (starts with 6, 7, 8, or 9)</p>
+<p class="hidden text-xs text-brand-error font-medium" id="signupPhoneError" role="alert"></p>
+</div>
+<!-- Two-column: Preferred Language & Shop Type -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Preferred Language -->
+<div class="space-y-1">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900" for="signupLanguage">
+<span data-i18n="prefLangLabel">Language / भाषा</span> <span class="text-brand-error">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 transition-all appearance-none pr-8 cursor-pointer" id="signupLanguage" name="language">
+<option selected="" value="Hindi">हिंदी (Hindi)</option>
+<option value="English">English</option>
+<option value="Bengali">বাংলা (Bengali)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Shop Category / Type Dropdown -->
+<div class="space-y-1">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900" for="signupCategory">
+<span data-i18n="categoryLabel">Shop Type / श्रेणी</span> <span class="text-brand-error">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-11 px-3 bg-white border border-slate-300 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 transition-all appearance-none pr-8 cursor-pointer" id="signupCategory" name="category">
+<option selected="" value="Kirana &amp; General Store">Kirana &amp; General Store</option>
+<option value="Dairy &amp; Bakery">Dairy &amp; Bakery</option>
+<option value="Fruits &amp; Vegetables">Fruits &amp; Vegetables</option>
+<option value="Medical &amp; Pharmacy">Medical &amp; Pharmacy</option>
+<option value="Other Retail">Other Retail</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SEND OTP BUTTON FOR SIGN UP -->
+<div class="pt-1" id="signupSendOtpContainer">
+<button class="w-full h-12 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] active:bg-[#CA8A04] text-[#131B2E] font-bold text-sm transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#EAB308] focus:ring-offset-2 shadow-sm cursor-pointer" id="signupSendOtpBtn" onclick="handleSendSignupOtp()" type="button">
+<span class="hidden inline-block w-4 h-4 border-2 border-[#131B2E] border-t-transparent rounded-full animate-spin" id="signupSendOtpSpinner"></span>
+<span class="material-symbols-outlined text-lg" id="signupSendOtpIcon">sms</span>
+<span data-i18n="sendSignupOtp" id="signupSendOtpText">Send OTP to Verify Number</span>
+</button>
+</div>
+<!-- SIGN UP OTP VERIFICATION BOXES -->
+<div class="hidden space-y-3 pt-3 border-t border-slate-100 animate-fade-in" id="signupOtpSection">
+<div class="flex items-center justify-between">
+<label class="block text-xs sm:text-sm font-semibold text-slate-900">
+<span data-i18n="enterSignupOtpLabel">Enter 6-Digit OTP</span> <span class="text-brand-error">*</span>
+</label>
+<span class="text-[11px] text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full font-bold">Demo OTP: 123456</span>
+</div>
+<!-- 6 Auto-Advancing Single-Digit OTP Inputs for Signup -->
+<div aria-label="Signup six digit verification code" class="flex items-center justify-between gap-1 sm:gap-2" id="signupOtpBoxContainer" role="group">
+<input aria-label="Signup OTP Digit 1" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="0" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="Signup OTP Digit 2" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="1" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="Signup OTP Digit 3" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="2" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="Signup OTP Digit 4" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="3" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="Signup OTP Digit 5" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="4" inputmode="numeric" maxlength="1" type="text"/>
+<input aria-label="Signup OTP Digit 6" class="signup-otp-input w-11 sm:w-12 h-12 py-2 text-center text-lg font-bold text-slate-900 border border-slate-300 rounded-xl bg-white transition-all focus:border-[#214FC7] focus:ring-2 focus:ring-[#214FC7]/20 outline-none" data-index="5" inputmode="numeric" maxlength="1" type="text"/>
+</div>
+<div class="flex items-center justify-between pt-0.5">
+<p class="hidden text-xs text-brand-error font-medium" id="signupOtpError" role="alert"></p>
+<div class="ml-auto flex items-center gap-1">
+<button class="text-xs font-semibold text-[#214FC7] hover:underline focus:outline-none cursor-pointer" id="signupResendOtpBtn" onclick="handleResendSignupOtp()" type="button">
+<span data-i18n="resendOtp">Resend OTP</span>
+</button>
+<span class="text-xs text-slate-400" id="signupCountdownTimer"></span>
+</div>
+</div>
+<!-- SIGN UP FINAL SUBMIT BUTTON -->
+<div class="pt-1.5">
+<button class="w-full h-12 rounded-xl bg-[#214FC7] hover:bg-[#1B40A6] active:bg-blue-900 text-white font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#214FC7] focus:ring-offset-2 cursor-pointer" id="signupSubmitBtn" type="submit">
+<span class="hidden inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" id="signupSubmitSpinner"></span>
+<span class="material-symbols-outlined text-lg">storefront</span>
+<span data-i18n="registerBtn" id="signupSubmitBtnText">Verify &amp; Create Shop Profile</span>
+</button>
+</div>
+</div>
+<!-- FOOTER SWITCH LINK: When in Sign Up mode -->
+<div class="pt-2 text-center border-t border-slate-100">
+<p class="text-xs text-slate-600">
+<span data-i18n="alreadyRegisteredPrompt">Already registered?</span>
+<button class="ml-1 text-xs font-bold text-[#214FC7] hover:underline focus:outline-none cursor-pointer" onclick="switchAuthMode('login')" type="button">
+<span data-i18n="alreadyRegisteredLink">Login / पहले से खाता है? लॉगिन</span>
+</button>
+</p>
+</div>
+</form>
+<!-- Soundbox / Security reassurance -->
+<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-500 text-center">
+<span class="material-symbols-outlined text-sm text-[#214FC7]">verified</span>
+<span data-i18n="voiceSecureReassurance">Protected by DukaanIQ 256-bit Indian Merchant Shield</span>
+</div>
+</div>
+</div>
+</main>
+<!-- ==================== DASHBOARD VIEW ==================== -->
+<div class="hidden fixed inset-0 z-50 bg-[#FAF8FF] flex flex-col justify-between overflow-y-auto animate-fade-in" id="dashboardView">
+<!-- Dashboard Top Bar -->
+<header class="w-full px-4 sm:px-8 py-3.5 flex items-center justify-between border-b border-slate-200 bg-white sticky top-0 z-20 shadow-xs">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-[#214FC7] flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-xl">storefront</span>
+</div>
+<div>
+<div class="flex items-baseline">
+<span class="font-extrabold text-xl text-[#214FC7]">Dukaan</span>
+<span class="font-extrabold text-xl" style="color: #FF7F50; -webkit-text-stroke: 1px #131B2E; paint-order: stroke;">IQ</span>
+</div>
+<p class="text-[10px] text-slate-500 font-medium">Kirana Voice AI Engine</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<span class="text-sm font-bold text-slate-900 block leading-tight" id="navShopName">Sharma Kirana Store</span>
+<span class="text-xs text-slate-500" id="navOwnerMeta">Ramesh Sharma</span>
+</div>
+<button class="text-xs font-semibold text-slate-600 hover:text-red-600 border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-50 transition-colors flex items-center gap-1 cursor-pointer" onclick="logoutSession()">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span data-i18n="signOut">Sign Out</span>
+</button>
+</div>
+</header>
+<!-- Prominent Kirana Store Dashboard Header -->
+<main class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+<!-- Success Toast / Banner -->
+<div class="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3 animate-fade-in relative" id="welcomeBanner">
+<div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-xl">done_all</span>
+</div>
+<div class="flex-1">
+<h2 class="text-sm sm:text-base font-bold text-emerald-900" id="welcomeGreeting">Welcome to DukaanIQ!</h2>
+<p class="text-xs sm:text-sm text-emerald-700" data-i18n="dashboardVoiceReady">Your Kirana shop is connected. Voice recognition is active in Hindi, Hinglish, &amp; English.</p>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          Live
+        </span>
+</div>
+<!-- Prominent Shop Identity Display -->
+<div class="bg-gradient-to-br from-blue-700 via-[#214FC7] to-indigo-800 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-xl shadow-blue-900/15 relative overflow-hidden">
+<div class="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-white/5 rounded-full pointer-events-none"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold mb-2.5 backdrop-blur-xs">
+<span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
+<span id="dashShopCategoryBadge">Kirana &amp; General Store</span>
+</div>
+<h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight" id="prominentShopTitle">Sharma Kirana Store</h1>
+<p class="text-xs sm:text-sm text-blue-100 mt-2" id="merchantMeta">
+<span data-i18n="owner">Owner</span>: <strong class="text-white font-bold" id="merchantOwner">Ramesh Sharma</strong> | <span data-i18n="phone">Phone</span>: <span id="merchantPhone">+91 9876543210</span>
+</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="h-12 px-5 rounded-2xl bg-[#FACC15] hover:bg-[#EAB308] text-[#131B2E] text-sm font-bold flex items-center gap-2 shadow-lg shadow-yellow-500/20 transition-all active:scale-95 cursor-pointer" onclick="simulateVoiceSaleChime()">
+<span class="material-symbols-outlined text-xl text-[#131B2E]">mic</span>
+<span data-i18n="speakToAddSale">Speak to Add Sale (बोलकर बिल बनाएं)</span>
+</button>
+<button class="h-12 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-xs transition-colors cursor-pointer" onclick="backToAuthFromDashboard()">
+<span data-i18n="switchMode">Switch Form</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Retail Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 relative">
+<div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+<div class="flex items-center justify-between text-slate-500 mb-1">
+<p class="text-xs font-semibold uppercase tracking-wider">Today's Sales (आज की बिक्री)</p>
+<span class="material-symbols-outlined text-lg text-emerald-600">trending_up</span>
+</div>
+<p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">₹14,850</p>
+<span class="inline-block mt-2 text-xs font-medium text-emerald-600">↑ 12% vs yesterday</span>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+<div class="flex items-center justify-between text-slate-500 mb-1">
+<p class="text-xs font-semibold uppercase tracking-wider">Udhaar / Khata (उधार बुक)</p>
+<span class="material-symbols-outlined text-lg text-amber-600">menu_book</span>
+</div>
+<p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">₹3,420</p>
+<span class="inline-block mt-2 text-xs font-medium text-slate-500">4 pending customer settlements</span>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+<div class="flex items-center justify-between text-slate-500 mb-1">
+<p class="text-xs font-semibold uppercase tracking-wider">Voice Orders (वॉयस ऑर्डर)</p>
+<span class="material-symbols-outlined text-lg text-[#214FC7]">record_voice_over</span>
+</div>
+<p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">28 Bills</p>
+<span class="inline-block mt-2 text-xs font-medium text-[#214FC7]">100% voice logged via Soundbox</span>
+</div>
+</div>
+<!-- Quick Back to Auth View Button -->
+<div class="text-center pt-2 pb-6 relative">
+<button class="text-xs text-slate-500 hover:text-brand-royal underline flex items-center justify-center gap-1 mx-auto cursor-pointer" onclick="backToAuthFromDashboard()">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span data-i18n="backToLoginView">Return to Login / Sign Up Screen</span>
+</button>
+</div>
+</main>
+<!-- Footer in Dashboard -->
+<footer class="w-full px-6 py-4 border-t border-slate-200 text-center text-xs text-slate-400 bg-white">
+      DukaanIQ Voice Kirana Engine • Active Session • Connected to Soundbox AI
+    </footer>
+</div>
+<!-- Standard Footer -->
+<footer class="w-full px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 z-10 bg-white/80 backdrop-blur-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span data-i18n="designedForKirana">Designed for Indian Kirana &amp; Retail Merchants</span>
+</div>
+<div class="flex items-center gap-4">
+<span>WCAG AA Accessible</span>
+<span>•</span>
+<span class="text-slate-500" data-i18n="securedOtp">Secured with 256-bit OTP Auth</span>
+</div>
+</footer>
+<!-- Application Logic & Scripts -->
+<script src="/static/dukaaniq-api.js"></script>
+<script>
+    // Internationalization dictionary
+    const i18nData = {
+      en: {
+        tagline: "Your Shop. Your Language. Your Voice.",
+        backHome: "Back to Home",
+        tabLogin: "Login",
+        tabSignup: "Sign Up",
+        loginInputLabel: "Mobile Number or Username",
+        quickOtp: "OTP / PIN",
+        loginHelper: "Enter registered 10-digit mobile number or shop username",
+        sendOtp: "Send OTP",
+        enterOtpLabel: "Enter 6-Digit OTP",
+        demoOtpBadge: "Demo OTP: 123456",
+        resendOtp: "Resend OTP",
+        verifyLogin: "Verify & Login",
+        voiceSoundboxBtn: "Simulate Voice Soundbox Login (Chime)",
+        newShopPrompt: "New shop?",
+        newShopLink: "Sign Up / नई दुकान? साइन अप",
+        shopNameLabel: "Shop Name / दुकान का नाम",
+        ownerNameLabel: "Owner Name / मालिक का नाम",
+        phoneLabel: "Mobile Number (+91)",
+        phoneHelper: "10-digit Indian mobile number (starts with 6, 7, 8, or 9)",
+        prefLangLabel: "Language / भाषा",
+        categoryLabel: "Shop Type / श्रेणी",
+        sendSignupOtp: "Send OTP to Verify Number",
+        enterSignupOtpLabel: "Enter 6-Digit OTP",
+        registerBtn: "Verify & Create Shop Profile",
+        alreadyRegisteredPrompt: "Already registered?",
+        alreadyRegisteredLink: "Login / पहले से खाता है? लॉगिन",
+        voiceSecureReassurance: "Protected by DukaanIQ 256-bit Indian Merchant Shield",
+        alreadyLoggedIn: "Already Logged In",
+        activeSessionDetected: "Active merchant session detected:",
+        openDashboard: "Go to Dashboard",
+        switchAccount: "Switch Account",
+        signOut: "Sign Out",
+        dashboardVoiceReady: "Your Kirana shop is connected. Voice recognition is active in Hindi, Hinglish, & English.",
+        owner: "Owner",
+        phone: "Phone",
+        speakToAddSale: "Speak to Add Sale (बोलकर बिल बनाएं)",
+        switchMode: "Switch Form",
+        backToLoginView: "Return to Login / Sign Up Screen",
+        designedForKirana: "Designed for Indian Kirana & Retail Merchants",
+        securedOtp: "Secured with 256-bit OTP Auth"
+      },
+      hi: {
+        tagline: "आपकी दुकान। आपकी भाषा। आपकी आवाज़।",
+        backHome: "होम पर जाएं",
+        tabLogin: "लॉगिन करें",
+        tabSignup: "साइन अप करें",
+        loginInputLabel: "मोबाइल नंबर या यूजरनेम",
+        quickOtp: "ओटीपी / पिन",
+        loginHelper: "10 अंकों का मोबाइल नंबर या दुकान यूजरनेम दर्ज करें",
+        sendOtp: "ओटीपी भेजें",
+        enterOtpLabel: "6-अंकों का OTP दर्ज करें",
+        demoOtpBadge: "डेमो OTP: 123456",
+        resendOtp: "ओटीपी दोबारा भेजें",
+        verifyLogin: "सत्यापित करें और लॉगिन करें",
+        voiceSoundboxBtn: "साउंडबॉक्स वॉयस लॉगिन का परीक्षण करें",
+        newShopPrompt: "नई दुकान?",
+        newShopLink: "साइन अप करें",
+        shopNameLabel: "दुकान का नाम",
+        ownerNameLabel: "मालिक का नाम",
+        phoneLabel: "मोबाइल नंबर (+91)",
+        phoneHelper: "10 अंकों का भारतीय मोबाइल नंबर (6, 7, 8 या 9 से शुरू)",
+        prefLangLabel: "पसंदीदा भाषा",
+        categoryLabel: "दुकान की श्रेणी",
+        sendSignupOtp: "मोबाइल सत्यापित करने के लिए OTP भेजें",
+        enterSignupOtpLabel: "6-अंकों का OTP दर्ज करें",
+        registerBtn: "सत्यापित करें और दुकान रजिस्टर करें",
+        alreadyRegisteredPrompt: "पहले से खाता है?",
+        alreadyRegisteredLink: "लॉगिन करें",
+        voiceSecureReassurance: "दुकानIQ 256-बिट सुरक्षित व्यापारी नेटवर्क",
+        alreadyLoggedIn: "पहले से लॉगिन हैं",
+        activeSessionDetected: "सक्रिय व्यापारी सत्र मिला:",
+        openDashboard: "डैशबोर्ड खोलें",
+        switchAccount: "खाता बदलें",
+        signOut: "साइन आउट",
+        dashboardVoiceReady: "आपकी किराना दुकान कनेक्ट है। हिंदी, हिंग्लिश और अंग्रेजी में वॉयस सक्रिय है।",
+        owner: "मालिक",
+        phone: "फोन",
+        speakToAddSale: "बोलकर बिल बनाएं",
+        switchMode: "फॉर्म बदलें",
+        backToLoginView: "लॉगिन / साइन अप स्क्रीन पर वापस जाएं",
+        designedForKirana: "भारतीय किराना और खुदरा व्यापारियों के लिए समर्पित",
+        securedOtp: "सुरक्षित 256-बिट OTP सत्यापन"
+      }
+    };
+
+    let currentLang = 'en';
+    let currentMode = 'login'; // 'login' or 'signup'
+    let loginOtpSent = false;
+    let signupOtpSent = false;
+    let loginResendCountdown = 0;
+    let signupResendCountdown = 0;
+    let loginCountdownInterval = null;
+    let signupCountdownInterval = null;
+
+    // Elements
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const statusNotification = document.getElementById('statusNotification');
+    const statusText = document.getElementById('statusText');
+    const statusIcon = document.getElementById('statusIcon');
+    const alreadyLoggedInBanner = document.getElementById('alreadyLoggedInBanner');
+    const activeUserLabel = document.getElementById('activeUserLabel');
+    const dashboardView = document.getElementById('dashboardView');
+
+    // Login Elements
+    const loginIdentifierInput = document.getElementById('loginIdentifierInput');
+    const loginIdentifierError = document.getElementById('loginIdentifierError');
+    const loginSendOtpBtn = document.getElementById('loginSendOtpBtn');
+    const loginSendOtpSpinner = document.getElementById('loginSendOtpSpinner');
+    const loginSendOtpText = document.getElementById('loginSendOtpText');
+    const loginOtpSection = document.getElementById('loginOtpSection');
+    const loginOtpInputs = document.querySelectorAll('.login-otp-input');
+    const loginOtpError = document.getElementById('loginOtpError');
+    const loginResendOtpBtn = document.getElementById('loginResendOtpBtn');
+    const loginCountdownTimer = document.getElementById('loginCountdownTimer');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginSubmitSpinner = document.getElementById('loginSubmitSpinner');
+    const loginSubmitBtnText = document.getElementById('loginSubmitBtnText');
+
+    // Sign Up Elements
+    const signupShopName = document.getElementById('signupShopName');
+    const signupShopNameError = document.getElementById('signupShopNameError');
+    const signupOwnerName = document.getElementById('signupOwnerName');
+    const signupOwnerNameError = document.getElementById('signupOwnerNameError');
+    const signupPhone = document.getElementById('signupPhone');
+    const signupPhoneError = document.getElementById('signupPhoneError');
+    const signupLanguage = document.getElementById('signupLanguage');
+    const signupCategory = document.getElementById('signupCategory');
+    const signupSendOtpBtn = document.getElementById('signupSendOtpBtn');
+    const signupSendOtpSpinner = document.getElementById('signupSendOtpSpinner');
+    const signupSendOtpText = document.getElementById('signupSendOtpText');
+    const signupOtpSection = document.getElementById('signupOtpSection');
+    const signupOtpInputs = document.querySelectorAll('.signup-otp-input');
+    const signupOtpError = document.getElementById('signupOtpError');
+    const signupResendOtpBtn = document.getElementById('signupResendOtpBtn');
+    const signupCountdownTimer = document.getElementById('signupCountdownTimer');
+    const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+    const signupSubmitSpinner = document.getElementById('signupSubmitSpinner');
+    const signupSubmitBtnText = document.getElementById('signupSubmitBtnText');
+
+    // Safe LocalStorage Helpers
+    function getStoredItem(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        console.warn('LocalStorage read restricted:', e);
+        return null;
+      }
+    }
+
+    function setStoredItem(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        console.warn('LocalStorage write restricted:', e);
+      }
+    }
+
+    function removeStoredItem(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        console.warn('LocalStorage delete restricted:', e);
+      }
+    }
+
+    // Hash sync support: '#login', '#/login', '#signup', '#/signup', '#dashboard'
+    function applyHashState() {
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash === '#signup' || hash === '#/signup') {
+        switchAuthMode('signup', false);
+      } else if (hash === '#dashboard' || hash === '#/dashboard') {
+        const sessionStr = getStoredItem('dukaaniq_session');
+        if (sessionStr) {
+          try {
+            renderDashboard(JSON.parse(sessionStr));
+          } catch(e) {
+            switchAuthMode('login', false);
+          }
+        } else {
+          switchAuthMode('login', false);
+        }
+      } else {
+        switchAuthMode('login', false);
+      }
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyHashState();
+      window.addEventListener('hashchange', applyHashState);
+      checkExistingSession();
+      setupOtpInputHandlers(loginOtpInputs, loginOtpError);
+      setupOtpInputHandlers(signupOtpInputs, signupOtpError);
+    });
+
+    // Language Toggle logic
+    function setLanguage(lang) {
+      currentLang = lang;
+      const langEnBtn = document.getElementById('langEnBtn');
+      const langHiBtn = document.getElementById('langHiBtn');
+
+      if (lang === 'hi') {
+        langHiBtn.className = "px-2.5 py-1 rounded-full bg-white text-brand-royal shadow-xs font-bold transition-all";
+        langEnBtn.className = "px-2.5 py-1 rounded-full text-slate-600 hover:text-brand-royal transition-all";
+      } else {
+        langEnBtn.className = "px-2.5 py-1 rounded-full bg-white text-brand-royal shadow-xs font-bold transition-all";
+        langHiBtn.className = "px-2.5 py-1 rounded-full text-slate-600 hover:text-brand-royal transition-all";
+      }
+
+      // Update text in DOM based on i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nData[lang] && i18nData[lang][key]) {
+          el.innerHTML = i18nData[lang][key];
+        }
+      });
+    }
+
+    // Switch between Login and Sign Up
+    function switchAuthMode(mode, updateHash = true) {
+      currentMode = mode;
+      hideNotification();
+      clearErrors();
+
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, null, `#${mode}`);
+      }
+
+      if (mode === 'login') {
+        tabLogin.className = "h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-[#214FC7] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer";
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabSignup.className = "h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-transparent text-slate-700 hover:text-brand-royal flex items-center justify-center gap-1.5 cursor-pointer";
+        tabSignup.setAttribute('aria-selected', 'false');
+
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        tabSignup.className = "h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-[#214FC7] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer";
+        tabSignup.setAttribute('aria-selected', 'true');
+        tabLogin.className = "h-11 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-royal focus:ring-offset-1 bg-transparent text-slate-700 hover:text-brand-royal flex items-center justify-center gap-1.5 cursor-pointer";
+        tabLogin.setAttribute('aria-selected', 'false');
+
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+
+    // Input handlers & filters
+    function handlePhoneFilter(el) {
+      el.value = el.value.replace(/[^0-9]/g, '').slice(0, 10);
+      if (signupPhoneError) signupPhoneError.classList.add('hidden');
+    }
+
+    function handleLoginIdentifierInput(el) {
+      if (loginIdentifierError) loginIdentifierError.classList.add('hidden');
+    }
+
+    // Validation logic for phone numbers: 10 digits starting with 6, 7, 8, or 9
+    function isValidIndianPhone(num) {
+      const regex = /^[6-9]\d{9}$/;
+      return regex.test(num);
+    }
+
+    // Send Login OTP (Real Backend)
+    async function handleSendLoginOtp() {
+      clearErrors();
+      const identifier = loginIdentifierInput.value.trim();
+
+      if (!identifier) {
+        showError(loginIdentifierError, currentLang === 'hi' ? "कृपया मोबाइल नंबर दर्ज करें" : "Please enter your 10-digit mobile number");
+        return;
+      }
+
+      if (!isValidIndianPhone(identifier)) {
+        showError(loginIdentifierError, currentLang === 'hi' ? "कृपया 6, 7, 8, या 9 से शुरू होने वाला 10 अंकों का मान्य मोबाइल नंबर दर्ज करें" : "Enter a valid 10-digit Indian phone number starting with 6-9");
+        return;
+      }
+
+      loginSendOtpBtn.disabled = true;
+      loginSendOtpSpinner.classList.remove('hidden');
+      loginSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजा जा रहा है..." : "Sending OTP...";
+
+      try {
+        const res = await DukaanIQApi.apiFetch('/auth/login/otp/request', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({ mobile: identifier })
+        });
+        loginSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजा गया ✓" : "OTP Sent ✓";
+        loginOtpSent = true;
+        loginOtpSection.classList.remove('hidden');
+        if (loginOtpInputs[0]) loginOtpInputs[0].focus();
+        const hint = (res.data && res.data.demo_hint) ? ` (${res.data.demo_hint})` : ' (Demo OTP: 123456)';
+        showNotification(
+          currentLang === 'hi'
+            ? `+91 ${identifier} पर 6 अंकों का OTP भेजा गया।${hint}`
+            : `6-Digit OTP sent to +91 ${identifier}.${hint}`,
+          'success'
+        );
+        startCountdown('login', 30);
+      } catch (err) {
+        loginSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजें" : "Send OTP";
+        const msg = (err.multilingual && currentLang === 'hi' ? err.multilingual.message_hi : err.message) || 'Failed to send OTP';
+        showError(loginIdentifierError, msg);
+        showNotification(msg, 'error');
+      } finally {
+        loginSendOtpSpinner.classList.add('hidden');
+        loginSendOtpBtn.disabled = false;
+      }
+    }
+
+    // Resend OTP logic for Login
+    async function handleResendLoginOtp() {
+      if (!loginOtpSent || loginResendCountdown > 0) return;
+      loginResendOtpBtn.textContent = currentLang === 'hi' ? "भेजा जा रहा है..." : "Sending...";
+      await handleSendLoginOtp();
+      loginResendOtpBtn.textContent = currentLang === 'hi' ? "ओटीपी दोबारा भेजें" : "Resend OTP";
+      loginOtpInputs.forEach(i => i.value = '');
+      if (loginOtpInputs[0]) loginOtpInputs[0].focus();
+    }
+
+    // Send Sign Up OTP (Real Backend)
+    async function handleSendSignupOtp() {
+      clearErrors();
+      const shopName = signupShopName.value.trim();
+      const ownerName = signupOwnerName.value.trim();
+      const phone = signupPhone.value.trim();
+      const language = signupLanguage.value || 'en';
+      const category = signupCategory.value || 'kirana';
+
+      let hasError = false;
+      if (!shopName || shopName.length < 2) {
+        showError(signupShopNameError, currentLang === 'hi' ? "कृपया दुकान का नाम दर्ज करें" : "Please enter a valid shop name");
+        hasError = true;
+      }
+      if (!ownerName || ownerName.length < 2) {
+        showError(signupOwnerNameError, currentLang === 'hi' ? "कृपया मालिक का नाम दर्ज करें" : "Please enter owner name");
+        hasError = true;
+      }
+      if (!phone || !isValidIndianPhone(phone)) {
+        showError(signupPhoneError, currentLang === 'hi' ? "कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें" : "Enter a valid 10-digit Indian phone number (starts 6-9)");
+        hasError = true;
+      }
+      if (hasError) return;
+
+      signupSendOtpBtn.disabled = true;
+      signupSendOtpSpinner.classList.remove('hidden');
+      signupSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजा जा रहा है..." : "Sending OTP...";
+
+      try {
+        const mappedLang = ['en', 'hi', 'bn'].includes(language) ? language : 'en';
+        await DukaanIQApi.apiFetch('/auth/signup/otp/request', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({
+            shop_name: shopName,
+            owner_name: ownerName,
+            mobile: phone,
+            language: mappedLang,
+            shop_type: category
+          })
+        });
+        signupSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजा गया ✓" : "OTP Sent ✓";
+        signupOtpSent = true;
+        signupOtpSection.classList.remove('hidden');
+        if (signupOtpInputs[0]) signupOtpInputs[0].focus();
+        showNotification(
+          currentLang === 'hi'
+            ? `+91 ${phone} पर OTP भेजा गया। (डेमो OTP: 123456)`
+            : `OTP sent to +91 ${phone}. (Demo OTP: 123456)`,
+          'success'
+        );
+        startCountdown('signup', 30);
+      } catch (err) {
+        signupSendOtpText.textContent = currentLang === 'hi' ? "मोबाइल सत्यापित करने के लिए OTP भेजें" : "Send OTP to Verify Number";
+        const msg = (err.multilingual && currentLang === 'hi' ? err.multilingual.message_hi : err.message) || 'Failed to send OTP';
+        showError(signupPhoneError, msg);
+        showNotification(msg, 'error');
+      } finally {
+        signupSendOtpSpinner.classList.add('hidden');
+        signupSendOtpBtn.disabled = false;
+      }
+    }
+
+    // Resend OTP logic for Sign Up
+    async function handleResendSignupOtp() {
+      if (!signupOtpSent || signupResendCountdown > 0) return;
+      signupResendOtpBtn.textContent = currentLang === 'hi' ? "भेजा जा रहा है..." : "Sending...";
+      await handleSendSignupOtp();
+      signupResendOtpBtn.textContent = currentLang === 'hi' ? "ओटीपी दोबारा भेजें" : "Resend OTP";
+      signupOtpInputs.forEach(i => i.value = '');
+      if (signupOtpInputs[0]) signupOtpInputs[0].focus();
+    }
+
+    function startCountdown(type, seconds) {
+      if (type === 'login') {
+        loginResendCountdown = seconds;
+        loginResendOtpBtn.classList.add('pointer-events-none', 'text-slate-400');
+        loginCountdownTimer.textContent = `(${loginResendCountdown}s)`;
+
+        if (loginCountdownInterval) clearInterval(loginCountdownInterval);
+        loginCountdownInterval = setInterval(() => {
+          loginResendCountdown--;
+          if (loginResendCountdown <= 0) {
+            clearInterval(loginCountdownInterval);
+            loginCountdownTimer.textContent = '';
+            loginResendOtpBtn.classList.remove('pointer-events-none', 'text-slate-400');
+          } else {
+            loginCountdownTimer.textContent = `(${loginResendCountdown}s)`;
+          }
+        }, 1000);
+      } else {
+        signupResendCountdown = seconds;
+        signupResendOtpBtn.classList.add('pointer-events-none', 'text-slate-400');
+        signupCountdownTimer.textContent = `(${signupResendCountdown}s)`;
+
+        if (signupCountdownInterval) clearInterval(signupCountdownInterval);
+        signupCountdownInterval = setInterval(() => {
+          signupResendCountdown--;
+          if (signupResendCountdown <= 0) {
+            clearInterval(signupCountdownInterval);
+            signupCountdownTimer.textContent = '';
+            signupResendOtpBtn.classList.remove('pointer-events-none', 'text-slate-400');
+          } else {
+            signupCountdownTimer.textContent = `(${signupResendCountdown}s)`;
+          }
+        }, 1000);
+      }
+    }
+
+    // Setup 6-digit OTP Inputs auto advance
+    function setupOtpInputHandlers(inputList, errorEl) {
+      inputList.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = val ? val[val.length - 1] : '';
+
+          if (val && index < inputList.length - 1) {
+            inputList[index + 1].focus();
+          }
+          if (errorEl) errorEl.classList.add('hidden');
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace') {
+            if (!e.target.value && index > 0) {
+              inputList[index - 1].focus();
+            }
+          } else if (e.key === 'ArrowLeft' && index > 0) {
+            inputList[index - 1].focus();
+          } else if (e.key === 'ArrowRight' && index < inputList.length - 1) {
+            inputList[index + 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+          const digits = pasteData.replace(/[^0-9]/g, '').slice(0, 6);
+          if (digits) {
+            digits.split('').forEach((digit, i) => {
+              if (inputList[i]) inputList[i].value = digit;
+            });
+            const nextIdx = Math.min(digits.length, inputList.length - 1);
+            inputList[nextIdx].focus();
+            if (errorEl) errorEl.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Handle Login Form Submit (Real Backend)
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const identifier = loginIdentifierInput.value.trim();
+      if (!identifier) {
+        showError(loginIdentifierError, currentLang === 'hi' ? "कृपया मोबाइल नंबर दर्ज करें" : "Please enter your mobile number");
+        return;
+      }
+
+      if (!loginOtpSent) {
+        await handleSendLoginOtp();
+        return;
+      }
+
+      let otpCode = '';
+      loginOtpInputs.forEach(i => otpCode += i.value.trim());
+
+      if (otpCode.length < 6 || !/^\d{6}$/.test(otpCode)) {
+        showError(loginOtpError, currentLang === 'hi' ? "कृपया 6 अंकों का मान्य OTP दर्ज करें (डेमो: 123456)" : "Please enter 6-digit OTP (Demo: 123456)");
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginSubmitSpinner.classList.remove('hidden');
+      loginSubmitBtnText.textContent = currentLang === 'hi' ? "सत्यापित किया जा रहा है..." : "Verifying OTP...";
+
+      try {
+        const res = await DukaanIQApi.apiFetch('/auth/login/otp/verify', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({ mobile: identifier, otp: otpCode })
+        });
+        DukaanIQApi.setSession(res.data.token, res.data);
+        showNotification(
+          currentLang === 'hi'
+            ? "लॉगिन सफल! डैशबोर्ड पर ले जाया जा रहा है..."
+            : "Login Successful! Redirecting to Dashboard...",
+          'success'
+        );
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 400);
+      } catch (err) {
+        const msg = (err.multilingual && currentLang === 'hi' ? err.multilingual.message_hi : err.message) || 'Invalid OTP';
+        showError(loginOtpError, msg);
+        showNotification(msg, 'error');
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitSpinner.classList.add('hidden');
+        loginSubmitBtnText.textContent = currentLang === 'hi' ? "सत्यापित करें और लॉगिन करें" : "Verify & Login";
+      }
+    }
+
+    // Handle Sign Up Form Submit (Real Backend)
+    async function handleSignupSubmit(e) {
+      e.preventDefault();
+      clearErrors();
+
+      const shopName = signupShopName.value.trim();
+      const ownerName = signupOwnerName.value.trim();
+      const phone = signupPhone.value.trim();
+
+      if (!signupOtpSent) {
+        await handleSendSignupOtp();
+        return;
+      }
+
+      let otpCode = '';
+      signupOtpInputs.forEach(i => otpCode += i.value.trim());
+
+      if (otpCode.length < 6 || !/^\d{6}$/.test(otpCode)) {
+        showError(signupOtpError, currentLang === 'hi' ? "कृपया 6 अंकों का OTP दर्ज करें (डेमो: 123456)" : "Please enter the 6-digit OTP (Demo: 123456)");
+        return;
+      }
+
+      signupSubmitBtn.disabled = true;
+      signupSubmitSpinner.classList.remove('hidden');
+      signupSubmitBtnText.textContent = currentLang === 'hi' ? "दुकान रजिस्टर हो रही है..." : "Creating Shop Account...";
+
+      try {
+        const res = await DukaanIQApi.apiFetch('/auth/signup/otp/verify', {
+          method: 'POST',
+          skipAuthRedirect: true,
+          body: JSON.stringify({ mobile: phone, otp: otpCode })
+        });
+        DukaanIQApi.setSession(res.data.token, res.data);
+        showNotification(
+          currentLang === 'hi'
+            ? `दुकान सफलतापूर्वक रजिस्टर हुई! स्वागत है ${shopName}...`
+            : `Shop registered successfully! Welcome, ${shopName}...`,
+          'success'
+        );
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 400);
+      } catch (err) {
+        const msg = (err.multilingual && currentLang === 'hi' ? err.multilingual.message_hi : err.message) || 'Signup failed';
+        showError(signupOtpError, msg);
+        showNotification(msg, 'error');
+      } finally {
+        signupSubmitBtn.disabled = false;
+        signupSubmitSpinner.classList.add('hidden');
+        signupSubmitBtnText.textContent = currentLang === 'hi' ? "सत्यापित करें और दुकान रजिस्टर करें" : "Verify & Create Shop Profile";
+      }
+    }
+
+    // Voice Kirana Soundbox Chime Simulation
+    function triggerVoiceSoundboxLogin() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+        osc.frequency.setValueAtTime(880.00, audioCtx.currentTime + 0.12); // A5
+        gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.5);
+      } catch (e) {
+        // Fallback silently if audio context is restricted
+      }
+
+      showNotification(
+        currentLang === 'hi'
+          ? "🔔 'दुकानIQ पर ₹100 प्राप्त हुए...' साउंडबॉक्स वॉयस पेयरिंग सफल! लॉगिन हो रहा है..."
+          : "🔔 'Received on DukaanIQ...' Kirana Soundbox verified! Signing you in...",
+        'success'
+      );
+
+      loginIdentifierInput.value = "9876543210";
+      setTimeout(() => {
+        const sessionPayload = {
+          shopName: "Sharma Kirana Store",
+          ownerName: "Ramesh Sharma (Soundbox Auto)",
+          phone: "9876543210",
+          category: "Kirana & General Store",
+          loginMethod: "soundbox"
+        };
+        setStoredItem('dukaaniq_session', JSON.stringify(sessionPayload));
+        renderDashboard(sessionPayload);
+      }, 700);
+    }
+
+    function simulateVoiceSaleChime() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime); // G5
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch(e){}
+      alert("🎙️ DukaanIQ Voice Mic Active: '2 किलो शक्कर ₹90 और 1 फॉर्च्यून तेल ₹140' दर्ज किया गया!");
+    }
+
+    // Render Dashboard
+    function renderDashboard(user) {
+      const activeName = user.shopName || "Sharma Kirana Store";
+      document.getElementById('welcomeGreeting').textContent = `${activeName} - Active`;
+      document.getElementById('prominentShopTitle').textContent = activeName;
+      document.getElementById('navShopName').textContent = activeName;
+      document.getElementById('navOwnerMeta').textContent = user.ownerName || "Merchant";
+      document.getElementById('merchantOwner').textContent = user.ownerName || "Merchant";
+      document.getElementById('merchantPhone').textContent = `+91 ${user.phone || '9876543210'}`;
+      if (document.getElementById('dashShopCategoryBadge')) {
+        document.getElementById('dashShopCategoryBadge').textContent = user.category || "Kirana & General Store";
+      }
+
+      dashboardView.classList.remove('hidden');
+      if (history.replaceState) history.replaceState(null, null, '#dashboard');
+      window.scrollTo(0, 0);
+    }
+
+    function goToDashboard() {
+      if (DukaanIQApi.getToken()) {
+        window.location.href = '/dashboard';
+      }
+    }
+
+    function backToAuthFromDashboard() {
+      dashboardView.classList.add('hidden');
+      if (history.replaceState) history.replaceState(null, null, `#${currentMode}`);
+      checkExistingSession();
+    }
+
+    async function logoutSession() {
+      try {
+        if (DukaanIQApi.getToken()) {
+          await DukaanIQApi.apiFetch('/auth/logout', { method: 'POST', skipAuthRedirect: true });
+        }
+      } catch {}
+      DukaanIQApi.clearSession();
+      dashboardView.classList.add('hidden');
+      alreadyLoggedInBanner.classList.add('hidden');
+      if (history.replaceState) history.replaceState(null, null, '#login');
+      switchAuthMode('login', false);
+
+      // Reset fields
+      loginIdentifierInput.value = '';
+      loginOtpSection.classList.add('hidden');
+      loginOtpSent = false;
+      loginOtpInputs.forEach(i => i.value = '');
+      loginSendOtpText.textContent = currentLang === 'hi' ? "ओटीपी भेजें" : "Send OTP";
+
+      if (signupShopName) signupShopName.value = '';
+      if (signupOwnerName) signupOwnerName.value = '';
+      if (signupPhone) signupPhone.value = '';
+      signupOtpSection.classList.add('hidden');
+      signupOtpSent = false;
+      signupOtpInputs.forEach(i => i.value = '');
+      signupSendOtpText.textContent = currentLang === 'hi' ? "मोबाइल सत्यापित करने के लिए OTP भेजें" : "Send OTP to Verify Number";
+
+      showNotification(
+        currentLang === 'hi' ? "आप सुरक्षित रूप से साइन आउट हो चुके हैं।" : "You have been signed out safely.",
+        'success'
+      );
+    }
+
+    function checkExistingSession() {
+      const savedUser = getStoredItem('dukaaniq_session');
+      if (savedUser) {
+        try {
+          const user = JSON.parse(savedUser);
+          if (user && (user.shopName || user.ownerName || user.phone)) {
+            alreadyLoggedInBanner.classList.remove('hidden');
+            activeUserLabel.textContent = `${user.shopName ? user.shopName + ' • ' : ''}${user.ownerName || 'Merchant'} (+91 ${user.phone || ''})`;
+          }
+        } catch(e) {
+          removeStoredItem('dukaaniq_session');
+        }
+      } else {
+        alreadyLoggedInBanner.classList.add('hidden');
+      }
+    }
+
+    function showNotification(msg, type = 'success') {
+      statusText.textContent = msg;
+      statusNotification.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+
+      if (type === 'error') {
+        statusNotification.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+        statusIcon.textContent = 'error';
+        statusIcon.className = "material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5 text-red-600";
+      } else {
+        statusNotification.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+        statusIcon.textContent = 'check_circle';
+        statusIcon.className = "material-symbols-outlined text-base sm:text-lg flex-shrink-0 mt-0.5 text-emerald-600";
+      }
+    }
+
+    function hideNotification() {
+      statusNotification.classList.add('hidden');
+    }
+
+    function showError(el, msg) {
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function clearErrors() {
+      if (loginIdentifierError) loginIdentifierError.classList.add('hidden');
+      if (loginOtpError) loginOtpError.classList.add('hidden');
+      if (signupShopNameError) signupShopNameError.classList.add('hidden');
+      if (signupOwnerNameError) signupOwnerNameError.classList.add('hidden');
+      if (signupPhoneError) signupPhoneError.classList.add('hidden');
+      if (signupOtpError) signupOtpError.classList.add('hidden');
+    }
+  </script>
+</body></html>
