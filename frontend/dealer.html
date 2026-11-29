@@ -1168,18 +1168,83 @@
     }
   }
 
+  function openDealerModal({ title, subtitle = '', fields = [], confirmText = 'Save', danger = false, onConfirm }) {
+    const modal = document.getElementById('dealer-app-modal');
+    const titleEl = document.getElementById('dl-modal-title');
+    const subEl = document.getElementById('dl-modal-subtitle');
+    const fieldsEl = document.getElementById('dl-modal-fields');
+    const confirmBtn = document.getElementById('dl-modal-confirm');
+    const cancelBtn = document.getElementById('dl-modal-cancel');
+    if (!modal || !titleEl || !fieldsEl || !confirmBtn) return;
+
+    titleEl.textContent = title || 'Dealer Action';
+    if (subEl) {
+      subEl.textContent = subtitle || '';
+      subEl.classList.toggle('hidden', !subtitle);
+    }
+    fieldsEl.innerHTML = '';
+    fields.forEach((f, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col gap-1';
+      const lbl = document.createElement('label');
+      lbl.className = 'text-[12px] font-semibold text-on-surface-variant';
+      lbl.textContent = f.label;
+      const inp = document.createElement('input');
+      inp.id = `dl-modal-field-${f.id || idx}`;
+      inp.type = f.type || 'text';
+      inp.value = f.value ?? '';
+      inp.placeholder = f.placeholder || '';
+      inp.className = 'w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-[13px] outline-none focus:border-primary';
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      fieldsEl.appendChild(wrap);
+    });
+
+    confirmBtn.textContent = confirmText;
+    confirmBtn.className = danger
+      ? 'px-4 py-2 rounded-xl bg-error text-white font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer'
+      : 'px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer';
+
+    function closeAppModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    cancelBtn.onclick = closeAppModal;
+    modal.onclick = (e) => { if (e.target === modal) closeAppModal(); };
+    confirmBtn.onclick = () => {
+      const values = {};
+      fields.forEach((f, idx) => {
+        const el = document.getElementById(`dl-modal-field-${f.id || idx}`);
+        values[f.id || idx] = el ? el.value.trim() : '';
+      });
+      if (onConfirm && onConfirm(values) === false) return;
+      closeAppModal();
+    };
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    const firstInp = fieldsEl.querySelector('input');
+    if (firstInp) setTimeout(() => firstInp.focus(), 50);
+  }
+
   function rejectRequest(reqId) {
     const req = requests.find(r => r.id === reqId);
-    if (req && confirm(`Are you sure you want to decline order ${reqId} from ${req.shop}?`)) {
-      req.status = 'REJECTED';
-      localStorage.setItem(STORAGE_KEY_REQUESTS, JSON.stringify(requests));
-      if (window.DukaanAPI && window.DukaanAPI.dealer) {
-        window.DukaanAPI.dealer.updateRequest(req.id, { status: 'REJECTED' }).catch(() => {});
+    if (!req) return;
+    openDealerModal({
+      title: `Decline Order ${reqId}?`,
+      subtitle: `Are you sure you want to decline this restock request from ${req.shop}?`,
+      confirmText: 'Decline Order',
+      danger: true,
+      onConfirm: () => {
+        req.status = 'REJECTED';
+        localStorage.setItem(STORAGE_KEY_REQUESTS, JSON.stringify(requests));
+        if (window.DukaanAPI && window.DukaanAPI.dealer) {
+          window.DukaanAPI.dealer.updateRequest(req.id, { status: 'REJECTED' }).catch(() => {});
+        }
+        renderRequestsTable();
+        renderOverviewPendingCards();
+        showToast(`Request ${reqId} was declined. Kirana notified.`, 'warning');
       }
-      renderRequestsTable();
-      renderOverviewPendingCards();
-      showToast(`Request ${reqId} was declined. Kirana notified.`, 'warning');
-    }
+    });
   }
 
   function sendQuickWhatsAppById(reqId) {
@@ -1263,14 +1328,25 @@
 
   function promptEditPrice(id, currentPrice) {
     const p = products.find(prod => prod.id === id);
-    const newPrice = prompt(`Enter new wholesale price for ${p.name}:`, currentPrice);
-    if (newPrice !== null && !isNaN(newPrice) && Number(newPrice) > 0) {
-      p.wholesalePrice = parseFloat(newPrice);
-      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
-      renderProducts();
-      renderPriceModifierTable();
-      showToast(`Updated wholesale price of ${p.name} to ₹${newPrice}`, 'success');
-    }
+    if (!p) return;
+    openDealerModal({
+      title: `Update Wholesale Price`,
+      subtitle: p.name,
+      confirmText: 'Update Rate',
+      fields: [{ id: 'price', label: 'Wholesale Price (₹)', type: 'number', value: currentPrice, placeholder: '100' }],
+      onConfirm: (vals) => {
+        const num = Number(vals.price);
+        if (!num || num <= 0) {
+          showToast('Please enter a valid positive price.', 'warning');
+          return false;
+        }
+        p.wholesalePrice = num;
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+        renderProducts();
+        renderPriceModifierTable();
+        showToast(`Updated wholesale price of ${p.name} to ₹${num}`, 'success');
+      }
+    });
   }
 
   function saveNewProduct() {
@@ -1282,7 +1358,7 @@
     const stock = parseInt(document.getElementById('new-prod-stock').value) || 100;
     const uom = document.getElementById('new-prod-uom').value;
 
-    if (!name) { alert('Please enter product title.'); return; }
+    if (!name) { showToast('Please enter product title.', 'warning'); return; }
     products.push({
       id: `SKU-${String(products.length + 1).padStart(2, '0')}`,
       name, brand, category, wholesalePrice: price, mrp, stock, maxStock: Math.round(stock * 1.5), uom
@@ -1482,13 +1558,22 @@
   }
 
   function promptAddBrand() {
-    const brand = prompt('Enter Authorized Mill or FMCG Brand name:');
-    if (brand && brand.trim() !== '') {
-      authorizedBrands.push(brand.trim());
-      saveSettingsState();
-      renderBrandsBadges();
-      showToast(`Added authorized dealership: ${brand}`, 'success');
-    }
+    openDealerModal({
+      title: 'Add Authorized Dealership Brand',
+      subtitle: 'Add a mill or FMCG brand to your dealer profile.',
+      confirmText: 'Add Brand',
+      fields: [{ id: 'brand', label: 'Brand Name', placeholder: 'e.g. Aashirvaad / ITC', value: '' }],
+      onConfirm: (vals) => {
+        if (!vals.brand) {
+          showToast('Please enter a brand name.', 'warning');
+          return false;
+        }
+        authorizedBrands.push(vals.brand);
+        saveSettingsState();
+        renderBrandsBadges();
+        showToast(`Added authorized dealership: ${vals.brand}`, 'success');
+      }
+    });
   }
 
   function removeBrand(brand) {
@@ -1552,4 +1637,18 @@
   if (chimeBtn) {
     chimeBtn.onclick = (e) => { e.preventDefault(); testChimeSound(); };
   }
-</script></main></div></body></html>
+</script>
+<div id="dealer-app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-2xl p-5 flex flex-col gap-4">
+    <div>
+      <h3 id="dl-modal-title" class="text-title-md font-bold text-on-surface"></h3>
+      <p id="dl-modal-subtitle" class="text-[12px] text-on-surface-variant mt-1"></p>
+    </div>
+    <div id="dl-modal-fields" class="flex flex-col gap-3"></div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-surface-container">
+      <button id="dl-modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-semibold text-[12px] hover:bg-surface-container-high cursor-pointer">Cancel</button>
+      <button id="dl-modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer">Save</button>
+    </div>
+  </div>
+</div>
+</main></div></body></html>
