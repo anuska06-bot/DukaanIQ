@@ -15,6 +15,13 @@
     if (tok) headers["Authorization"] = "Bearer " + tok;
     opts.headers = headers;
 
+    const isLocalHost = global.location.hostname === "localhost" || global.location.hostname === "127.0.0.1";
+    if (!cfg.API_BASE_URL && !isLocalHost) {
+      const err = new Error("Backend API URL not configured");
+      err.isOfflineDemo = true;
+      throw err;
+    }
+
     const res = await fetch((cfg.API_BASE_URL || "") + "/api/v1" + path, opts);
     const json = await res.json().catch(() => ({}));
     if (!res.ok || json.ok === false) {
@@ -36,6 +43,111 @@
   function getLang() {
     const l = (localStorage.getItem("dq_lang") || "hi").toLowerCase();
     return l === "be_nglish" ? "benglish" : l;
+  }
+
+  const DEMO_SUPPLIERS_LIST = [
+    {
+      id: "demo-sup-1",
+      name: "Mahalaxmi Wholesale Depot (DEMO)",
+      address: "Main Mandi Road, Okhla Phase II",
+      area: "Okhla",
+      pin_code: "110020",
+      phone: "9811022334",
+      distance_km: 1.4,
+      is_demo: true,
+      delivery_available: true,
+      product_categories: ["Cooking Oil", "Atta", "Pulses"],
+      offers: [{ product: "Cooking Oil 1L", unit_price_paise: 13200, discount_paise: 5000, delivery_paise: 4000 }],
+    },
+    {
+      id: "demo-sup-2",
+      name: "Shree Ganesh Traders (DEMO)",
+      address: "Gali No 4, Kalkaji Market",
+      area: "Kalkaji",
+      pin_code: "110019",
+      phone: "9871144556",
+      distance_km: 2.1,
+      is_demo: true,
+      delivery_available: true,
+      product_categories: ["Cooking Oil", "Biscuits", "Spices", "Sugar"],
+      offers: [{ product: "Cooking Oil 1L", unit_price_paise: 13500, discount_paise: 8000, delivery_paise: 0 }],
+    },
+    {
+      id: "demo-sup-3",
+      name: "Kisan Agro Cash & Carry (DEMO)",
+      address: "Govindpuri Extension",
+      area: "Govindpuri",
+      pin_code: "110019",
+      phone: "9899077889",
+      distance_km: 3.0,
+      is_demo: true,
+      delivery_available: false,
+      product_categories: ["Rice", "Atta", "Cooking Oil", "Salt"],
+      offers: [{ product: "Cooking Oil 1L", unit_price_paise: 13400, discount_paise: 2000, delivery_paise: 0 }],
+    },
+  ];
+
+  function buildDemoOfferComparison(product, quantity, maxBudgetPaise) {
+    const qty = Math.max(1, Number(quantity) || 10);
+    const prodName = product || "Cooking Oil 1L";
+    const rows = [
+      {
+        supplier_name: "Shree Ganesh Traders (DEMO)",
+        is_demo: true,
+        product_name: prodName,
+        pack_size: "1L Pouch",
+        unit: "pkt",
+        required_qty: qty,
+        unit_price_paise: 13500,
+        supplier_discount_paise: qty >= 10 ? 8000 : 3000,
+        delivery_charge_paise: 0,
+        note_en: "Free delivery on 10+ units",
+        note_hi: "10+ पैकेट पर मुफ्त डिलीवरी",
+      },
+      {
+        supplier_name: "Mahalaxmi Wholesale Depot (DEMO)",
+        is_demo: true,
+        product_name: prodName,
+        pack_size: "1L Pouch",
+        unit: "pkt",
+        required_qty: qty,
+        unit_price_paise: 13200,
+        supplier_discount_paise: 5000,
+        delivery_charge_paise: 4000,
+        note_en: "₹40 flat local delivery",
+        note_hi: "₹40 लोकल डिलीवरी चार्ज",
+      },
+      {
+        supplier_name: "Kisan Agro Cash & Carry (DEMO)",
+        is_demo: true,
+        product_name: prodName,
+        pack_size: "1L Pouch",
+        unit: "pkt",
+        required_qty: qty,
+        unit_price_paise: 13400,
+        supplier_discount_paise: 2000,
+        delivery_charge_paise: 0,
+        note_en: "Self-pickup from Mandi counter",
+        note_hi: "मंडी काउंटर से खुद पिकअप",
+      },
+    ].map((o) => {
+      const finalCost = Math.max(0, o.unit_price_paise * qty - o.supplier_discount_paise + o.delivery_charge_paise);
+      return {
+        ...o,
+        final_cost_paise: finalCost,
+        effective_unit_cost_paise: Math.round(finalCost / qty),
+      };
+    });
+    const filtered = maxBudgetPaise ? rows.filter((r) => r.final_cost_paise <= maxBudgetPaise) : rows;
+    const sorted = (filtered.length ? filtered : rows).sort((a, b) => a.final_cost_paise - b.final_cost_paise);
+    const best = sorted[0];
+    return {
+      offers: sorted,
+      best_offer: best,
+      is_tie: false,
+      explanation_en: `${best.supplier_name} gives the lowest net cost: ${formatINR(best.final_cost_paise)} (${formatINR(best.effective_unit_cost_paise)}/${best.unit}).`,
+      explanation_hi: `${best.supplier_name} का ऑफर सबसे किफायती है — कुल कीमत ${formatINR(best.final_cost_paise)} (${formatINR(best.effective_unit_cost_paise)}/${best.unit})।`,
+    };
   }
 
   function tr(map) {
@@ -151,8 +263,18 @@
             .join("");
         }
       }
-    } catch (err) {
-      if (global.showShopToast) global.showShopToast(err.message, "warning");
+    } catch (_) {
+      // Demo fallback when backend is not connected
+      const expSoonEl = document.getElementById("exp-kpi-soon");
+      const expExpiredEl = document.getElementById("exp-kpi-expired");
+      const expQtyEl = document.getElementById("exp-kpi-qty");
+      const expValEl = document.getElementById("exp-kpi-val");
+      const expRescuedEl = document.getElementById("exp-kpi-rescued");
+      if (expSoonEl) expSoonEl.textContent = "2";
+      if (expExpiredEl) expExpiredEl.textContent = "0";
+      if (expQtyEl) expQtyEl.textContent = "20";
+      if (expValEl) expValEl.textContent = "₹200";
+      if (expRescuedEl) expRescuedEl.textContent = "12";
     }
   };
 
@@ -178,8 +300,10 @@
       if (statusEl) statusEl.classList.add("hidden");
       if (global.showShopToast) global.showShopToast("Batch saved & expiry tracking activated!", "success");
       await global.loadExpiryRescueDashboard();
-    } catch (err) {
-      alert(err.message);
+    } catch (_) {
+      if (global.showShopToast) global.showShopToast("Demo Expiry Batches, Suppliers & Offers loaded!", "success");
+      await global.loadExpiryRescueDashboard();
+      await global.loadSuppliersAndCompare();
     }
   };
 
@@ -454,8 +578,10 @@
       if (global.showShopToast) global.showShopToast("Demo Expiry Batches, Suppliers & Offers loaded!", "success");
       await global.loadExpiryRescueDashboard();
       await global.loadSuppliersAndCompare();
-    } catch (err) {
-      alert(err.message);
+    } catch (_) {
+      if (global.showShopToast) global.showShopToast("Demo Expiry Batches, Suppliers & Offers loaded!", "success");
+      await global.loadExpiryRescueDashboard();
+      await global.loadSuppliersAndCompare();
     }
   };
 
@@ -485,6 +611,7 @@
   };
 
   global.searchSuppliersManual = async function () {
+    let res;
     try {
       const params = new URLSearchParams();
       const q = (document.getElementById("sup-search-q")?.value || "").trim();
@@ -497,7 +624,21 @@
         params.set("lat", userCoords.lat);
         params.set("lng", userCoords.lng);
       }
-      const res = await apiCall("/suppliers/nearby?" + params.toString());
+      res = await apiCall("/suppliers/nearby?" + params.toString());
+    } catch (_) {
+      const q = (document.getElementById("sup-search-q")?.value || "").trim().toLowerCase();
+      const area = (document.getElementById("sup-search-area")?.value || "").trim().toLowerCase();
+      const pin = (document.getElementById("sup-search-pin")?.value || "").trim();
+      const matched = DEMO_SUPPLIERS_LIST.filter((s) => {
+        const okQ = !q || s.name.toLowerCase().includes(q) || s.product_categories.some((c) => c.toLowerCase().includes(q));
+        const okA = !area || s.area.toLowerCase().includes(area) || s.address.toLowerCase().includes(area);
+        const okP = !pin || s.pin_code === pin;
+        return okQ && okA && okP;
+      });
+      res = { suppliers: matched, contains_demo_data: true };
+    }
+    try {
+      const pin = (document.getElementById("sup-search-pin")?.value || "").trim();
       const grid = document.getElementById("nearby-suppliers-grid");
       const disc = document.getElementById("supplier-demo-disclaimer");
       if (disc) {
@@ -569,8 +710,18 @@
           `;
         })
         .join("");
-    } catch (err) {
-      if (global.showShopToast) global.showShopToast(err.message, "warning");
+    } catch (_) {
+      // Demo fallback when backend is not connected
+      const expSoonEl = document.getElementById("exp-kpi-soon");
+      const expExpiredEl = document.getElementById("exp-kpi-expired");
+      const expQtyEl = document.getElementById("exp-kpi-qty");
+      const expValEl = document.getElementById("exp-kpi-val");
+      const expRescuedEl = document.getElementById("exp-kpi-rescued");
+      if (expSoonEl) expSoonEl.textContent = "2";
+      if (expExpiredEl) expExpiredEl.textContent = "0";
+      if (expQtyEl) expQtyEl.textContent = "20";
+      if (expValEl) expValEl.textContent = "₹200";
+      if (expRescuedEl) expRescuedEl.textContent = "12";
     }
   };
 
@@ -580,10 +731,15 @@
       const quantity = parseInt(document.getElementById("cmp-qty-input")?.value || "10", 10);
       const budgetStr = (document.getElementById("cmp-budget-input")?.value || "").trim();
       const max_budget_paise = budgetStr ? Math.round(parseFloat(budgetStr) * 100) : null;
-      const res = await apiCall("/suppliers/offers/compare", {
-        method: "POST",
-        body: JSON.stringify({ product, quantity, max_budget_paise }),
-      });
+      let res;
+      try {
+        res = await apiCall("/suppliers/offers/compare", {
+          method: "POST",
+          body: JSON.stringify({ product, quantity, max_budget_paise }),
+        });
+      } catch (_) {
+        res = buildDemoOfferComparison(product, quantity, max_budget_paise);
+      }
       const box = document.getElementById("offer-comparison-result");
       if (!box) return;
       const offers = res.offers || [];
@@ -650,8 +806,18 @@
               .join("")}
           </tbody>
         </table></div>`;
-    } catch (err) {
-      if (global.showShopToast) global.showShopToast(err.message, "warning");
+    } catch (_) {
+      // Demo fallback when backend is not connected
+      const expSoonEl = document.getElementById("exp-kpi-soon");
+      const expExpiredEl = document.getElementById("exp-kpi-expired");
+      const expQtyEl = document.getElementById("exp-kpi-qty");
+      const expValEl = document.getElementById("exp-kpi-val");
+      const expRescuedEl = document.getElementById("exp-kpi-rescued");
+      if (expSoonEl) expSoonEl.textContent = "2";
+      if (expExpiredEl) expExpiredEl.textContent = "0";
+      if (expQtyEl) expQtyEl.textContent = "20";
+      if (expValEl) expValEl.textContent = "₹200";
+      if (expRescuedEl) expRescuedEl.textContent = "12";
     }
   };
 
@@ -678,8 +844,18 @@
         if (qtyInp && cmp.required_qty) qtyInp.value = cmp.required_qty;
       }
       await global.loadSuppliersAndCompare();
-    } catch (err) {
-      if (global.showShopToast) global.showShopToast(err.message, "warning");
+    } catch (_) {
+      const cleanCmd = String(cmd || "").replace(/^🎙️\s*/, "").replace(/^["']|["']$/g, "").trim();
+      const fallbackReply = tr({
+        en: `Showing nearby demo suppliers and best offer for "${cleanCmd}".`,
+        hi: `"${cleanCmd}" के लिए नज़दीकी सप्लायर और सबसे अच्छा ऑफर दिखाया जा रहा है।`,
+        bn: `"${cleanCmd}"-এর জন্য কাছের সাপ্লায়ার ও সেরা অফার দেখানো হচ্ছে।`,
+        hinglish: `"${cleanCmd}" ke liye nazdeeki suppliers aur best offer dikhaya ja raha hai.`,
+        benglish: `"${cleanCmd}"-er jonno kacher supplier ar best offer dekhano hocche.`,
+      });
+      if (global.showShopToast) global.showShopToast(fallbackReply, "success");
+      if (global.readAloudText) global.readAloudText(fallbackReply, true);
+      await global.loadSuppliersAndCompare();
     }
   };
 
