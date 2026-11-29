@@ -26,6 +26,7 @@ from app.schemas.domain import (
 from app.services.demand_service import DemandService
 from app.services.expiry_service import ExpiryRescueService
 from app.services.ledger_service import LedgerService
+from app.utils.project_knowledge import resolve_project_knowledge
 from app.services.supplier_service import SupplierDiscoveryService
 from app.utils.fuzzy import match_best, normalize_name
 
@@ -517,13 +518,18 @@ class VoiceService:
                     "benglish": "Sidebar theke Smart Bill Scanner open kore bill upload korun ba Live AI Bill diye Confirm korun.",
                 }[norm_lang]
             else:
-                fallback = {
-                    "en": f"Today's sales are {ctx['today_sales']} across {ctx['active_products_count']} products, with {ctx['total_pending_udhar']} pending udhar. I can record sales/udhar, scan bills, check expiry rescue, log missed demand, or compare suppliers.",
-                    "hi": f"आज की बिक्री {ctx['today_sales']} और कुल बकाया {ctx['total_pending_udhar']} है। मैं बिक्री, उधार खाता, बिल स्कैन, एक्सपायरी बचाव और सप्लायर तुलना में मदद कर सकता हूँ।",
-                    "bn": f"আজকের বিক্রি {ctx['today_sales']} এবং মোট বাকি {ctx['total_pending_udhar']}। আমি বিক্রি, বাকি খাতা, বিল স্ক্যান, এক্সপায়ারি ও সাপ্লায়ার তুলনায় সাহায্য করতে পারি।",
-                    "hinglish": f"Aaj ki bikri {ctx['today_sales']} aur pending udhar {ctx['total_pending_udhar']} hai. Main sale, udhar khata, bill scan, expiry rescue aur supplier compare me madad kar sakta hoon.",
-                    "benglish": f"Aajke bikri {ctx['today_sales']} ar baki {ctx['total_pending_udhar']}. Ami sale, khata, bill scan, expiry ar supplier compare e help korte pari.",
-                }[norm_lang]
+                project_ans = resolve_project_knowledge(raw_text or "", norm_lang, ctx)
+                if project_ans:
+                    source_label = "From DukaanIQ knowledge"
+                    fallback = project_ans
+                else:
+                    fallback = {
+                        "en": f"Today's sales are {ctx['today_sales']} across {ctx['active_products_count']} products, with {ctx['total_pending_udhar']} pending udhar. I can record sales/udhar, scan bills, check expiry rescue, log missed demand, or compare suppliers.",
+                        "hi": f"आज की बिक्री {ctx['today_sales']} और कुल बकाया {ctx['total_pending_udhar']} है। मैं बिक्री, उधार खाता, बिल स्कैन, एक्सपायरी बचाव और सप्लायर तुलना में मदद कर सकता हूँ।",
+                        "bn": f"আজকের বিক্রি {ctx['today_sales']} এবং মোট বাকি {ctx['total_pending_udhar']}। আমি বিক্রি, বাকি খাতা, বিল স্ক্যান, এক্সপায়ারি ও সাপ্লায়ার তুলনায় সাহায্য করতে পারি।",
+                        "hinglish": f"Aaj ki bikri {ctx['today_sales']} aur pending udhar {ctx['total_pending_udhar']} hai. Main sale, udhar khata, bill scan, expiry rescue aur supplier compare me madad kar sakta hoon.",
+                        "benglish": f"Aajke bikri {ctx['today_sales']} ar baki {ctx['total_pending_udhar']}. Ami sale, khata, bill scan, expiry ar supplier compare e help korte pari.",
+                    }[norm_lang]
 
             if gemini_client.settings.qwen_configured or gemini_client.settings.gemini_configured:
                 reply = gemini_client.answer_shop_question(

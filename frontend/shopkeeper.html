@@ -2506,7 +2506,7 @@ SK
           message: text,
           language_hint: detectedLang,
           mode: window.currentAIMode || 'auto',
-          source: 'typed',
+          source: fromVoice ? 'voice' : 'typed',
           reply_mode: window.currentReplyMode || 'text'
         });
       } catch (_) {
@@ -2575,13 +2575,71 @@ SK
           : "Udhar Khata is DukaanIQ's digital credit ledger. Record customer dues by voice or text and send WhatsApp UPI payment reminders.";
         replyHtml = `<p class="text-body-md font-medium">${speechText}</p>`;
       } else {
-        speechText = {
-          bn: 'আপনার প্রশ্ন বুঝতে পেরেছি। DukaanIQ আপনার দোকানের হিসাব ও স্টকের তথ্য নিরাপদে আপডেট করছে।',
-          benglish: 'Apnar prosno bujhte perechi. DukaanIQ dokaner shob hisab update rakhche.',
-          hi: 'जी, आपकी बात समझ ली गई है और खाता बही में रिकॉर्ड सुरक्षित है।',
-          hinglish: 'Aapki query process ho gayi hai. DukaanIQ shop data sync kar raha hai.',
-          en: 'Query processed successfully. DukaanIQ is managing your shop ledger and inventory in real time.'
-        }[detectedLang];
+        sourceLabel = 'From DukaanIQ knowledge';
+        const kbTopics = [
+          {
+            kws: ['sync', 'update', 'horaha', 'ho raha', 'konsa data', 'kaunsa data', 'database', 'db', 'store', 'stored', 'save', 'kahan', 'where', 'located', 'sqlite', 'postgres'],
+            map: {
+              en: 'DukaanIQ syncs live Sales, Stock, Udhar Khata, Ledger, Expiry Batches, Suppliers, and Chat History with the FastAPI backend (/api/v1/*) stored in PostgreSQL on Railway (or SQLite dukaaniq.db locally), while UI language and session stay in browser localStorage.',
+              hi: 'DukaanIQ आपकी लाइव बिक्री, स्टॉक, उधार खाता, लेजर, एक्सपायरी बैच और सप्लायर डेटा को FastAPI बैकएंड (/api/v1/*) के ज़रिए PostgreSQL (लोकल में SQLite dukaaniq.db) में सिंक व सेव करता है।',
+              bn: 'DukaanIQ আপনার লাইভ বিক্রি, স্টক, বাকি খাতা, লেজার, এক্সপায়ারি ব্যাচ এবং সাপ্লায়ার ডেটা FastAPI ব্যাকএন্ড (/api/v1/*) দিয়ে PostgreSQL-এ (লোকালে SQLite dukaaniq.db) সিঙ্ক ও সেভ করে।',
+              hinglish: 'DukaanIQ aapka live Sales, Stock, Udhar Khata, Ledger, Expiry Batches aur Suppliers data FastAPI backend (/api/v1/*) ke through PostgreSQL (local mein SQLite dukaaniq.db) mein sync aur save karta hai. Language aur session browser localStorage mein rehta hai.',
+              benglish: 'DukaanIQ apnar live Bikri, Stock, Baki Khata, Ledger, Expiry Batch ar Supplier data FastAPI backend (/api/v1/*) diye PostgreSQL-e (local-e SQLite dukaaniq.db) sync kore.'
+            }
+          },
+          {
+            kws: ['voice', 'mic', 'qwen', 'gemini', 'llm', 'api', 'chatbot', 'ai', 'assistant', 'speak'],
+            map: {
+              en: 'Voice & AI Hub listens live via SpeechRecognition (with /api/v1/voice/transcribe fallback), understands 5 languages via Qwen4-Max -> Gemini 2.5 Flash -> fast parser, and speaks replies back automatically.',
+              hi: 'वॉइस व AI हब 5 भाषाओं में लाइव सुनता है, बैकएंड में Qwen4-Max और Gemini 2.5 Flash से समझता है, और जवाब भी बोलकर सुनाता है।',
+              bn: 'ভয়েস ও AI হাব ৫টি ভাষায় লাইভ শোনে, ব্যাকএন্ডে Qwen4-Max ও Gemini 2.5 Flash দিয়ে বোঝে এবং উত্তরও মুখে বলে শোনায়।',
+              hinglish: 'Voice & AI Hub 5 languages mein live sunta hai, backend mein Qwen4-Max aur Gemini 2.5 Flash se samajhta hai, aur jawab bolkar sunata hai.',
+              benglish: 'Voice & AI Hub 5 ta bhashay live shone, backend-e Qwen4-Max ar Gemini 2.5 Flash diye bojhe ebong uttor bole shonay.'
+            }
+          },
+          {
+            kws: ['expiry', 'expire', 'barcode', 'batch', 'rescue', 'bogo'],
+            map: {
+              en: 'Open Expiry Rescue from the sidebar to scan barcodes and expiry labels with your back camera, track batches, and create BOGO or clearance discount offers.',
+              hi: 'साइडबार से Expiry Rescue खोलें, बैक कैमरा से बारकोड और एक्सपायरी स्कैन करें, और BOGO या छूट के ऑफर बनाएं।',
+              bn: 'সাইডবার থেকে Expiry Rescue খুলুন, ব্যাক ক্যামেরা দিয়ে বারকোড ও মেয়াদ স্ক্যান করুন এবং BOGO বা ছাড়ের অফার তৈরি করুন।',
+              hinglish: 'Sidebar se Expiry Rescue kholein, back camera se barcode aur expiry scan karein, aur BOGO ya discount offers banayein.',
+              benglish: 'Sidebar theke Expiry Rescue khulun, back camera diye barcode o expiry scan korun ebong BOGO offer banan.'
+            }
+          },
+          {
+            kws: ['supplier', 'dealer', 'offer', 'compare', 'delivery', 'pin', 'aas paas', 'kacher'],
+            map: {
+              en: 'Open Suppliers & Offers from the sidebar to search nearby wholesalers by GPS, area, or PIN code and compare fair Net Cost = (Qty × Rate) − Discount + Delivery.',
+              hi: 'साइडबार से Suppliers & Offers खोलें और GPS, इलाके या PIN कोड से थोक डीलर खोजकर असली कुल कीमत की तुलना करें।',
+              bn: 'সাইডবার থেকে Suppliers & Offers খুলে GPS, এলাকা বা পিন কোড দিয়ে ডিলার খুঁজুন ও আসল দাম তুলনা করুন।',
+              hinglish: 'Sidebar se Suppliers & Offers kholein aur GPS, area ya PIN code se wholesale dealers dhoondhkar Net Cost compare karein.',
+              benglish: 'Sidebar theke Suppliers & Offers khule GPS, area ba PIN diye dealer khunjun o dam compare korun.'
+            }
+          },
+          {
+            kws: ['soundbox', 'upi', 'speaker', 'deploy', 'railway', 'vercel', 'ledger', 'dashboard'],
+            map: {
+              en: 'DukaanIQ runs its frontend on Vercel and FastAPI + PostgreSQL backend on Railway. Dashboard tracks live KPIs, Ledger exports CSV, and Soundbox announces real today UPI totals.',
+              hi: 'DukaanIQ का फ्रंटएंड Vercel पर और FastAPI + PostgreSQL बैकएंड Railway पर चलता है। डैशबोर्ड पर लाइव KPI, लेजर में CSV और साउंडबॉक्स पर असली UPI सुनाई देता है।',
+              bn: 'DukaanIQ-এর ফ্রন্টএন্ড Vercel-এ এবং FastAPI + PostgreSQL ব্যাকএন্ড Railway-তে চলে। ড্যাশবোর্ডে লাইভ KPI, লেজারে CSV এবং সাউন্ডবক্সে আসল UPI শোনা যায়।',
+              hinglish: 'DukaanIQ ka frontend Vercel par aur FastAPI + PostgreSQL backend Railway par chalta hai. Dashboard par live KPIs, Ledger mein CSV export aur Soundbox par real UPI sunayi deta hai.',
+              benglish: 'DukaanIQ-er frontend Vercel-e ar FastAPI + PostgreSQL backend Railway-te chole. Dashboard-e live KPI, Ledger-e CSV ar Soundbox-e asol UPI shona jay.'
+            }
+          }
+        ];
+        const matchedTopic = kbTopics.find(t => t.kws.some(k => lower.includes(k)));
+        if (matchedTopic) {
+          speechText = matchedTopic.map[detectedLang] || matchedTopic.map.en;
+        } else {
+          speechText = {
+            bn: 'আপনি আমাকে আজকের বিক্রি, লাভ, কম স্টক, বাকি খাতা, বিল স্ক্যান, এক্সপায়ারি, কাছের সাপ্লায়ার বা DukaanIQ ডেটা/সিঙ্ক সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।',
+            benglish: 'Apni amake aajker bikri, lav, kom stock, baki khata, bill scan, expiry, kacher supplier ba DukaanIQ data/sync niye jekono prosno korte paren.',
+            hi: 'आप मुझसे आज की बिक्री, मुनाफा, कम स्टॉक, उधार खाता, बिल स्कैन, एक्सपायरी, नज़दीकी सप्लायर या DukaanIQ डेटा सिंक के बारे में कुछ भी पूछ सकते हैं।',
+            hinglish: 'Aap mujhse aaj ki bikri, profit, low stock, udhar khata, bill scan, expiry rescue, nearby suppliers, ya DukaanIQ data & sync ke baare mein kuch bhi pooch sakte hain.',
+            en: 'Ask me about today\'s sales, net profit, low stock, Udhar Khata, bill scanning, Expiry Rescue, nearby suppliers, or how DukaanIQ stores and syncs your shop data.'
+          }[detectedLang];
+        }
         replyHtml = `<p class="text-body-md font-medium">${speechText}</p>`;
       }
 
