@@ -681,13 +681,13 @@ SK
 </button>
 </div>
 <div>
-<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary text-on-secondary uppercase tracking-wider">Fast Voice Record</span>
-<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-1">Tap &amp; Speak: "Rahim ko 250 rupaye udhar likho"</h3>
-<p class="text-[12px] text-on-surface-variant">Instant customer name detection, disambiguation &amp; SMS notification</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary text-on-secondary uppercase tracking-wider" data-i18n="khata_fast_badge">Fast Voice Record</span>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-1" data-i18n="khata_tap_speak">Tap &amp; Speak: "Rahim ko 250 rupaye udhar likho"</h3>
+<p class="text-[12px] text-on-surface-variant" data-i18n="khata_tap_sub">Instant customer name detection, disambiguation &amp; SMS notification</p>
 </div>
 </div>
 <div class="flex items-center gap-2">
-<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.promptAddKhataCustomer()" type="button">
+<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.promptAddKhataCustomer()" type="button" data-i18n="khata_new_btn">
         + New Customer
       </button>
 </div>
@@ -696,13 +696,13 @@ SK
 <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
 <div class="relative w-full sm:w-80">
 <span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-on-surface-variant">search</span>
-<input class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-lowest border border-surface-container text-on-surface text-[13px] outline-none focus:border-primary shadow-sm" id="khata-search-input" oninput="window.filterKhataCards(this.value)" placeholder="Search customer by name or phone..." type="text">
+<input class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-lowest border border-surface-container text-on-surface text-[13px] outline-none focus:border-primary shadow-sm" id="khata-search-input" oninput="window.filterKhataCards(this.value)" placeholder="Search customer by name or phone..." data-i18n-placeholder="ph_khata_search" type="text">
 </div>
 <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto" id="khata-filter-pills">
-<button type="button" onclick="window.filterKhataStatus('all', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-bold text-[11px] shadow-sm cursor-pointer">All</button>
-<button type="button" onclick="window.filterKhataStatus('overdue', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">Overdue &gt; 15 Days</button>
-<button type="button" onclick="window.filterKhataStatus('high', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">High Balance &gt; ₹2,000</button>
-<button type="button" onclick="window.filterKhataStatus('settled', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer">Settled Today</button>
+<button type="button" onclick="window.filterKhataStatus('all', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-bold text-[11px] shadow-sm cursor-pointer" data-i18n="khata_filter_all">All</button>
+<button type="button" onclick="window.filterKhataStatus('overdue', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer" data-i18n="khata_filter_overdue">Overdue &gt; 15 Days</button>
+<button type="button" onclick="window.filterKhataStatus('high', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer" data-i18n="khata_filter_high">High Balance &gt; ₹2,000</button>
+<button type="button" onclick="window.filterKhataStatus('settled', this)" class="khata-filter-btn px-3 py-1 rounded-full bg-surface-container text-on-surface font-semibold text-[11px] hover:bg-surface-container-high cursor-pointer" data-i18n="khata_filter_settled">Settled Today</button>
 </div>
 </div>
 <!-- Customer Cards Grid -->
@@ -719,17 +719,17 @@ SK
 <div class="text-[11px] text-on-surface-variant">Near Old Mosque • +91 98210 11234</div>
 </div>
 </div>
-<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold">12 days pending</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold" data-i18n="khata_badge_pending">12 days pending</span>
 </div>
 <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
-<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="text-[12px] text-on-surface-variant font-medium" data-i18n="khata_bal_lbl">Current Balance:</span>
 <span class="khata-balance text-headline-sm font-extrabold text-secondary">₹1,850</span>
 </div>
 <div class="flex items-center gap-2">
 <button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9821011234', 'Rahim Khan', 1850)" type="button">
-<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+<span class="material-symbols-outlined text-[15px]">send</span> <span data-i18n="khata_wa_btn">WhatsApp Link</span>
         </button>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Khan')" type="button">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Khan')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
 </div>
@@ -746,17 +746,17 @@ SK
 <div class="text-[11px] text-on-surface-variant">Govt Primary School • +91 97110 54321</div>
 </div>
 </div>
-<span class="px-2 py-0.5 rounded text-[10px] bg-green-100 text-[#16A34A] font-bold">Regular</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-green-100 text-[#16A34A] font-bold" data-i18n="khata_badge_regular">Regular</span>
 </div>
 <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
-<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="text-[12px] text-on-surface-variant font-medium" data-i18n="khata_bal_lbl">Current Balance:</span>
 <span class="khata-balance text-headline-sm font-extrabold text-secondary">₹640</span>
 </div>
 <div class="flex items-center gap-2">
 <button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9711054321', 'Sunil Verma', 640)" type="button">
-<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+<span class="material-symbols-outlined text-[15px]">send</span> <span data-i18n="khata_wa_btn">WhatsApp Link</span>
         </button>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Sunil Verma')" type="button">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Sunil Verma')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
 </div>
@@ -773,17 +773,17 @@ SK
 <div class="text-[11px] text-on-surface-variant">Auto Stand Chowk • +91 94120 88990</div>
 </div>
 </div>
-<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold">Overdue 21d</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-red-100 text-error font-bold" data-i18n="khata_badge_overdue">Overdue 21d</span>
 </div>
 <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
-<span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+<span class="text-[12px] text-on-surface-variant font-medium" data-i18n="khata_bal_lbl">Current Balance:</span>
 <span class="khata-balance text-headline-sm font-extrabold text-secondary">₹3,450</span>
 </div>
 <div class="flex items-center gap-2">
 <button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm cursor-pointer" onclick="window.sendKhataWhatsApp('9412088990', 'Rahim Ali', 3450)" type="button">
-<span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+<span class="material-symbols-outlined text-[15px]">send</span> <span data-i18n="khata_wa_btn">WhatsApp Link</span>
         </button>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Ali')" type="button">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Ali')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
 </div>
@@ -1105,6 +1105,13 @@ SK
       ledger_title: 'Hisab-Kitab Ledger', ledger_subtitle: 'Real-time daily cashbook, UPI settlements, and credit journal', ledger_export_btn: 'Export Day PDF',
       scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Instant Kirana OCR: Scan handwritten wholesaler parchi or distributor GST invoices', scanner_cam_badge: 'Camera: Back Lens (HD)',
       khata_title: 'Voice Udhar & Khata', khata_subtitle: 'Manage customer credit, send WhatsApp payment links, and record voice debts',
+      khata_total_lbl: 'Total Udhar:', khata_collected_lbl: 'Collected Today:', khata_fast_badge: 'Fast Voice Record',
+      khata_tap_speak: 'Tap & Speak: "Rahim ko 250 rupaye udhar likho"',
+      khata_tap_sub: 'Instant customer name detection, disambiguation & SMS notification',
+      khata_new_btn: '+ New Customer', ph_khata_search: 'Search customer by name or phone...',
+      khata_filter_all: 'All', khata_filter_overdue: 'Overdue > 15 Days', khata_filter_high: 'High Balance > ₹2,000', khata_filter_settled: 'Settled Today',
+      khata_bal_lbl: 'Current Balance:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Pay',
+      khata_badge_pending: '12 days pending', khata_badge_regular: 'Regular', khata_badge_overdue: 'Overdue 21d', khata_badge_added: 'Just Added',
       exp_title: 'Expiry Rescue & Clearance Alerts', exp_subtitle: 'Identify products approaching expiry early and recover cash via safe bundles or discounts.',
       exp_seed_btn: 'Load Demo Scenario (20 Parle-G)', exp_sup_btn: 'Suppliers & Offers →',
       exp_kpi_soon: 'Expiring Soon', exp_kpi_expired: 'Already Expired', exp_kpi_qty: 'Qty at Risk', exp_kpi_val: 'Value at Risk', exp_kpi_rescued: 'Sold Before Expiry',
@@ -1144,6 +1151,13 @@ SK
       ledger_title: 'हिसाब-किताब खाता बही', ledger_subtitle: 'दैनिक नकद, UPI और उधार लेन-देन का रियल-टाइम रिकॉर्ड', ledger_export_btn: 'PDF डाउनलोड करें',
       scanner_title: 'स्मार्ट बिल स्कैनर', scanner_subtitle: 'हाथ से लिखी थोक पर्ची या GST बिल को तुरंत स्कैन करें', scanner_cam_badge: 'कैमरा: बैक लेंस (HD)',
       khata_title: 'बोलकर उधार व खाता', khata_subtitle: 'ग्राहक उधार संभालें, WhatsApp पेमेंट लिंक भेजें और बोलकर लिखें',
+      khata_total_lbl: 'कुल उधार:', khata_collected_lbl: 'आज वसूली:', khata_fast_badge: 'फास्ट वॉइस रिकॉर्ड',
+      khata_tap_speak: 'माइक दबाएं और बोलें: "रहीम को 250 रुपये उधार लिखो"',
+      khata_tap_sub: 'तुरंत ग्राहक की पहचान, मिलान और SMS सूचना',
+      khata_new_btn: '+ नया ग्राहक', ph_khata_search: 'नाम या फोन से ग्राहक खोजें...',
+      khata_filter_all: 'सभी', khata_filter_overdue: 'बकाया > 15 दिन', khata_filter_high: 'बड़ा उधार > ₹2,000', khata_filter_settled: 'आज चुकता',
+      khata_bal_lbl: 'वर्तमान बकाया:', khata_wa_btn: 'WhatsApp लिंक', khata_pay_btn: '+ जमा',
+      khata_badge_pending: '12 दिन से बकाया', khata_badge_regular: 'नियमित', khata_badge_overdue: '21 दिन से बकाया', khata_badge_added: 'अभी जोड़ा गया',
       exp_title: 'एक्सपायरी बचाओ और अलर्ट', exp_subtitle: 'एक्सपायर होने वाले सामान की पहचान करें और समय रहते बंडल या छूट से नुकसान बचाएं।',
       exp_seed_btn: 'डेमो डेटा लोड करें (20 Parle-G)', exp_sup_btn: 'सप्लायर व ऑफर देखें →',
       exp_kpi_soon: 'जल्द एक्सपायर', exp_kpi_expired: 'एक्सपायर्ड', exp_kpi_qty: 'जोखिम मात्रा', exp_kpi_val: 'जोखिम मूल्य', exp_kpi_rescued: 'बचाया गया माल',
@@ -1183,6 +1197,13 @@ SK
       ledger_title: 'হিসাব-খাতা লেজার', ledger_subtitle: 'দৈনিক নগদ, UPI এবং বাকি খাতার লাইভ হিসাব', ledger_export_btn: 'PDF ডাউনলোড',
       scanner_title: 'স্মার্ট বিল স্ক্যানার', scanner_subtitle: 'হাতে লেখা পাইকারি বিল বা GST ইনভয়েস দ্রুত স্ক্যান করুন', scanner_cam_badge: 'ক্যামেরা: ব্যাক লেন্স (HD)',
       khata_title: 'ভয়েস বাকি ও খাতা', khata_subtitle: 'গ্রাহকের বাকি পরিচালনা করুন, WhatsApp লিংক পাঠান ও ভয়েসে লিখুন',
+      khata_total_lbl: 'মোট বাকি:', khata_collected_lbl: 'আজ আদায়:', khata_fast_badge: 'দ্রুত ভয়েস রেকর্ড',
+      khata_tap_speak: 'ট্যাপ করে বলুন: "রহিম ২৫০ টাকা বাকি নিয়েছে"',
+      khata_tap_sub: 'তাৎক্ষণিক গ্রাহক শনাক্তকরণ ও SMS বিজ্ঞপ্তি',
+      khata_new_btn: '+ নতুন গ্রাহক', ph_khata_search: 'নাম বা ফোন দিয়ে গ্রাহক খুঁজুন...',
+      khata_filter_all: 'সব', khata_filter_overdue: 'বকেয়া > ১৫ দিন', khata_filter_high: 'বেশি বাকি > ₹২,০০০', khata_filter_settled: 'আজ পরিশোধিত',
+      khata_bal_lbl: 'বর্তমান বাকি:', khata_wa_btn: 'WhatsApp লিংক', khata_pay_btn: '+ জমা',
+      khata_badge_pending: '১২ দিন বাকি', khata_badge_regular: 'নিয়মিত', khata_badge_overdue: '২১ দিন বকেয়া', khata_badge_added: 'এইমাত্র যোগ হয়েছে',
       exp_title: 'এক্সপায়ারি বাঁচাও ও সতর্কতা', exp_subtitle: 'মেয়াদ উত্তীর্ণ হওয়ার আগে পণ্য শনাক্ত করুন এবং বান্ডিল বা ছাড়ে ক্ষতি বাঁচান।',
       exp_seed_btn: 'ডেমো ডেটা লোড করুন (20 Parle-G)', exp_sup_btn: 'সাপ্লায়ার ও অফার দেখুন →',
       exp_kpi_soon: 'শীঘ্রই মেয়াদ শেষ', exp_kpi_expired: 'মেয়াদোত্তীর্ণ', exp_kpi_qty: 'ঝুঁকিপূর্ণ পরিমাণ', exp_kpi_val: 'ঝুঁকিপূর্ণ মূল্য', exp_kpi_rescued: 'মেয়াদের আগে বিক্রি',
@@ -1222,6 +1243,13 @@ SK
       ledger_title: 'Hisab-Kitab Khata', ledger_subtitle: 'Rozana cash, UPI aur udhar ka real-time record', ledger_export_btn: 'Day PDF Export',
       scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Thok parchi ya GST bill photo se turant scan karein', scanner_cam_badge: 'Camera: Back Lens (HD)',
       khata_title: 'Voice Udhar & Khata', khata_subtitle: 'Customer udhar manage karein, WhatsApp link bhejein aur bolkar likhein',
+      khata_total_lbl: 'Total Udhar:', khata_collected_lbl: 'Aaj Vasuli:', khata_fast_badge: 'Fast Voice Record',
+      khata_tap_speak: 'Tap & Speak: "Rahim ko 250 rupaye udhar likho"',
+      khata_tap_sub: 'Turant customer pehchan, match aur SMS notification',
+      khata_new_btn: '+ Naya Customer', ph_khata_search: 'Naam ya phone se customer khojein...',
+      khata_filter_all: 'Sabhi', khata_filter_overdue: 'Baki > 15 Din', khata_filter_high: 'Zyada Udhar > ₹2,000', khata_filter_settled: 'Aaj Chukta',
+      khata_bal_lbl: 'Abhi ka Baki:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Jama',
+      khata_badge_pending: '12 din se baki', khata_badge_regular: 'Regular', khata_badge_overdue: '21 din overdue', khata_badge_added: 'Abhi Joda Gaya',
       exp_title: 'Expiry Rescue & Nuksan Bachao', exp_subtitle: 'Jaldi expire hone wala maal pehchanein aur bundle ya discount se loss bachayein.',
       exp_seed_btn: 'Demo Scenario Load Karein', exp_sup_btn: 'Suppliers & Offers Dekhein →',
       exp_kpi_soon: 'Jaldi Expire', exp_kpi_expired: 'Expire Ho Chuka', exp_kpi_qty: 'Risk Qty', exp_kpi_val: 'Risk Value', exp_kpi_rescued: 'Bacha Hua Maal',
@@ -1261,6 +1289,13 @@ SK
       ledger_title: 'Hisab-Khata Ledger', ledger_subtitle: 'Daily cash, UPI ebong bakir hisab live dekhun', ledger_export_btn: 'Day PDF Export',
       scanner_title: 'Smart Bill Scanner', scanner_subtitle: 'Hate lekha paikari bill ba GST invoice scan korun', scanner_cam_badge: 'Camera: Back Lens (HD)',
       khata_title: 'Voice Baki o Khata', khata_subtitle: 'Customer baki dekhuun, WhatsApp link pathan ebong mukhe bole likhun',
+      khata_total_lbl: 'Mot Baki:', khata_collected_lbl: 'Aaj Aday:', khata_fast_badge: 'Fast Voice Record',
+      khata_tap_speak: 'Tap kore bolun: "Rahim 250 taka baki nilo"',
+      khata_tap_sub: 'Sathe sathe customer chinte para o SMS notification',
+      khata_new_btn: '+ Notun Customer', ph_khata_search: 'Nam ba phone diye customer khunjun...',
+      khata_filter_all: 'Shob', khata_filter_overdue: 'Baki > 15 Din', khata_filter_high: 'Beshi Baki > ₹2,000', khata_filter_settled: 'Aaj Shodh',
+      khata_bal_lbl: 'Bortoman Baki:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Joma',
+      khata_badge_pending: '12 din baki', khata_badge_regular: 'Niyomito', khata_badge_overdue: '21 din baki', khata_badge_added: 'Eimatro Jog Hoyeche',
       exp_title: 'Expiry Bachao o Alert', exp_subtitle: 'Expire howar aage maal chinte parun ebong bundle ba chhar diye loss bachan.',
       exp_seed_btn: 'Demo Scenario Load Korun', exp_sup_btn: 'Supplier o Offer Dekhun →',
       exp_kpi_soon: 'Shighroi Expire', exp_kpi_expired: 'Expire Hoye Geche', exp_kpi_qty: 'Risk Poriman', exp_kpi_val: 'Risk Dam', exp_kpi_rescued: 'Bacha Maal',
@@ -1458,6 +1493,7 @@ SK
     if (window.loadSuppliersAndCompare && !document.getElementById('view-suppliers')?.classList.contains('hidden')) {
       window.loadSuppliersAndCompare();
     }
+    if (typeof updateKhataBadges === 'function') updateKhataBadges();
   };
 
   window.setSpeechLang = function(langCode, syncUiLang = false) {
@@ -1956,15 +1992,19 @@ SK
 
   // -------------------- KHATA ACTIONS --------------------
   function updateKhataBadges() {
+    const lang = localStorage.getItem('dq_lang') || 'en';
+    const dict = i18nDict[lang] || i18nDict.en;
     const tEl = document.getElementById('khata-total-badge');
     const cEl = document.getElementById('khata-collected-badge');
-    if (tEl) tEl.textContent = `Total Udhar: ₹${totalUdharAmount.toLocaleString('en-IN')}`;
-    if (cEl) cEl.textContent = `Collected Today: ₹${collectedTodayAmount.toLocaleString('en-IN')}`;
+    if (tEl) tEl.textContent = `${dict.khata_total_lbl || 'Total Udhar:'} ₹${totalUdharAmount.toLocaleString('en-IN')}`;
+    if (cEl) cEl.textContent = `${dict.khata_collected_lbl || 'Collected Today:'} ₹${collectedTodayAmount.toLocaleString('en-IN')}`;
   }
 
   function addKhataCustomerCard(name, area, phone, amount) {
     const grid = document.getElementById('khata-cards-grid');
     if (!grid) return null;
+    const lang = localStorage.getItem('dq_lang') || 'en';
+    const dict = i18nDict[lang] || i18nDict.en;
     const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'CU';
     const card = document.createElement('div');
     card.className = 'bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3 hover:border-secondary transition-all';
@@ -1977,17 +2017,17 @@ SK
             <div class="text-[11px] text-on-surface-variant">${area} • +91 ${phone}</div>
           </div>
         </div>
-        <span class="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 font-bold">Just Added</span>
+        <span class="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 font-bold" data-i18n="khata_badge_added">${dict.khata_badge_added || 'Just Added'}</span>
       </div>
       <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between">
-        <span class="text-[12px] text-on-surface-variant font-medium">Current Balance:</span>
+        <span class="text-[12px] text-on-surface-variant font-medium" data-i18n="khata_bal_lbl">${dict.khata_bal_lbl || 'Current Balance:'}</span>
         <span class="khata-balance text-headline-sm font-extrabold text-secondary">₹${Number(amount).toLocaleString('en-IN')}</span>
       </div>
       <div class="flex items-center gap-2">
         <button class="flex-1 py-1.5 rounded-lg bg-[#25D366] text-white font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm" onclick="window.sendKhataWhatsApp('${phone}', '${name.replace(/'/g, '')}', ${amount})" type="button">
-          <span class="material-symbols-outlined text-[15px]">send</span> WhatsApp Link
+          <span class="material-symbols-outlined text-[15px]">send</span> <span data-i18n="khata_wa_btn">${dict.khata_wa_btn || 'WhatsApp Link'}</span>
         </button>
-        <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px]" onclick="window.recordKhataPayBtn(this, '${name.replace(/'/g, '')}')" type="button">+ Pay</button>
+        <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px]" onclick="window.recordKhataPayBtn(this, '${name.replace(/'/g, '')}')" type="button" data-i18n="khata_pay_btn">${dict.khata_pay_btn || '+ Pay'}</button>
       </div>
     `;
     grid.prepend(card);
