@@ -9,7 +9,7 @@
  *   5. `http://localhost:8000` when opened via file:// or local static dev server
  */
 (function (global) {
-  const PRODUCTION_API_URL = 'dukaaniq-production.up.railway.app';
+  const PRODUCTION_API_URL = 'https://dukaaniq-production.up.railway.app';
 
   const isLocalAltPort =
     global.location.protocol === 'file:' ||
