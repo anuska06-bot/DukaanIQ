@@ -511,7 +511,7 @@ SK
 <p class="text-[13px] text-on-surface-variant mt-1" data-i18n="scanner_subtitle">Instant Kirana OCR: Scan handwritten wholesaler parchi or distributor GST invoices</p>
 </div>
 <div class="flex items-center gap-2">
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-surface-container text-on-surface text-[12px] font-semibold" onclick="alert('Camera switched to Back HD Lens');" type="button" data-i18n="scanner_cam_badge">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-surface-container text-on-surface text-[12px] font-semibold" onclick="window.showShopToast('Camera switched to Back HD Lens', 'primary');" type="button" data-i18n="scanner_cam_badge">
         Camera: Back Lens (HD)
       </button>
 </div>
@@ -682,14 +682,18 @@ SK
 </div>
 <div>
 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary text-on-secondary uppercase tracking-wider" data-i18n="khata_fast_badge">Fast Voice Record</span>
-<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-1" data-i18n="khata_tap_speak">Tap &amp; Speak: "Rahim ko 250 rupaye udhar likho"</h3>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-1" id="khata-voice-status" data-i18n="khata_tap_speak">Tap &amp; Speak: "Rahim ko 250 rupaye udhar likho"</h3>
 <p class="text-[12px] text-on-surface-variant" data-i18n="khata_tap_sub">Instant customer name detection, disambiguation &amp; SMS notification</p>
 </div>
 </div>
-<div class="flex items-center gap-2">
-<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 active:scale-95 transition-all" onclick="window.promptAddKhataCustomer()" type="button" data-i18n="khata_new_btn">
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 active:scale-95 transition-all cursor-pointer" onclick="window.promptAddKhataCustomer()" type="button" data-i18n="khata_new_btn">
         + New Customer
       </button>
+<button class="px-3.5 py-2.5 rounded-xl bg-red-50 text-error border border-red-200 font-bold text-[12px] shadow-sm hover:bg-red-100 active:scale-95 transition-all flex items-center gap-1 cursor-pointer" onclick="window.clearAllKhataCards()" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+<span data-i18n="khata_clear_all_btn">Remove All</span>
+</button>
 </div>
 </div>
 <!-- Search & Filter Row -->
@@ -732,6 +736,9 @@ SK
 <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Khan')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
+<button class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-error cursor-pointer" onclick="window.removeKhataCard(this)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
 </div>
 </div>
 <!-- Card 2 -->
@@ -759,6 +766,9 @@ SK
 <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Sunil Verma')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
+<button class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-error cursor-pointer" onclick="window.removeKhataCard(this)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
 </div>
 </div>
 <!-- Card 3 -->
@@ -786,6 +796,9 @@ SK
 <button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-[11px] cursor-pointer" onclick="window.recordKhataPayBtn(this, 'Rahim Ali')" type="button" data-i18n="khata_pay_btn">
           + Pay
         </button>
+<button class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-error cursor-pointer" onclick="window.removeKhataCard(this)" title="Remove" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
 </div>
 </div>
 </div>
@@ -1112,6 +1125,8 @@ SK
       khata_filter_all: 'All', khata_filter_overdue: 'Overdue > 15 Days', khata_filter_high: 'High Balance > ₹2,000', khata_filter_settled: 'Settled Today',
       khata_bal_lbl: 'Current Balance:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Pay',
       khata_badge_pending: '12 days pending', khata_badge_regular: 'Regular', khata_badge_overdue: 'Overdue 21d', khata_badge_added: 'Just Added',
+      khata_clear_all_btn: 'Remove All', khata_listening: 'Listening... Speak customer name & amount',
+      voice_listening: 'Listening... Speak now (Auto-sends when you finish)', voice_no_speech: 'No speech detected. Tap the mic and speak clearly.', voice_mic_denied: 'Microphone permission denied. Please allow mic access in your browser.',
       exp_title: 'Expiry Rescue & Clearance Alerts', exp_subtitle: 'Identify products approaching expiry early and recover cash via safe bundles or discounts.',
       exp_seed_btn: 'Load Demo Scenario (20 Parle-G)', exp_sup_btn: 'Suppliers & Offers →',
       exp_kpi_soon: 'Expiring Soon', exp_kpi_expired: 'Already Expired', exp_kpi_qty: 'Qty at Risk', exp_kpi_val: 'Value at Risk', exp_kpi_rescued: 'Sold Before Expiry',
@@ -1158,6 +1173,8 @@ SK
       khata_filter_all: 'सभी', khata_filter_overdue: 'बकाया > 15 दिन', khata_filter_high: 'बड़ा उधार > ₹2,000', khata_filter_settled: 'आज चुकता',
       khata_bal_lbl: 'वर्तमान बकाया:', khata_wa_btn: 'WhatsApp लिंक', khata_pay_btn: '+ जमा',
       khata_badge_pending: '12 दिन से बकाया', khata_badge_regular: 'नियमित', khata_badge_overdue: '21 दिन से बकाया', khata_badge_added: 'अभी जोड़ा गया',
+      khata_clear_all_btn: 'सभी हटाएं', khata_listening: 'सुन रहा हूँ... ग्राहक का नाम और रकम बोलें',
+      voice_listening: 'सुन रहा हूँ... अब बोलें (बोलने के बाद अपने आप भेजा जाएगा)', voice_no_speech: 'आवाज़ सुनाई नहीं दी। माइक दबाकर साफ बोलें।', voice_mic_denied: 'माइक की अनुमति नहीं है। ब्राउज़र में माइक चालू करें।',
       exp_title: 'एक्सपायरी बचाओ और अलर्ट', exp_subtitle: 'एक्सपायर होने वाले सामान की पहचान करें और समय रहते बंडल या छूट से नुकसान बचाएं।',
       exp_seed_btn: 'डेमो डेटा लोड करें (20 Parle-G)', exp_sup_btn: 'सप्लायर व ऑफर देखें →',
       exp_kpi_soon: 'जल्द एक्सपायर', exp_kpi_expired: 'एक्सपायर्ड', exp_kpi_qty: 'जोखिम मात्रा', exp_kpi_val: 'जोखिम मूल्य', exp_kpi_rescued: 'बचाया गया माल',
@@ -1204,6 +1221,8 @@ SK
       khata_filter_all: 'সব', khata_filter_overdue: 'বকেয়া > ১৫ দিন', khata_filter_high: 'বেশি বাকি > ₹২,০০০', khata_filter_settled: 'আজ পরিশোধিত',
       khata_bal_lbl: 'বর্তমান বাকি:', khata_wa_btn: 'WhatsApp লিংক', khata_pay_btn: '+ জমা',
       khata_badge_pending: '১২ দিন বাকি', khata_badge_regular: 'নিয়মিত', khata_badge_overdue: '২১ দিন বকেয়া', khata_badge_added: 'এইমাত্র যোগ হয়েছে',
+      khata_clear_all_btn: 'সব মুছুন', khata_listening: 'শুনছি... গ্রাহকের নাম ও টাকার পরিমাণ বলুন',
+      voice_listening: 'শুনছি... এখন বলুন (বলা শেষ হলে নিজেই পাঠানো হবে)', voice_no_speech: 'কোনো কথা শোনা যায়নি। মাইকে ট্যাপ করে পরিষ্কার বলুন।', voice_mic_denied: 'মাইক্রোফোনের অনুমতি নেই। ব্রাউজার থেকে অনুমতি দিন।',
       exp_title: 'এক্সপায়ারি বাঁচাও ও সতর্কতা', exp_subtitle: 'মেয়াদ উত্তীর্ণ হওয়ার আগে পণ্য শনাক্ত করুন এবং বান্ডিল বা ছাড়ে ক্ষতি বাঁচান।',
       exp_seed_btn: 'ডেমো ডেটা লোড করুন (20 Parle-G)', exp_sup_btn: 'সাপ্লায়ার ও অফার দেখুন →',
       exp_kpi_soon: 'শীঘ্রই মেয়াদ শেষ', exp_kpi_expired: 'মেয়াদোত্তীর্ণ', exp_kpi_qty: 'ঝুঁকিপূর্ণ পরিমাণ', exp_kpi_val: 'ঝুঁকিপূর্ণ মূল্য', exp_kpi_rescued: 'মেয়াদের আগে বিক্রি',
@@ -1250,6 +1269,8 @@ SK
       khata_filter_all: 'Sabhi', khata_filter_overdue: 'Baki > 15 Din', khata_filter_high: 'Zyada Udhar > ₹2,000', khata_filter_settled: 'Aaj Chukta',
       khata_bal_lbl: 'Abhi ka Baki:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Jama',
       khata_badge_pending: '12 din se baki', khata_badge_regular: 'Regular', khata_badge_overdue: '21 din overdue', khata_badge_added: 'Abhi Joda Gaya',
+      khata_clear_all_btn: 'Sab Hatayein', khata_listening: 'Sun raha hoon... Customer ka naam aur rakam bolein',
+      voice_listening: 'Sun raha hoon... Ab bolein (Bolne ke baad auto-send hoga)', voice_no_speech: 'Aawaz nahi aayi. Mic dabakar saaf bolein.', voice_mic_denied: 'Mic permission nahi mili. Browser mein mic allow karein.',
       exp_title: 'Expiry Rescue & Nuksan Bachao', exp_subtitle: 'Jaldi expire hone wala maal pehchanein aur bundle ya discount se loss bachayein.',
       exp_seed_btn: 'Demo Scenario Load Karein', exp_sup_btn: 'Suppliers & Offers Dekhein →',
       exp_kpi_soon: 'Jaldi Expire', exp_kpi_expired: 'Expire Ho Chuka', exp_kpi_qty: 'Risk Qty', exp_kpi_val: 'Risk Value', exp_kpi_rescued: 'Bacha Hua Maal',
@@ -1296,6 +1317,8 @@ SK
       khata_filter_all: 'Shob', khata_filter_overdue: 'Baki > 15 Din', khata_filter_high: 'Beshi Baki > ₹2,000', khata_filter_settled: 'Aaj Shodh',
       khata_bal_lbl: 'Bortoman Baki:', khata_wa_btn: 'WhatsApp Link', khata_pay_btn: '+ Joma',
       khata_badge_pending: '12 din baki', khata_badge_regular: 'Niyomito', khata_badge_overdue: '21 din baki', khata_badge_added: 'Eimatro Jog Hoyeche',
+      khata_clear_all_btn: 'Shob Muche Din', khata_listening: 'Shunchi... Customer er nam ar taka bolun',
+      voice_listening: 'Shunchi... Ekhon bolun (Bola shesh hole auto-send hobe)', voice_no_speech: 'Kono kotha shona jayni. Mic e tap kore porishkar bolun.', voice_mic_denied: 'Microphone permission nei. Browser theke allow korun.',
       exp_title: 'Expiry Bachao o Alert', exp_subtitle: 'Expire howar aage maal chinte parun ebong bundle ba chhar diye loss bachan.',
       exp_seed_btn: 'Demo Scenario Load Korun', exp_sup_btn: 'Supplier o Offer Dekhun →',
       exp_kpi_soon: 'Shighroi Expire', exp_kpi_expired: 'Expire Hoye Geche', exp_kpi_qty: 'Risk Poriman', exp_kpi_val: 'Risk Dam', exp_kpi_rescued: 'Bacha Maal',
@@ -1784,16 +1807,84 @@ SK
     });
   };
 
+  function openDukaanModal({ title, subtitle = '', fields = [], confirmText = 'Save', danger = false, onConfirm }) {
+    const modal = document.getElementById('dukaan-app-modal');
+    const titleEl = document.getElementById('dq-modal-title');
+    const subEl = document.getElementById('dq-modal-subtitle');
+    const fieldsEl = document.getElementById('dq-modal-fields');
+    const confirmBtn = document.getElementById('dq-modal-confirm');
+    const cancelBtn = document.getElementById('dq-modal-cancel');
+    if (!modal || !titleEl || !fieldsEl || !confirmBtn) return;
+
+    titleEl.textContent = title || 'DukaanIQ';
+    if (subEl) {
+      subEl.textContent = subtitle || '';
+      subEl.classList.toggle('hidden', !subtitle);
+    }
+    fieldsEl.innerHTML = '';
+    fields.forEach((f, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col gap-1';
+      const lbl = document.createElement('label');
+      lbl.className = 'text-[12px] font-semibold text-on-surface-variant';
+      lbl.textContent = f.label;
+      const inp = document.createElement('input');
+      inp.id = `dq-modal-field-${f.id || idx}`;
+      inp.type = f.type || 'text';
+      inp.value = f.value ?? '';
+      inp.placeholder = f.placeholder || '';
+      inp.className = 'w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-[13px] outline-none focus:border-primary';
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      fieldsEl.appendChild(wrap);
+    });
+
+    confirmBtn.textContent = confirmText;
+    confirmBtn.className = danger
+      ? 'px-4 py-2 rounded-xl bg-error text-white font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer'
+      : 'px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer';
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    cancelBtn.onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+    confirmBtn.onclick = () => {
+      const values = {};
+      fields.forEach((f, idx) => {
+        const el = document.getElementById(`dq-modal-field-${f.id || idx}`);
+        values[f.id || idx] = el ? el.value.trim() : '';
+      });
+      if (onConfirm && onConfirm(values) === false) return;
+      closeModal();
+    };
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    const firstInp = fieldsEl.querySelector('input');
+    if (firstInp) setTimeout(() => firstInp.focus(), 50);
+  }
+
   window.promptAddLedgerEntry = function() {
-    const party = prompt('Customer / Vendor Name:', 'Suresh Kumar');
-    if (!party) return;
-    const items = prompt('Items / Description:', 'Atta 5kg, Oil 1L');
-    if (!items) return;
-    const amt = prompt('Amount in ₹:', '450');
-    if (!amt || isNaN(amt)) return;
-    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    appendLedgerRow({ time: nowTime, party, items, mode: 'Cash', type: 'Sale In', amountStr: `+₹${amt}`, isCredit: false });
-    window.showShopToast(`Ledger entry added: ${party} (+₹${amt})`, 'success');
+    openDukaanModal({
+      title: 'Add Ledger Entry',
+      subtitle: 'Record a manual sale or purchase in your Hisab-Kitab ledger.',
+      confirmText: 'Save Entry',
+      fields: [
+        { id: 'party', label: 'Customer / Vendor Name', placeholder: 'e.g. Suresh Kumar', value: '' },
+        { id: 'items', label: 'Items / Description', placeholder: 'e.g. Atta 5kg, Oil 1L', value: '' },
+        { id: 'amt', label: 'Amount (₹)', type: 'number', placeholder: '450', value: '' }
+      ],
+      onConfirm: (vals) => {
+        if (!vals.party || !vals.items || !vals.amt || isNaN(vals.amt) || Number(vals.amt) <= 0) {
+          window.showShopToast('Please fill valid name, items, and amount.', 'warning');
+          return false;
+        }
+        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        appendLedgerRow({ time: nowTime, party: vals.party, items: vals.items, mode: 'Cash', type: 'Sale In', amountStr: `+₹${vals.amt}`, isCredit: false });
+        window.showShopToast(`Ledger entry added: ${vals.party} (+₹${vals.amt})`, 'success');
+      }
+    });
   };
 
   window.exportLedgerCSV = function() {
@@ -2045,18 +2136,59 @@ SK
   window.recordKhataPayBtn = function(btn, name) {
     const card = btn.closest('.rounded-2xl');
     const balEl = card ? card.querySelector('.khata-balance') : null;
-    const payStr = prompt(`Enter payment received from ${name} (₹):`, '500');
-    if (!payStr || isNaN(payStr) || Number(payStr) <= 0) return;
-    const paid = Number(payStr);
-    if (balEl) {
-      const cur = parseFloat(balEl.textContent.replace(/[^0-9.]/g, '')) || 0;
-      const next = Math.max(0, cur - paid);
-      balEl.textContent = `₹${next.toLocaleString('en-IN')}`;
-    }
-    totalUdharAmount = Math.max(0, totalUdharAmount - paid);
-    collectedTodayAmount += paid;
+    openDukaanModal({
+      title: `Record Payment — ${name}`,
+      subtitle: 'Enter the amount received to update the customer balance.',
+      confirmText: 'Record Payment',
+      fields: [{ id: 'paid', label: 'Payment Received (₹)', type: 'number', placeholder: '500', value: '' }],
+      onConfirm: (vals) => {
+        const paid = Number(vals.paid);
+        if (!paid || paid <= 0) {
+          window.showShopToast('Please enter a valid payment amount.', 'warning');
+          return false;
+        }
+        if (balEl) {
+          const cur = parseFloat(balEl.textContent.replace(/[^0-9.]/g, '')) || 0;
+          const next = Math.max(0, cur - paid);
+          balEl.textContent = `₹${next.toLocaleString('en-IN')}`;
+        }
+        totalUdharAmount = Math.max(0, totalUdharAmount - paid);
+        collectedTodayAmount += paid;
+        updateKhataBadges();
+        window.showShopToast(`₹${paid} payment recorded from ${name}!`, 'success');
+      }
+    });
+  };
+
+  window.removeKhataCard = function(btn) {
+    const card = btn ? btn.closest('.rounded-2xl') : null;
+    if (!card) return;
+    const balEl = card.querySelector('.khata-balance');
+    const bal = balEl ? (parseFloat(balEl.textContent.replace(/[^0-9.]/g, '')) || 0) : 0;
+    card.remove();
+    totalUdharAmount = Math.max(0, totalUdharAmount - bal);
     updateKhataBadges();
-    window.showShopToast(`₹${paid} payment recorded from ${name}!`, 'success');
+    window.showShopToast('Customer removed from Udhar Khata.', 'primary');
+  };
+
+  window.clearAllKhataCards = function() {
+    const grid = document.getElementById('khata-cards-grid');
+    if (!grid || !grid.children.length) {
+      window.showShopToast('Udhar Khata is already empty.', 'primary');
+      return;
+    }
+    openDukaanModal({
+      title: 'Remove All Udhar Customers?',
+      subtitle: 'This will remove all displayed Udhar customer cards from your Khata list.',
+      confirmText: 'Remove All',
+      danger: true,
+      onConfirm: () => {
+        grid.innerHTML = '';
+        totalUdharAmount = 0;
+        updateKhataBadges();
+        window.showShopToast('All Udhar customer entries removed.', 'success');
+      }
+    });
   };
 
   window.filterKhataCards = function(query) {
@@ -2067,25 +2199,100 @@ SK
   };
 
   window.promptAddKhataCustomer = function() {
-    const name = prompt('Customer Full Name:', 'Suman Devi');
-    if (!name) return;
-    const phone = prompt('10-digit Mobile Number:', '9810011223') || '9810011223';
-    const amt = prompt('Opening Udhar Amount (₹):', '450') || '0';
-    addKhataCustomerCard(name, 'Local Colony', phone, Number(amt) || 0);
-    window.showShopToast(`Added ${name} to Voice Udhar & Khata!`, 'success');
+    openDukaanModal({
+      title: 'Add New Udhar Customer',
+      subtitle: 'Create a customer Khata account with optional opening balance.',
+      confirmText: 'Add Customer',
+      fields: [
+        { id: 'name', label: 'Customer Full Name', placeholder: 'e.g. Suman Devi', value: '' },
+        { id: 'phone', label: '10-digit Mobile Number', type: 'tel', placeholder: '9810011223', value: '' },
+        { id: 'amt', label: 'Opening Udhar Amount (₹)', type: 'number', placeholder: '450', value: '0' }
+      ],
+      onConfirm: (vals) => {
+        if (!vals.name) {
+          window.showShopToast('Customer name is required.', 'warning');
+          return false;
+        }
+        addKhataCustomerCard(vals.name, 'Local Colony', vals.phone || '9800000000', Number(vals.amt) || 0);
+        window.showShopToast(`Added ${vals.name} to Voice Udhar & Khata!`, 'success');
+      }
+    });
   };
 
   window.recordVoiceKhata = function() {
     const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'hi';
     const dict = i18nDict[curLang] || i18nDict.hi;
-    window.readAloudText(dict.khata_voice_prompt || 'Boliye, kisko kitna udhar likhna hai?', true);
-    const entry = prompt('🎙️ Speak or type Udhar entry (e.g., "Rahul 250" or "Rahim ko 250 rupaye udhar"):', 'Rahul ko 250 rupaye udhar');
-    if (!entry) return;
-    const amtMatch = entry.match(/\d+/);
-    const amt = amtMatch ? Number(amtMatch[0]) : 250;
-    const custName = entry.split(/\s+/)[0] || 'Customer';
-    addKhataCustomerCard(custName, 'Voice Khata Entry', '9800000000', amt);
-    window.showShopToast(`✅ Voice Udhar recorded: ${custName} (₹${amt})`, 'success');
+    const statusEl = document.getElementById('khata-voice-status');
+    const origStatus = statusEl ? statusEl.textContent : '';
+
+    async function processSpokenKhata(transcript) {
+      if (!transcript || !transcript.trim()) return;
+      let custName = '';
+      let amt = 0;
+      try {
+        if (window.DukaanAPI && window.DukaanAPI.isAuthenticated()) {
+          const resp = await window.DukaanAPI.sendAIChat({ message: transcript, language: curLang, source: 'voice' });
+          const parsed = resp?.parsed || {};
+          if (parsed.customer_name) custName = parsed.customer_name;
+          if (parsed.amount_paise) amt = Math.round(parsed.amount_paise / 100);
+        }
+      } catch (_) {}
+      if (!amt) {
+        const amtMatch = transcript.match(/\d+(?:\.\d+)?/);
+        amt = amtMatch ? Number(amtMatch[0]) : 0;
+      }
+      if (!custName) {
+        const cleaned = transcript.replace(/\d+(?:\.\d+)?/g, ' ').replace(/\b(ko|ne|ka|ki|ke|udhar|rupaye|rupees|taka|baki|likho|likh|lo|rs)\b/gi, ' ').trim();
+        custName = cleaned.split(/\s+/).slice(0, 2).join(' ') || 'Customer';
+      }
+      if (!amt) {
+        window.showShopToast('Could not detect amount. Please say name and amount clearly.', 'warning');
+        return;
+      }
+      addKhataCustomerCard(custName, 'Voice Khata Entry', '9800000000', amt);
+      const confirmMsg = `Voice Udhar recorded: ${custName} (₹${amt})`;
+      window.showShopToast(confirmMsg, 'success');
+      window.readAloudText(confirmMsg, true);
+    }
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recog = new Speech();
+      const srMap = { en: 'en-IN', hi: 'hi-IN', hinglish: 'hi-IN', bn: 'bn-IN', benglish: 'bn-IN' };
+      recog.lang = srMap[curLang] || 'hi-IN';
+      recog.interimResults = true;
+      if (statusEl) statusEl.textContent = dict.khata_listening || 'Listening... Speak customer name & amount';
+      recog.onresult = function(ev) {
+        let txt = '';
+        for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+        if (statusEl && txt) statusEl.textContent = `🎙️ "${txt}"`;
+        if (ev.results[ev.results.length - 1].isFinal) {
+          if (statusEl) statusEl.textContent = origStatus || (dict.khata_tap_speak || '');
+          processSpokenKhata(txt);
+        }
+      };
+      recog.onerror = function(ev) {
+        if (statusEl) statusEl.textContent = origStatus || (dict.khata_tap_speak || '');
+        window.showShopToast(ev.error === 'not-allowed' ? (dict.voice_mic_denied || 'Microphone permission denied.') : (dict.voice_no_speech || 'No speech detected.'), 'warning');
+      };
+      recog.onend = function() {
+        if (statusEl && statusEl.textContent === (dict.khata_listening || '')) {
+          statusEl.textContent = origStatus || (dict.khata_tap_speak || '');
+        }
+      };
+      recog.start();
+    } else {
+      openDukaanModal({
+        title: 'Voice Udhar Entry',
+        subtitle: 'Browser speech recognition is unavailable here. Type the Udhar command below:',
+        confirmText: 'Record Udhar',
+        fields: [{ id: 'entry', label: 'Udhar Command', placeholder: 'e.g. Rahim ko 250 rupaye udhar likho', value: '' }],
+        onConfirm: (vals) => {
+          if (!vals.entry) return false;
+          processSpokenKhata(vals.entry);
+        }
+      });
+    }
   };
 
   // -------------------- AI CHAT & 5-LANGUAGE DETECTOR --------------------
@@ -2128,48 +2335,128 @@ SK
     const hint = document.getElementById('live-voice-state-hint');
     const input = document.getElementById('main-chat-input');
     const micBtn = document.getElementById('big-mic-button');
+    const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'hi';
+    const dict = i18nDict[curLang] || i18nDict.en;
 
     function stopListening() {
       window.isRecording = false;
+      if (window._activeRecognition) {
+        try { window._activeRecognition.stop(); } catch (_) {}
+        window._activeRecognition = null;
+      }
+      if (window._activeMediaRecorder && window._activeMediaRecorder.state === 'recording') {
+        try { window._activeMediaRecorder.stop(); } catch (_) {}
+      }
       micRing?.classList.add('hidden');
       bars?.classList.add('hidden');
       bars?.classList.remove('flex');
-      if (hint) hint.textContent = 'Speak Hindi, Bengali or English / बोलकर या टाइप करके पूछें';
+      if (hint) hint.textContent = dict.voice_hint || 'Speak Hindi, Bengali, Hinglish, Benglish or English';
       if (micBtn) micBtn.classList.remove('ring-4', 'ring-secondary-container/50');
     }
 
-    if (!window.isRecording) {
-      window.isRecording = true;
-      micRing?.classList.remove('hidden');
-      bars?.classList.remove('hidden');
-      bars?.classList.add('flex');
-      if (hint) hint.textContent = 'Listening... बोलें (e.g. Aaj kitna bika?)';
-      if (micBtn) micBtn.classList.add('ring-4', 'ring-secondary-container/50');
-
-      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-        const recog = new Speech();
-        const srMap = { 'hi-IN': 'hi-IN', 'bn-IN': 'bn-IN', 'en-IN': 'en-IN', hinglish: 'hi-IN', benglish: 'bn-IN', auto: 'hi-IN' };
-        recog.lang = srMap[window.selectedSpeechLang] || 'hi-IN';
-        recog.onresult = function(ev) {
-          if (input) input.value = ev.results[0][0].transcript;
-          stopListening();
-        };
-        recog.onerror = function() { fallbackSimulateVoice(); };
-        recog.start();
-      } else {
-        fallbackSimulateVoice();
-      }
-    } else {
+    if (window.isRecording) {
       stopListening();
+      return;
     }
 
-    function fallbackSimulateVoice() {
-      setTimeout(() => {
-        const sampleQueries = ['Aaj kitna bika aur kitna profit hua?', 'Rahul ne 250 rupaye udhar liye', 'Low stock items batao'];
-        if (input) input.value = sampleQueries[Math.floor(Math.random() * sampleQueries.length)];
+    window.isRecording = true;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    micRing?.classList.remove('hidden');
+    bars?.classList.remove('hidden');
+    bars?.classList.add('flex');
+    if (hint) hint.textContent = dict.voice_listening || 'Listening... Speak now (Auto-sends when you finish)';
+    if (micBtn) micBtn.classList.add('ring-4', 'ring-secondary-container/50');
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recog = new Speech();
+      window._activeRecognition = recog;
+      const srMap = { 'hi-IN': 'hi-IN', 'bn-IN': 'bn-IN', 'en-IN': 'en-IN', hinglish: 'hi-IN', benglish: 'bn-IN', en: 'en-IN', hi: 'hi-IN', bn: 'bn-IN', auto: 'hi-IN' };
+      recog.lang = srMap[window.selectedSpeechLang] || srMap[curLang] || 'hi-IN';
+      recog.interimResults = true;
+      recog.continuous = false;
+      let finalSent = false;
+
+      recog.onresult = function(ev) {
+        let transcript = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          transcript += ev.results[i][0].transcript;
+        }
+        if (input) input.value = transcript;
+        if (hint && transcript) hint.textContent = `🎙️ "${transcript}"`;
+        const isFinal = ev.results[ev.results.length - 1]?.isFinal;
+        if (isFinal && transcript.trim() && !finalSent) {
+          finalSent = true;
+          stopListening();
+          window.sendMainMessage(true);
+        }
+      };
+
+      recog.onerror = function(ev) {
         stopListening();
-      }, 1500);
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          window.showShopToast(dict.voice_mic_denied || 'Microphone permission denied.', 'warning');
+        } else if (ev.error === 'no-speech') {
+          window.showShopToast(dict.voice_no_speech || 'No speech detected. Tap the mic and speak clearly.', 'warning');
+        } else {
+          startServerAudioFallback();
+        }
+      };
+
+      recog.onend = function() {
+        if (!finalSent && input && input.value.trim()) {
+          finalSent = true;
+          stopListening();
+          window.sendMainMessage(true);
+        } else {
+          stopListening();
+        }
+      };
+
+      recog.start();
+    } else {
+      startServerAudioFallback();
+    }
+
+    async function startServerAudioFallback() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        stopListening();
+        window.showShopToast('Voice input is not supported in this browser.', 'warning');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const recorder = new MediaRecorder(stream);
+        window._activeMediaRecorder = recorder;
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          if (!blob.size || !window.DukaanAPI || !window.DukaanAPI.isAuthenticated()) {
+            stopListening();
+            return;
+          }
+          try {
+            const fd = new FormData();
+            fd.append('file', blob, 'voice.webm');
+            const res = await window.DukaanAPI.request('/voice/transcribe', { method: 'POST', body: fd });
+            if (res?.data?.transcript && input) {
+              input.value = res.data.transcript;
+              stopListening();
+              window.sendMainMessage(true);
+              return;
+            }
+          } catch (_) {}
+          stopListening();
+          window.showShopToast(dict.voice_no_speech || 'Could not transcribe audio.', 'warning');
+        };
+        recorder.start();
+        setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 5000);
+      } catch (_) {
+        stopListening();
+        window.showShopToast(dict.voice_mic_denied || 'Microphone permission denied.', 'warning');
+      }
     }
   };
 
@@ -2181,7 +2468,7 @@ SK
     }
   };
 
-  window.sendMainMessage = async function() {
+  window.sendMainMessage = async function(fromVoice = false) {
     const input = document.getElementById('main-chat-input');
     const text = input ? input.value.trim() : '';
     if (!text) return;
@@ -2305,7 +2592,7 @@ SK
       container.insertBefore(botMsg, typing);
       container.scrollTop = container.scrollHeight;
       window.selectedSpeechLang = langInfo.synthLang;
-      window.readAloudText(speechText, false);
+      window.readAloudText(speechText, Boolean(fromVoice));
     }, 350);
   };
 
@@ -2398,14 +2685,20 @@ SK
   };
 
   window.clearAIChat = function() {
-    if (confirm('Clear AI conversation history?')) {
-      const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'en';
-      const dict = i18nDict[curLang] || i18nDict.en;
-      const container = document.getElementById('chat-stream-container');
-      const typing = document.getElementById('ai-typing-indicator');
-      container.innerHTML = `<div class="flex items-start gap-2.5 max-w-[88%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px]"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm"><p class="text-body-md font-medium">${dict.chat_cleared}</p></div></div>`;
-      container.appendChild(typing);
-    }
+    openDukaanModal({
+      title: 'Clear AI Conversation?',
+      subtitle: 'This will clear the current chat messages from this view.',
+      confirmText: 'Clear Chat',
+      danger: true,
+      onConfirm: () => {
+        const curLang = localStorage.getItem('dq_lang') || lastDetectedLang || 'en';
+        const dict = i18nDict[curLang] || i18nDict.en;
+        const container = document.getElementById('chat-stream-container');
+        const typing = document.getElementById('ai-typing-indicator');
+        container.innerHTML = `<div class="flex items-start gap-2.5 max-w-[88%]"><div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 text-[14px]"><span class="material-symbols-outlined text-[18px]">smart_toy</span></div><div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl rounded-tl-none p-3.5 text-on-surface shadow-sm"><p class="text-body-md font-medium">${dict.chat_cleared}</p></div></div>`;
+        container.appendChild(typing);
+      }
+    });
   };
 
   window.addEventListener('hashchange', () => {
@@ -2426,5 +2719,18 @@ SK
   window.addEventListener('resize', applySidebarState);
 })();
 </script>
+<div id="dukaan-app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-2xl p-5 flex flex-col gap-4">
+    <div>
+      <h3 id="dq-modal-title" class="text-title-md font-bold text-on-surface"></h3>
+      <p id="dq-modal-subtitle" class="text-[12px] text-on-surface-variant mt-1"></p>
+    </div>
+    <div id="dq-modal-fields" class="flex flex-col gap-3"></div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-surface-container">
+      <button id="dq-modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-semibold text-[12px] hover:bg-surface-container-high cursor-pointer">Cancel</button>
+      <button id="dq-modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-primary text-on-primary font-bold text-[12px] shadow-sm hover:opacity-90 cursor-pointer">Save</button>
+    </div>
+  </div>
+</div>
 <script src="js/expiry-supplier-workflow.js"></script>
 </body></html>
