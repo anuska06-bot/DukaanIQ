@@ -17,6 +17,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -336,9 +337,9 @@ class Seller(TimestampMixin, Base):
     longitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     brands: Mapped[List[str]] = mapped_column(JSON, default=list, nullable=False)
     product_categories: Mapped[List[str]] = mapped_column(JSON, default=list, nullable=False)
-    delivery_available: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
-    is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    is_demo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    delivery_available: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
+    is_verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    is_demo: Mapped[bool] = mapped_column(Boolean, default=True, server_default=text("true"), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 
