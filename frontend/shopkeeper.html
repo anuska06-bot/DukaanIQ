@@ -11,7 +11,7 @@
 <span class="material-symbols-outlined text-[24px]">receipt_long</span>
 </div>
 <div class="flex flex-col whitespace-nowrap brand-text transition-opacity" style="display: flex;">
-<span class="font-title-lg text-title-lg text-primary tracking-tight font-bold">DukaanIQ</span>
+<span class="font-title-lg text-title-lg tracking-tight font-extrabold"><span class="text-[#1D4ED8]">Dukaan</span><span class="text-[#F97316]">IQ</span></span>
 <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Kirana AI OS</span>
 </div>
 </a>
@@ -86,7 +86,7 @@
 <span class="material-symbols-outlined text-[22px]">menu</span>
 </button>
 <div class="flex items-center gap-1.5 font-label-md text-label-md whitespace-nowrap">
-<a class="text-on-surface-variant font-medium hover:text-primary transition-colors cursor-pointer" href="#dashboard" onclick="window.navigateToView('dashboard'); return false;">DukaanIQ</a>
+<a class="font-extrabold hover:opacity-85 transition-opacity cursor-pointer" href="#dashboard" onclick="window.navigateToView('dashboard'); return false;"><span class="text-[#1D4ED8]">Dukaan</span><span class="text-[#F97316]">IQ</span></a>
 <span class="text-outline-variant">/</span>
 <span class="text-on-surface font-bold whitespace-nowrap" id="header-page-title">AI Intelligence Hub</span>
 </div>
@@ -103,7 +103,7 @@
 <span class="material-symbols-outlined text-[18px] text-secondary">volume_up</span>
 <span class="font-label-sm text-[12px] font-semibold hidden sm:inline" data-i18n="soundbox">Soundbox</span>
 </button>
-<div class="flex items-center p-0.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm border border-surface-container" id="lang-switch-toolbar">
+<div class="flex items-center p-0.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm border border-surface-container overflow-x-auto max-w-[170px] sm:max-w-none" id="lang-switch-toolbar">
 <button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="en" onclick="window.setLanguage('en')" type="button">English</button>
 <button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="hi" onclick="window.setLanguage('hi')" type="button">हिन्दी</button>
 <button class="lang-btn px-2 py-1 rounded-md text-[11px] font-medium text-on-surface-variant hover:text-on-surface transition-all" data-lang="bn" onclick="window.setLanguage('bn')" type="button">বাংলা</button>
@@ -1361,6 +1361,7 @@ SK
   let currentActiveView = 'ai-hub';
 
   let isSidebarExpanded = localStorage.getItem('dq_sidebar') !== 'collapsed';
+  let mobileSidebarOpen = false;
   window.isMuted = false;
   window.selectedSpeechLang = 'hi-IN';
   window.currentAIMode = 'shop';
@@ -1394,7 +1395,11 @@ SK
     const navLabels = sidebar ? sidebar.querySelectorAll('.nav-label') : [];
 
     if (window.innerWidth < 768) {
-      if (isSidebarExpanded) {
+      sidebar.style.width = '260px';
+      if (brandText) brandText.style.display = 'flex';
+      if (storeCard) storeCard.style.display = 'block';
+      navLabels.forEach(el => el.style.display = 'flex');
+      if (mobileSidebarOpen) {
         sidebar.classList.remove('-translate-x-full');
         sidebar.classList.add('w-[260px]', 'translate-x-0');
         backdrop?.classList.remove('hidden');
@@ -1407,6 +1412,7 @@ SK
       return;
     }
 
+    mobileSidebarOpen = false;
     backdrop?.classList.add('hidden');
     sidebar?.classList.remove('-translate-x-full', 'translate-x-0');
 
@@ -1426,8 +1432,12 @@ SK
   }
 
   window.toggleSidebar = function(force) {
-    isSidebarExpanded = typeof force === 'boolean' ? force : !isSidebarExpanded;
-    localStorage.setItem('dq_sidebar', isSidebarExpanded ? 'expanded' : 'collapsed');
+    if (window.innerWidth < 768) {
+      mobileSidebarOpen = typeof force === 'boolean' ? force : !mobileSidebarOpen;
+    } else {
+      isSidebarExpanded = typeof force === 'boolean' ? force : !isSidebarExpanded;
+      localStorage.setItem('dq_sidebar', isSidebarExpanded ? 'expanded' : 'collapsed');
+    }
     applySidebarState();
   };
 
