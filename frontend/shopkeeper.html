@@ -569,10 +569,10 @@ SK
 <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container flex flex-col gap-2" id="ocr-progress-box">
 <div class="flex items-center justify-between text-[12px] font-bold text-on-surface">
 <span>OCR Pipeline Status</span>
-<span class="text-[#16A34A]">Completed 100%</span>
+<span id="ocr-progress-pct" class="text-[#16A34A]">Ready</span>
 </div>
 <div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
-<div class="bg-[#16A34A] h-full w-full"></div>
+<div id="ocr-progress-bar" class="bg-[#16A34A] h-full w-full transition-all duration-300"></div>
 </div>
 <div class="text-[11px] text-on-surface-variant flex items-center gap-1">
 <span class="material-symbols-outlined text-[14px] text-[#16A34A]">check_circle</span>
@@ -586,7 +586,7 @@ SK
 <div class="flex items-center justify-between mb-3">
 <div>
 <h3 class="font-title-lg text-title-lg font-bold text-on-surface">Extracted Invoice Items (पहचाने गए सामान)</h3>
-<span class="text-[12px] text-on-surface-variant">Review quantities &amp; cost before stocking into inventory</span>
+<span class="text-[12px] text-on-surface-variant">Dealer Cost, applicable GST %, Total Paid, and Retail Selling Price</span>
 </div>
 <input id="scanner-file-input" type="file" accept="image/*,.pdf" class="hidden" onchange="window.handleScannerFileUpload(this)"><span id="scanner-item-count" class="px-2.5 py-1 rounded-full bg-green-100 text-[#16A34A] font-bold text-[11px]">3 Items Extracted</span>
 </div>
@@ -594,65 +594,89 @@ SK
 <table class="w-full text-left text-[13px] border-collapse">
 <thead>
 <tr class="border-b border-surface-container text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
-<th class="py-2 px-2">Item</th>
-<th class="py-2 px-2">Qty</th>
-<th class="py-2 px-2">Cost/Unit</th>
-<th class="py-2 px-2">Retail Sell</th>
-<th class="py-2 px-2 text-right">Total</th>
+<th class="py-2 px-1.5 min-w-[140px]">Item</th>
+<th class="py-2 px-1.5 text-center">Qty &amp; Unit</th>
+<th class="py-2 px-1.5 text-center">Dealer Cost</th>
+<th class="py-2 px-1.5 text-center">GST %</th>
+<th class="py-2 px-1.5 text-right">Total Paid</th>
+<th class="py-2 px-1.5 text-center">Retail Sell</th>
+<th class="py-2 px-1"></th>
 </tr>
 </thead>
 <tbody class="divide-y divide-surface-container">
 <tr>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Aashirvaad Atta 10kg">
 </td>
-<td class="py-2.5 px-2">
-<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="20 bags">
+<td class="py-2.5 px-1.5">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="20 bags">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹390.00">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
+<input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="0%">
+</td>
+<td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹7,800</td>
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹440.00">
 </td>
-<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹7,800</td>
+<td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
 </tr>
 <tr>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Tata Salt 1kg Pkt">
 </td>
-<td class="py-2.5 px-2">
-<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="50 pkts">
+<td class="py-2.5 px-1.5">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="50 pkts">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹24.00">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
+<input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="0%">
+</td>
+<td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹1,200</td>
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹28.00">
 </td>
-<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹1,200</td>
+<td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
 </tr>
 <tr>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Haldi (Turmeric) 100g">
 </td>
-<td class="py-2.5 px-2">
-<input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="30 pkts">
+<td class="py-2.5 px-1.5">
+<input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="30 pkts">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹32.00">
 </td>
-<td class="py-2.5 px-2">
+<td class="py-2.5 px-1.5">
+<input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="5%">
+</td>
+<td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹1,008</td>
+<td class="py-2.5 px-1.5">
 <input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹40.00">
 </td>
-<td class="py-2.5 px-2 text-right font-bold text-on-surface">₹960</td>
+<td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="mt-4 p-3 rounded-xl bg-surface-container-low flex items-center justify-between font-bold text-on-surface">
-<span>Total Invoice Amount:</span>
-<span id="scanner-total-amount" class="text-headline-sm text-primary">₹9,960.00</span>
+<div class="mt-4 p-3 rounded-xl bg-surface-container-low flex flex-col gap-1 font-bold text-on-surface">
+<div class="flex items-center justify-between text-[12px] text-on-surface-variant font-medium">
+<span>Subtotal (before GST):</span>
+<span id="scanner-subtotal-amount">₹9,960.00</span>
+</div>
+<div class="flex items-center justify-between text-[12px] text-on-surface-variant font-medium">
+<span>Applicable GST:</span>
+<span id="scanner-gst-amount">₹48.00</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container">
+<span>Total Paid to Dealer (incl. GST):</span>
+<span id="scanner-total-amount" class="text-headline-sm text-primary">₹10,008.00</span>
+</div>
 </div>
 </div>
 <!-- Action row -->
@@ -1945,25 +1969,36 @@ SK
 
   // -------------------- SMART BILL SCANNER ACTIONS --------------------
   function recalcScannerTotal() {
-    let grand = 0;
+    let subtotal = 0;
+    let gstTotal = 0;
     const rows = document.querySelectorAll('#view-scanner tbody tr');
     rows.forEach(tr => {
       const inputs = tr.querySelectorAll('input');
-      if (inputs.length >= 3) {
+      if (inputs.length >= 4) {
         const qtyNum = parseFloat(inputs[1].value.replace(/[^0-9.]/g, '')) || 0;
         const costNum = parseFloat(inputs[2].value.replace(/[^0-9.]/g, '')) || 0;
-        const rowTot = Math.round(qtyNum * costNum);
-        grand += rowTot;
-        const totCell = tr.querySelector('td:last-child');
+        const gstPct = parseFloat(inputs[3].value.replace(/[^0-9.]/g, '')) || 0;
+        const base = qtyNum * costNum;
+        const gstPart = base * (gstPct / 100);
+        const rowTot = Math.round(base + gstPart);
+        subtotal += base;
+        gstTotal += gstPart;
+        const totCell = tr.querySelector('td:nth-child(5)');
         if (totCell) totCell.textContent = `₹${rowTot.toLocaleString('en-IN')}`;
       }
     });
+    const grand = Math.round(subtotal + gstTotal);
+    const subEl = document.getElementById('scanner-subtotal-amount');
+    if (subEl) subEl.textContent = `₹${Math.round(subtotal).toLocaleString('en-IN')}.00`;
+    const gstEl = document.getElementById('scanner-gst-amount');
+    if (gstEl) gstEl.textContent = `₹${Math.round(gstTotal).toLocaleString('en-IN')}.00`;
     const totEl = document.getElementById('scanner-total-amount');
     if (totEl) totEl.textContent = `₹${grand.toLocaleString('en-IN')}.00`;
     const cntEl = document.getElementById('scanner-item-count');
     if (cntEl) cntEl.textContent = `${rows.length} Items Extracted`;
     return grand;
   }
+  window.recalcScannerTotal = recalcScannerTotal;
 
   document.querySelectorAll('#view-scanner tbody input').forEach(inp => {
     inp.addEventListener('input', recalcScannerTotal);
@@ -2046,27 +2081,152 @@ SK
     }, 'image/jpeg', 0.92);
   };
 
-  function buildSmartFallbackInvoice(label) {
-    const cleanName = (label || 'Grocery Invoice').replace(/\.[^/.]+$/, '');
-    const lines = [
-      { brand_item_text: 'Aashirvaad Atta 10kg', qty: 10, unit: 'bag', cost_price_paise: 39000, selling_price_paise: 44000, line_total_paise: 390000 },
-      { brand_item_text: 'Fortune Refined Oil 1L', qty: 12, unit: 'pkt', cost_price_paise: 13600, selling_price_paise: 15500, line_total_paise: 163200 },
-      { brand_item_text: 'Tata Salt 1kg', qty: 25, unit: 'pkt', cost_price_paise: 2400, selling_price_paise: 2800, line_total_paise: 60000 },
-      { brand_item_text: 'Toor Dal Premium 1kg', qty: 15, unit: 'kg', cost_price_paise: 14200, selling_price_paise: 16500, line_total_paise: 213000 }
-    ];
+  function setOcrProgress(pct, labelHtml) {
+    const pctEl = document.getElementById('ocr-progress-pct');
+    const barEl = document.getElementById('ocr-progress-bar');
+    const lbl = document.getElementById('ocr-supplier-label');
+    if (pctEl) pctEl.textContent = pct >= 100 ? 'Completed 100%' : `${Math.round(pct)}%`;
+    if (barEl) barEl.style.width = `${Math.max(5, Math.min(100, Math.round(pct)))}%`;
+    if (lbl && labelHtml) lbl.innerHTML = labelHtml;
+  }
+
+  function inferKiranaUnit(itemText, qtyNum) {
+    const low = (itemText || '').toLowerCase();
+    if (/\b(gm|gms|gram|grams|g)\b/.test(low)) return 'g';
+    if (/\b(kg|kgs|kilo|kilogram)\b/.test(low)) return 'kg';
+    if (/\b(ml|millilitre)\b/.test(low)) return 'ml';
+    if (/\b(ltr|litre|liter|l)\b/.test(low)) return 'l';
+    if (/\b(pkt|pkts|packet|packets)\b/.test(low)) return 'pkt';
+    if (/\b(bag|bags)\b/.test(low)) return 'bag';
+    if (/\b(box|boxes)\b/.test(low)) return 'box';
+    if (/\b(pc|pcs|piece|pieces)\b/.test(low)) return 'pcs';
+    const isSpiceOrSmall = /(haldi|turmeric|jeera|cumin|mirch|chilli|elaichi|cardamom|laung|clove|hing|dhaniya|coriander|masala|pepper|kali mirch|tea|chai|coffee|ajwain|saunf|mustard seed|rai|methi|kasuri|garam)/.test(low);
+    const isLiquid = /(oil|tel|ghee|milk|doodh|juice|shampoo|syrup|honey|vinegar)/.test(low);
+    if (isSpiceOrSmall) return qtyNum >= 20 ? 'g' : 'kg';
+    if (isLiquid) return qtyNum >= 50 ? 'ml' : 'l';
+    return 'kg';
+  }
+
+  function parseKiranaBillText(rawText, fileName) {
+    const lines = String(rawText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const fullLower = String(rawText || '').toLowerCase();
+
+    // Detect if GST is actually present/applicable on the bill
+    let billGstPct = 0;
+    const hasGstMention = /\b(gst|cgst|sgst|igst|tax)\b/i.test(fullLower);
+    if (hasGstMention) {
+      const gstMatch = rawText.match(/(?:gst|tax)[^\d]{0,10}(\d{1,2}(?:\.\d+)?)\s*%/i);
+      const cgstMatch = rawText.match(/cgst[^\d]{0,10}(\d{1,2}(?:\.\d+)?)\s*%/i);
+      const sgstMatch = rawText.match(/sgst[^\d]{0,10}(\d{1,2}(?:\.\d+)?)\s*%/i);
+      if (gstMatch) billGstPct = parseFloat(gstMatch[1]);
+      else if (cgstMatch || sgstMatch) billGstPct = (cgstMatch ? parseFloat(cgstMatch[1]) : 0) + (sgstMatch ? parseFloat(sgstMatch[1]) : 0);
+      else billGstPct = 5;
+    }
+
+    // Supplier from first meaningful non-header-keyword line
+    let supplier = `Scanned Bill (${(fileName || 'Invoice').replace(/\.[^/.]+$/, '')})`;
+    for (const l of lines.slice(0, 4)) {
+      if (l.length >= 4 && !/^(invoice|bill|cash memo|date|gstin|sr\.? no|item|qty|total|tax)/i.test(l) && !/^\d[\d\s\-/]+$/.test(l)) {
+        supplier = l.replace(/[^\w\s&.,()-]/g, '').trim().slice(0, 60) || supplier;
+        break;
+      }
+    }
+
+    const skipLineRe = /^(subtotal|sub total|grand total|total|net amount|gst|cgst|sgst|igst|discount|round off|thank|invoice|bill no|date|gstin|phone|mob|address|sr\.?\s*no|item\s+qty)/i;
+    const parsedRows = [];
+
+    for (const line of lines) {
+      if (skipLineRe.test(line)) continue;
+      // Extract trailing numbers (rate / qty / amount) from the line
+      const cleanLine = line.replace(/[₹$]/g, ' ').replace(/,/g, '');
+      const nums = [...cleanLine.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => ({ val: parseFloat(m[1]), idx: m.index, raw: m[1] }));
+      if (!nums.length) continue;
+
+      const firstNumIdx = nums[0].idx;
+      let itemName = cleanLine.slice(0, firstNumIdx).replace(/^[\d.)\-\s]+/, '').trim();
+      if (!itemName || itemName.length < 2) continue;
+
+      let qty = 1;
+      let unit = inferKiranaUnit(line, 1);
+      let costRupees = 0;
+      let lineGst = billGstPct;
+      const lineGstMatch = line.match(/(\d{1,2}(?:\.\d+)?)\s*%/);
+      if (lineGstMatch && hasGstMention) lineGst = parseFloat(lineGstMatch[1]);
+
+      // Check explicit unit right after a number, e.g. "250 g", "2 kg", "5 pkt"
+      const unitNumMatch = cleanLine.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|gm|gms|gram|grams|g|ml|ltr|l|pkts?|packets?|pcs?|bags?|box(?:es)?)\b/i);
+      const perGramMatch = /\/\s*(?:g|gm|gram)\b|per\s*(?:g|gm|gram)\b/i.test(cleanLine);
+
+      if (nums.length === 1) {
+        costRupees = nums[0].val;
+      } else if (nums.length === 2) {
+        qty = unitNumMatch ? parseFloat(unitNumMatch[1]) : nums[0].val;
+        unit = unitNumMatch ? inferKiranaUnit(unitNumMatch[2], qty) : inferKiranaUnit(itemName, qty);
+        const secondVal = nums[1].val;
+        if (perGramMatch) {
+          costRupees = secondVal; // ₹ per gram
+        } else {
+          // If second number looks like line total (much larger than qty) and qty > 0
+          costRupees = qty > 0 && secondVal > qty ? +(secondVal / qty).toFixed(2) : secondVal;
+        }
+      } else {
+        // 3+ numbers: typically [qty, rate, amount] (or [serial, qty, rate, amount])
+        const tail = nums.slice(-3);
+        qty = unitNumMatch ? parseFloat(unitNumMatch[1]) : tail[0].val;
+        unit = unitNumMatch ? inferKiranaUnit(unitNumMatch[2], qty) : inferKiranaUnit(itemName, qty);
+        const rate = tail[1].val;
+        const amt = tail[2].val;
+        if (perGramMatch) {
+          costRupees = rate;
+        } else if (qty > 0 && Math.abs(qty * rate - amt) <= Math.max(2, amt * 0.25)) {
+          costRupees = rate;
+        } else {
+          costRupees = qty > 0 ? +(amt / qty).toFixed(2) : rate;
+        }
+      }
+
+      if (costRupees <= 0) continue;
+      const landedUnitCost = costRupees * (1 + lineGst / 100);
+      const sellRupees = +(landedUnitCost * 1.15).toFixed(2);
+      const costPaise = Math.round(costRupees * 100);
+      const sellPaise = Math.round(sellRupees * 100);
+      const totalPaise = Math.round(qty * landedUnitCost * 100);
+
+      parsedRows.push({
+        brand_item_text: itemName,
+        qty,
+        unit,
+        cost_price_paise: costPaise,
+        selling_price_paise: sellPaise,
+        gst_percent: lineGst,
+        line_total_paise: totalPaise,
+        needs_review: false
+      });
+    }
+
     return {
-      id: `local-${Date.now()}`,
-      supplier_name: `Grocery Bill (${cleanName})`,
-      status: 'EXTRACTED',
-      lines
+      id: `ocr-${Date.now()}`,
+      supplier_name: supplier,
+      status: parsedRows.length ? 'OCR EXTRACTED' : 'NEEDS REVIEW',
+      lines: parsedRows
     };
+  }
+
+  function ensureTesseractLoaded() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.onload = () => resolve(window.Tesseract);
+      s.onerror = () => reject(new Error('Could not load browser OCR library'));
+      document.head.appendChild(s);
+    });
   }
 
   function renderScannedPurchase(purchase) {
     if (!purchase) return;
     activeScannedPurchaseId = purchase.id;
-    const lbl = document.getElementById('ocr-supplier-label');
-    if (lbl) lbl.innerHTML = `Supplier detected: <strong>${purchase.supplier_name || 'Wholesale Supplier'}</strong> (${purchase.status || 'EXTRACTED'})`;
+    setOcrProgress(100, `Supplier detected: <strong>${purchase.supplier_name || 'Wholesale Supplier'}</strong> (${purchase.status || 'EXTRACTED'})`);
     if (purchase.generated_bill_image_data_url) {
       const img = document.getElementById('scanner-bill-preview');
       const ph = document.getElementById('scanner-frame-placeholder');
@@ -2077,29 +2237,34 @@ SK
       if (ph) ph.classList.add('hidden');
     }
     const tbody = document.querySelector('#view-scanner tbody');
-    if (tbody && Array.isArray(purchase.lines) && purchase.lines.length) {
+    if (tbody) {
       tbody.innerHTML = '';
-      purchase.lines.forEach(line => {
-        const costInr = (Number(line.cost_price_paise || 0) / 100).toFixed(2);
-        const sellInr = (Number(line.selling_price_paise || 0) / 100).toFixed(2);
-        const rowTotInr = Math.round(Number(line.line_total_paise || 0) / 100);
-        const reviewTag = line.needs_review ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Review</span>' : '';
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="py-2.5 px-2"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="${(line.brand_item_text || '').replace(/"/g, '&quot;')}">${reviewTag}</td>
-          <td class="py-2.5 px-2"><input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${line.qty} ${line.unit || 'pkt'}"></td>
-          <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹${costInr}"></td>
-          <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹${sellInr}"></td>
-          <td class="py-2.5 px-2 text-right font-bold text-on-surface">₹${rowTotInr.toLocaleString('en-IN')}</td>
-        `;
-        tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
-        tbody.appendChild(tr);
-      });
+      if (Array.isArray(purchase.lines) && purchase.lines.length) {
+        purchase.lines.forEach(line => {
+          const costInr = (Number(line.cost_price_paise || 0) / 100).toFixed(2);
+          const sellInr = (Number(line.selling_price_paise || 0) / 100).toFixed(2);
+          const gstPct = Number(line.gst_percent || 0);
+          const rowTotInr = Math.round(Number(line.line_total_paise || 0) / 100);
+          const reviewTag = line.needs_review ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Review</span>' : '';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2.5 px-1.5"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="${(line.brand_item_text || '').replace(/"/g, '&quot;')}">${reviewTag}</td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${line.qty} ${line.unit || 'pkt'}"></td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹${costInr}"></td>
+            <td class="py-2.5 px-1.5"><input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${gstPct}%"></td>
+            <td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹${rowTotInr.toLocaleString('en-IN')}</td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹${sellInr}"></td>
+            <td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
+          `;
+          tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
+          tbody.appendChild(tr);
+        });
+      }
     }
     const grand = recalcScannerTotal();
     window.lastScannedInvoice = {
       supplier: purchase.supplier_name || 'Wholesale Supplier',
-      items: (purchase.lines || []).map(l => `${l.brand_item_text} (${l.qty} ${l.unit || 'pkt'})`),
+      items: (purchase.lines || []).map(l => `${l.brand_item_text} (${l.qty} ${l.unit || 'pkt'}, GST ${l.gst_percent || 0}%)`),
       total: grand,
       stocked: false
     };
@@ -2107,8 +2272,7 @@ SK
 
   window.generateAndScanAiBill = async function() {
     document.getElementById('ocr-progress-box')?.classList.remove('hidden');
-    const lbl = document.getElementById('ocr-supplier-label');
-    if (lbl) lbl.innerHTML = 'Generating AI wholesale bill &amp; running Vision OCR...';
+    setOcrProgress(35, 'Generating AI wholesale bill &amp; running Vision OCR...');
     try {
       const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
       const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
@@ -2124,10 +2288,18 @@ SK
       renderScannedPurchase(json.data);
       window.showShopToast('✨ AI bill generated & scanned! Review items and tap Confirm & Stock All.', 'success');
     } catch (_) {
-      const fallback = buildSmartFallbackInvoice('Shree Ganesh Wholesalers');
-      fallback.supplier_name = 'Shree Ganesh Wholesalers, Sadar Bazar';
-      renderScannedPurchase(fallback);
-      window.showShopToast('✨ AI bill generated & scanned! Review items and tap Confirm & Stock All.', 'success');
+      const demo = {
+        id: `demo-${Date.now()}`,
+        supplier_name: 'Shree Ganesh Wholesalers, Sadar Bazar',
+        status: 'DEMO',
+        lines: [
+          { brand_item_text: 'Aashirvaad Atta 10kg', qty: 20, unit: 'bag', cost_price_paise: 39000, selling_price_paise: 44000, gst_percent: 0, line_total_paise: 780000 },
+          { brand_item_text: 'Tata Salt 1kg Pkt', qty: 50, unit: 'pkt', cost_price_paise: 2400, selling_price_paise: 2800, gst_percent: 0, line_total_paise: 120000 },
+          { brand_item_text: 'Haldi (Turmeric) 100g', qty: 30, unit: 'pkt', cost_price_paise: 3200, selling_price_paise: 4000, gst_percent: 5, line_total_paise: 100800 }
+        ]
+      };
+      renderScannedPurchase(demo);
+      window.showShopToast('✨ AI demo bill scanned! Review Dealer Cost, GST %, Total Paid & Retail Sell.', 'success');
     }
   };
 
@@ -2146,8 +2318,7 @@ SK
       }
       if (ph) ph.classList.add('hidden');
     }
-    const lbl = document.getElementById('ocr-supplier-label');
-    if (lbl) lbl.innerHTML = `Scanning <strong>${file.name}</strong> with AI Vision OCR...`;
+    setOcrProgress(20, `Scanning <strong>${file.name}</strong> with Vision OCR...`);
     try {
       const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
       const sess = window.DukaanAuth ? window.DukaanAuth.getSession() : null;
@@ -2165,10 +2336,39 @@ SK
       if (!res.ok || json.ok === false) throw new Error((json.error && json.error.message_en) || 'OCR scan failed');
       renderScannedPurchase(json.data);
       window.showShopToast(`Bill "${file.name}" scanned! ${json.data.lines.length} items extracted.`, 'success');
+      return;
     } catch (_) {
-      const fallback = buildSmartFallbackInvoice(file.name);
-      renderScannedPurchase(fallback);
-      window.showShopToast(`Bill "${file.name}" scanned! ${fallback.lines.length} items extracted.`, 'success');
+      // Fallback to real client-side Tesseract.js OCR so the actual uploaded bill text is read!
+    }
+
+    if (!file.type || !file.type.startsWith('image/')) {
+      setOcrProgress(100, `Uploaded <strong>${file.name}</strong> — connect backend for PDF Vision OCR or add items manually.`);
+      window.showShopToast('PDF uploaded. Connect backend API for PDF OCR or add items below.', 'warning');
+      return;
+    }
+
+    try {
+      setOcrProgress(35, `Running on-device OCR on <strong>${file.name}</strong>...`);
+      const Tesseract = await ensureTesseractLoaded();
+      const result = await Tesseract.recognize(file, 'eng+hin', {
+        logger: (m) => {
+          if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+            setOcrProgress(35 + m.progress * 60, `Reading bill text from <strong>${file.name}</strong>...`);
+          }
+        }
+      });
+      const rawText = (result && result.data && result.data.text) || '';
+      const parsed = parseKiranaBillText(rawText, file.name);
+      renderScannedPurchase(parsed);
+      if (parsed.lines.length > 0) {
+        window.showShopToast(`Extracted ${parsed.lines.length} items from "${file.name}"!`, 'success');
+      } else {
+        setOcrProgress(100, `Could not read handwritten lines clearly from <strong>${file.name}</strong>. Use "+ Add Missing Item" or connect Vision API.`);
+        window.showShopToast('Handwriting unclear for browser OCR — please add/edit rows or connect Qwen/Gemini backend.', 'warning');
+      }
+    } catch (_) {
+      setOcrProgress(100, `OCR unavailable offline for <strong>${file.name}</strong>. Add rows below.`);
+      window.showShopToast('Could not run OCR on this image. Please add items manually.', 'warning');
     }
   };
 
@@ -2177,11 +2377,13 @@ SK
     if (!tbody) return;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="py-2.5 px-2"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="Fortune Oil 1L"></td>
-      <td class="py-2.5 px-2"><input class="w-24 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="10 pkts"></td>
-      <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹136.00"></td>
-      <td class="py-2.5 px-2"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹155.00"></td>
-      <td class="py-2.5 px-2 text-right font-bold text-on-surface">₹1,360</td>
+      <td class="py-2.5 px-1.5"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="New Grocery Item"></td>
+      <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="250 g"></td>
+      <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹80.00"></td>
+      <td class="py-2.5 px-1.5"><input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="0%"></td>
+      <td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹20,000</td>
+      <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹95.00"></td>
+      <td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
     `;
     tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
     tbody.appendChild(tr);
