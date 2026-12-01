@@ -528,7 +528,7 @@ SK
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <!-- Camera Viewfinder / Dropzone (5 cols) -->
-<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+<div class="lg:col-span-5 min-w-0 bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-sm flex flex-col gap-4">
 <div class="relative w-full h-[320px] bg-slate-900 rounded-xl overflow-hidden flex flex-col items-center justify-center text-white border-2 border-dashed border-slate-700">
 <video id="scanner-live-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay playsinline muted></video>
 <canvas id="scanner-capture-canvas" class="hidden"></canvas>
@@ -581,18 +581,18 @@ SK
 </div>
 </div>
 <!-- Parsed Editable Table (7 cols) -->
-<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-4">
+<div id="scanner-extracted-card" class="lg:col-span-7 min-w-0 bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-4">
 <div>
-<div class="flex items-center justify-between mb-3">
+<div class="flex items-center justify-between gap-2 flex-wrap mb-3">
 <div>
 <h3 class="font-title-lg text-title-lg font-bold text-on-surface">Extracted Invoice Items (पहचाने गए सामान)</h3>
 <span class="text-[12px] text-on-surface-variant">Dealer Cost, applicable GST %, Total Paid, and Retail Selling Price</span>
 </div>
-<input id="scanner-file-input" type="file" accept="image/*,.pdf" class="hidden" onchange="window.handleScannerFileUpload(this)"><span id="scanner-item-count" class="px-2.5 py-1 rounded-full bg-green-100 text-[#16A34A] font-bold text-[11px]">3 Items Extracted</span>
+<input id="scanner-file-input" type="file" accept="image/*,.pdf" class="hidden" onchange="window.handleScannerFileUpload(this)"><span id="scanner-item-count" class="px-2.5 py-1 rounded-full bg-green-100 text-[#16A34A] font-bold text-[11px] flex-shrink-0">3 Items Extracted</span>
 </div>
-<div class="overflow-x-auto">
+<div class="overflow-x-auto overflow-y-auto max-h-[460px] rounded-xl border border-surface-container/60">
 <table class="w-full text-left text-[13px] border-collapse">
-<thead>
+<thead class="sticky top-0 bg-surface-container-lowest z-10 shadow-xs">
 <tr class="border-b border-surface-container text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
 <th class="py-2 px-1.5 min-w-[140px]">Item</th>
 <th class="py-2 px-1.5 text-center">Qty &amp; Unit</th>
@@ -2280,15 +2280,22 @@ SK
           tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
           tbody.appendChild(tr);
         });
+      } else {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-4 px-3 text-center text-[12px] text-on-surface-variant">No readable line items detected. Tap <strong>+ Add Missing Item</strong> below to enter manually.</td></tr>';
       }
     }
     const grand = recalcScannerTotal();
     window.lastScannedInvoice = {
       supplier: purchase.supplier_name || 'Wholesale Supplier',
-      items: (purchase.lines || []).map(l => `${l.brand_item_text} (${l.qty} ${l.unit || 'pkt'}, GST ${l.gst_percent || 0}%)`),
+      items: (purchase.lines || []).map(l => `${l.brand_item_text}${l.qty ? ` (${l.qty}${l.unit ? ' ' + l.unit : ''})` : ''}`),
       total: grand,
       stocked: false
     };
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        document.getElementById('scanner-extracted-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
   }
 
   window.generateAndScanAiBill = async function() {
@@ -2392,6 +2399,8 @@ SK
     } catch (_) {
       setOcrProgress(100, `OCR unavailable offline for <strong>${file.name}</strong>. Add rows below.`);
       window.showShopToast('Could not run OCR on this image. Please add items manually.', 'warning');
+    } finally {
+      if (inputEl && 'value' in inputEl) inputEl.value = '';
     }
   };
 
