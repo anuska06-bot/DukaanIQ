@@ -67,19 +67,20 @@ class PurchaseService:
 
         suggestions: Dict[str, Any] = {}
         for idx, row in enumerate(ocr.rows, start=1):
-            qty = quantize_qty(row.qty)
-            cost_paise = rupees_to_paise(row.cost_price)
-            sell_paise = rupees_to_paise(row.selling_price)
+            qty = quantize_qty(row.qty if row.qty is not None else 0)
+            cost_paise = rupees_to_paise(row.cost_price if row.cost_price is not None else 0)
+            sell_paise = rupees_to_paise(row.selling_price if row.selling_price is not None else 0)
+            gst_pct = row.gst_percent if row.gst_percent is not None else 0.0
             printed_paise = rupees_to_paise(row.printed_amount) if row.printed_amount is not None else None
 
             retail_paise = multiply_qty_paise(qty, sell_paise)
             cost_total_paise = multiply_qty_paise(qty, cost_paise)
-            gst_part = int(Decimal(cost_total_paise) * Decimal(str(row.gst_percent)) / Decimal("100"))
+            gst_part = int(Decimal(cost_total_paise) * Decimal(str(gst_pct)) / Decimal("100"))
             line_total_paise = cost_total_paise + gst_part
             revenue_paise = retail_paise
 
             mismatch_paise: Optional[int] = None
-            needs_review = row.confidence < 0.75
+            needs_review = row.confidence < 0.75 or row.qty is None or row.cost_price is None
             if printed_paise is not None:
                 mismatch_paise = line_total_paise - printed_paise
                 if abs(mismatch_paise) > 100:  # > Rs 1 difference
@@ -110,7 +111,7 @@ class PurchaseService:
                 unit=row.unit if row.unit in ("kg", "g", "l", "ml", "packet", "piece", "box", "bottle", "carton") else "piece",
                 selling_price_paise=sell_paise,
                 cost_price_paise=cost_paise,
-                gst_percent=Decimal(str(row.gst_percent)),
+                gst_percent=Decimal(str(gst_pct)),
                 retail_amount_paise=retail_paise,
                 revenue_paise=revenue_paise,
                 interest_paise=0,

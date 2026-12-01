@@ -1975,16 +1975,22 @@ SK
     rows.forEach(tr => {
       const inputs = tr.querySelectorAll('input');
       if (inputs.length >= 4) {
-        const qtyNum = parseFloat(inputs[1].value.replace(/[^0-9.]/g, '')) || 0;
-        const costNum = parseFloat(inputs[2].value.replace(/[^0-9.]/g, '')) || 0;
+        const qtyRaw = inputs[1].value.replace(/[^0-9.]/g, '');
+        const costRaw = inputs[2].value.replace(/[^0-9.]/g, '');
+        const qtyNum = qtyRaw ? parseFloat(qtyRaw) : 0;
+        const costNum = costRaw ? parseFloat(costRaw) : 0;
         const gstPct = parseFloat(inputs[3].value.replace(/[^0-9.]/g, '')) || 0;
-        const base = qtyNum * costNum;
-        const gstPart = base * (gstPct / 100);
-        const rowTot = Math.round(base + gstPart);
-        subtotal += base;
-        gstTotal += gstPart;
         const totCell = tr.querySelector('td:nth-child(5)');
-        if (totCell) totCell.textContent = `₹${rowTot.toLocaleString('en-IN')}`;
+        if (qtyRaw && costRaw && qtyNum > 0 && costNum > 0) {
+          const base = qtyNum * costNum;
+          const gstPart = base * (gstPct / 100);
+          const rowTot = Math.round(base + gstPart);
+          subtotal += base;
+          gstTotal += gstPart;
+          if (totCell) totCell.textContent = `₹${rowTot.toLocaleString('en-IN')}`;
+        } else {
+          if (totCell) totCell.textContent = '—';
+        }
       }
     });
     const grand = Math.round(subtotal + gstTotal);
@@ -2132,75 +2138,85 @@ SK
       }
     }
 
-    const skipLineRe = /^(subtotal|sub total|grand total|total|net amount|gst|cgst|sgst|igst|discount|round off|thank|invoice|bill no|date|gstin|phone|mob|address|sr\.?\s*no|item\s+qty)/i;
+    const skipLineRe = /^(subtotal|sub total|grand total|total\b|net amount|gstin|cgst|sgst|igst|discount|round off|thank\s*you|invoice\s*no|bill\s*no|date\s*:|phone|mob\b|address|sr\.?\s*no\b|item\s+qty)/i;
     const parsedRows = [];
 
     for (const line of lines) {
       if (skipLineRe.test(line)) continue;
-      // Extract trailing numbers (rate / qty / amount) from the line
+      if (line.length < 2 || /^[\W_]+$/.test(line)) continue;
+
       const cleanLine = line.replace(/[₹$]/g, ' ').replace(/,/g, '');
       const nums = [...cleanLine.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => ({ val: parseFloat(m[1]), idx: m.index, raw: m[1] }));
-      if (!nums.length) continue;
 
-      const firstNumIdx = nums[0].idx;
-      let itemName = cleanLine.slice(0, firstNumIdx).replace(/^[\d.)\-\s]+/, '').trim();
+      let itemName = cleanLine;
+      if (nums.length) {
+        itemName = cleanLine.slice(0, nums[0].idx).replace(/^[\d.)\-\s]+/, '').trim();
+        // If item name was after a serial number at the start, extract text between serial and next number
+        if (!itemName && nums.length >= 2) {
+          itemName = cleanLine.slice(nums[0].idx + nums[0].raw.length, nums[1].idx).replace(/^[\d.)\-\s]+/, '').trim();
+        }
+      } else {
+        itemName = cleanLine.replace(/^[\d.)\-\s]+/, '').trim();
+      }
       if (!itemName || itemName.length < 2) continue;
 
-      let qty = 1;
-      let unit = inferKiranaUnit(line, 1);
-      let costRupees = 0;
+      let qty = null;
+      let unit = '';
+      let costRupees = null;
       let lineGst = billGstPct;
       const lineGstMatch = line.match(/(\d{1,2}(?:\.\d+)?)\s*%/);
       if (lineGstMatch && hasGstMention) lineGst = parseFloat(lineGstMatch[1]);
 
-      // Check explicit unit right after a number, e.g. "250 g", "2 kg", "5 pkt"
       const unitNumMatch = cleanLine.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|gm|gms|gram|grams|g|ml|ltr|l|pkts?|packets?|pcs?|bags?|box(?:es)?)\b/i);
       const perGramMatch = /\/\s*(?:g|gm|gram)\b|per\s*(?:g|gm|gram)\b/i.test(cleanLine);
 
       if (nums.length === 1) {
-        costRupees = nums[0].val;
+        // If unit is attached to the single number (e.g. "Haldi 250g"), that's qty and cost is missing; otherwise it's cost/price
+        if (unitNumMatch) {
+          qty = parseFloat(unitNumMatch[1]);
+          unit = inferKiranaUnit(unitNumMatch[2], qty);
+          costRupees = null;
+        } else {
+          qty = null;
+          costRupees = nums[0].val > 0 ? nums[0].val : null;
+        }
       } else if (nums.length === 2) {
         qty = unitNumMatch ? parseFloat(unitNumMatch[1]) : nums[0].val;
         unit = unitNumMatch ? inferKiranaUnit(unitNumMatch[2], qty) : inferKiranaUnit(itemName, qty);
         const secondVal = nums[1].val;
         if (perGramMatch) {
-          costRupees = secondVal; // ₹ per gram
-        } else {
-          // If second number looks like line total (much larger than qty) and qty > 0
+          costRupees = secondVal > 0 ? secondVal : null;
+        } else if (secondVal > 0) {
           costRupees = qty > 0 && secondVal > qty ? +(secondVal / qty).toFixed(2) : secondVal;
         }
-      } else {
-        // 3+ numbers: typically [qty, rate, amount] (or [serial, qty, rate, amount])
+      } else if (nums.length >= 3) {
         const tail = nums.slice(-3);
         qty = unitNumMatch ? parseFloat(unitNumMatch[1]) : tail[0].val;
         unit = unitNumMatch ? inferKiranaUnit(unitNumMatch[2], qty) : inferKiranaUnit(itemName, qty);
         const rate = tail[1].val;
         const amt = tail[2].val;
         if (perGramMatch) {
-          costRupees = rate;
+          costRupees = rate > 0 ? rate : null;
         } else if (qty > 0 && Math.abs(qty * rate - amt) <= Math.max(2, amt * 0.25)) {
-          costRupees = rate;
+          costRupees = rate > 0 ? rate : null;
         } else {
-          costRupees = qty > 0 ? +(amt / qty).toFixed(2) : rate;
+          costRupees = qty > 0 && amt > 0 ? +(amt / qty).toFixed(2) : (rate > 0 ? rate : null);
         }
       }
 
-      if (costRupees <= 0) continue;
-      const landedUnitCost = costRupees * (1 + lineGst / 100);
-      const sellRupees = +(landedUnitCost * 1.15).toFixed(2);
-      const costPaise = Math.round(costRupees * 100);
-      const sellPaise = Math.round(sellRupees * 100);
-      const totalPaise = Math.round(qty * landedUnitCost * 100);
+      const costPaise = costRupees !== null ? Math.round(costRupees * 100) : null;
+      const landedUnitCost = costRupees !== null ? costRupees * (1 + lineGst / 100) : null;
+      const totalPaise = (qty !== null && landedUnitCost !== null) ? Math.round(qty * landedUnitCost * 100) : null;
 
       parsedRows.push({
         brand_item_text: itemName,
         qty,
         unit,
         cost_price_paise: costPaise,
-        selling_price_paise: sellPaise,
+        selling_price_paise: null, // Leave blank unless printed on bill; shopkeeper can fill later
         gst_percent: lineGst,
         line_total_paise: totalPaise,
-        needs_review: false
+        needs_review: costPaise === null || qty === null
       });
     }
 
@@ -2241,19 +2257,24 @@ SK
       tbody.innerHTML = '';
       if (Array.isArray(purchase.lines) && purchase.lines.length) {
         purchase.lines.forEach(line => {
-          const costInr = (Number(line.cost_price_paise || 0) / 100).toFixed(2);
-          const sellInr = (Number(line.selling_price_paise || 0) / 100).toFixed(2);
+          const hasCost = line.cost_price_paise !== null && line.cost_price_paise !== undefined && Number(line.cost_price_paise) > 0;
+          const hasSell = line.selling_price_paise !== null && line.selling_price_paise !== undefined && Number(line.selling_price_paise) > 0;
+          const hasQty = line.qty !== null && line.qty !== undefined && Number(line.qty) > 0;
+          const costVal = hasCost ? `₹${(Number(line.cost_price_paise) / 100).toFixed(2)}` : '';
+          const sellVal = hasSell ? `₹${(Number(line.selling_price_paise) / 100).toFixed(2)}` : '';
+          const qtyVal = hasQty ? `${line.qty}${line.unit ? ' ' + line.unit : ''}` : '';
           const gstPct = Number(line.gst_percent || 0);
-          const rowTotInr = Math.round(Number(line.line_total_paise || 0) / 100);
+          const hasTot = line.line_total_paise !== null && line.line_total_paise !== undefined && Number(line.line_total_paise) > 0;
+          const rowTotDisplay = hasTot ? `₹${Math.round(Number(line.line_total_paise) / 100).toLocaleString('en-IN')}` : '—';
           const reviewTag = line.needs_review ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Review</span>' : '';
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td class="py-2.5 px-1.5"><input class="w-full font-bold text-on-surface bg-surface-container-low px-2 py-1 rounded border border-surface-container outline-none" type="text" value="${(line.brand_item_text || '').replace(/"/g, '&quot;')}">${reviewTag}</td>
-            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${line.qty} ${line.unit || 'pkt'}"></td>
-            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" value="₹${costInr}"></td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" placeholder="Qty" value="${qtyVal}"></td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-surface-container-low px-2 py-1 rounded border border-surface-container text-center outline-none" type="text" placeholder="Cost" value="${costVal}"></td>
             <td class="py-2.5 px-1.5"><input class="w-14 font-semibold bg-surface-container-low px-1.5 py-1 rounded border border-surface-container text-center outline-none" type="text" value="${gstPct}%"></td>
-            <td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">₹${rowTotInr.toLocaleString('en-IN')}</td>
-            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" value="₹${sellInr}"></td>
+            <td class="py-2.5 px-1.5 text-right font-bold text-on-surface whitespace-nowrap">${rowTotDisplay}</td>
+            <td class="py-2.5 px-1.5"><input class="w-20 font-semibold bg-green-50 text-[#16A34A] px-2 py-1 rounded border border-green-200 text-center outline-none" type="text" placeholder="Sell" value="${sellVal}"></td>
             <td class="py-2.5 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); window.recalcScannerTotal && window.recalcScannerTotal();" class="text-on-surface-variant hover:text-error p-1 cursor-pointer" title="Remove row"><span class="material-symbols-outlined text-[16px]">close</span></button></td>
           `;
           tr.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcScannerTotal));
@@ -2350,7 +2371,9 @@ SK
     try {
       setOcrProgress(35, `Running on-device OCR on <strong>${file.name}</strong>...`);
       const Tesseract = await ensureTesseractLoaded();
-      const result = await Tesseract.recognize(file, 'eng+hin', {
+      const uiLang = localStorage.getItem('dq_lang') || 'en';
+      const tessLang = (uiLang === 'bn' || uiLang === 'benglish') ? 'eng+ben' : ((uiLang === 'hi' || uiLang === 'hinglish') ? 'eng+hin' : 'eng');
+      const result = await Tesseract.recognize(file, tessLang, {
         logger: (m) => {
           if (m.status === 'recognizing text' && typeof m.progress === 'number') {
             setOcrProgress(35 + m.progress * 60, `Reading bill text from <strong>${file.name}</strong>...`);
@@ -2406,8 +2429,14 @@ SK
       supplier: supplierText,
       items: scannedItems,
       total,
-      stocked: true
+      stocked: true,
+      savedAt: new Date().toISOString()
     };
+    try {
+      const history = JSON.parse(localStorage.getItem('dq_scanned_bills') || '[]');
+      history.unshift(window.lastScannedInvoice);
+      localStorage.setItem('dq_scanned_bills', JSON.stringify(history.slice(0, 25)));
+    } catch (_) {}
     if (activeScannedPurchaseId && !String(activeScannedPurchaseId).startsWith('local-')) {
       try {
         const cfg = window.DUKAAN_CONFIG || { API_BASE_URL: '' };
